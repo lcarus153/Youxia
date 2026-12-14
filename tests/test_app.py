@@ -77,6 +77,49 @@ class LibraryTests(LocalCase):
         state.reload(example=True)
         self.assertEqual(state.prefs["stars"], ["3527290"])
 
+    def test_appearance_preserves_existing_settings_and_is_profile_specific(self):
+        state = main.State(True, steam=self.steam)
+        original = {
+            "stars": ["3527290"],
+            "ignore": ["413150"],
+            "picker": {"party": "3", "style": "coop"},
+        }
+        main.store(state.path, original)
+        state.save(dict(rev=state.rev, action="theme", value="dark"))
+        second = main.State(True, steam=self.steam)
+        second.save(dict(rev=second.rev, action="view", value="list"))
+        state.reload()
+        self.assertEqual(state.prefs, dict(original, theme="dark", view="list"))
+        self.game("3527290")
+        state.reload(example=False)
+        self.assertNotIn("theme", state.prefs)
+        self.assertNotIn("view", state.prefs)
+        state.save(dict(rev=state.rev, action="theme", value="light"))
+        state.save(dict(rev=state.rev, action="view", value="grid"))
+        state.reload(example=True)
+        self.assertEqual(state.prefs, dict(original, theme="dark", view="list"))
+
+    def test_visual_options_reject_unknown_values_without_overwriting(self):
+        state = main.State(True, steam=self.steam)
+        state.save(dict(rev=state.rev, action="theme", value="auto"))
+        before = state.path.read_bytes()
+        for name, bad in (("theme", "none"), ("view", "dark"), ("theme", []), ("view", None)):
+            with self.assertRaises(ValueError):
+                state.save(dict(rev=state.rev, action=name, value=bad))
+        self.assertEqual(state.path.read_bytes(), before)
+        main.store(state.path, dict(theme="invalid", view={}, stars=["3527290"]))
+        self.assertEqual(main.preferences(state.path), {"stars": ["3527290"]})
+
+    def test_demo_postcards_are_distinct_and_not_attached_to_local_games(self):
+        state = main.State(True, steam=self.steam)
+        games = state.data["games"]
+        self.assertEqual(sorted(g["scene"] for g in games), list(range(12)))
+        self.assertEqual(next(g["id"] for g in games if g["scene"] == 0), "3527290")
+        self.game("3527290")
+        state.reload(example=False)
+        self.assertNotIn("scene", state.data["games"][0])
+        self.assertFalse(state.data["games"][0]["pictures"])
+
     def test_multiple_libraries_and_missing_metadata(self):
         other = self.home / "Library 二"
         self.game("3527290")

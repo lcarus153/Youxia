@@ -180,7 +180,17 @@ def game_bundle(game, record, req):
         """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">""",
         "<title>"
         + esc(title)
-        + '</title><style>body{background:#111217;color:#edf0f6;font:16px/1.75 "Microsoft YaHei UI",sans-serif;margin:6vh auto;padding:0 5%;max-width:760px;overflow-wrap:anywhere}b,a{color:#c1f46c}h1{line-height:1.35}a{display:inline-block;background:#272a32;padding:6px 12px;border-radius:10px;text-decoration:none;margin:4px}li{margin:10px 0}small{color:#b8bdcc}section{padding:16px 22px;background:#1b1d23;border-radius:16px;margin:16px 0}</style><body><b>游匣　/　联机指南</b><h1>'
+        + """</title><style>
+        :root{color-scheme:light;--bg:#f1f3f8;--text:#171a24;--secondary:#656a78;--accent:#0966d6;--card:white;--line:#e2e6ed}
+        @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111216;--text:#f7f8fc;--secondary:#afb4c3;--accent:#79b8ff;--card:#1d1e24;--line:#373942}}
+        body{background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;margin:6vh auto;padding:0 5%;max-width:760px;overflow-wrap:anywhere}
+        b,a{color:var(--accent)}h1{line-height:1.36;font-size:clamp(25px,5vw,36px);margin:12px 0 22px}
+        h2{font-size:21px;margin:26px 0 6px}small{display:block;color:var(--secondary);margin:6px 0 12px}
+        a,section,ol{background:var(--card);border:1px solid var(--line);border-radius:20px}
+        a{display:inline-block;padding:7px 16px;text-decoration:none;margin:0 8px 8px 0;font-size:15px}
+        a:hover,a:focus-visible{border-color:var(--accent)}li{padding:9px 0}li::marker{font-weight:650;color:var(--accent)}
+        section,ol{padding:16px 22px;margin:18px 0}ol{padding-left:46px}
+        </style><body><b>游匣　/　联机指南</b><h1>"""
         + esc(title)
         + "</h1>",
         "".join(action(*a) for a in links),

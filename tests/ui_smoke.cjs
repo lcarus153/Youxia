@@ -67,7 +67,7 @@ async function connect() {
   page = await ctx.newPage();
   const raw = await (await fetch(url)).text();
   assert.deepEqual(Array.from(raw.matchAll(/<script\b[^>]*src="([^"]+)"/g), m => m[1]),
-    ['shelf.js', 'team.js', 'mods.js']);
+    ['motion.js', 'shelf.js', 'team.js', 'mods.js']);
   await page.goto(url);
   await wait('.hero');
 }
@@ -85,8 +85,10 @@ async function layout(name) {
     await page.setViewportSize({ width, height: 960 });
     await page.waitForTimeout(90);
     const overflow = await page.evaluate(() => {
+      const unknown = [...document.querySelectorAll('svg')].some(el => el.textContent.includes('undefined'));
+      if (unknown) return ['missing icon'];
       const nodes = [document.documentElement, ...document.querySelectorAll(
-        'dialog[open],.sTitle,.sCrew,.sRow,.sActions,.sCheckLine,.sMod,.mPlan,.mPlan li,.mDetailFoot,.mDialog,.mRow,nav,footer,.top',
+        'dialog[open],.sTitle,.sCrew,.sRow,.sActions,.sCheckLine,.sMod,.mPlan,.mPlan li,.mDetailFoot,.mDialog,.mRow,nav,footer,.top,.mWelcome,.hero,.actions,.statline,.metric,.grid,.bar,.tileInfo,.dialoginner,.sSort',
       )];
       return nodes.filter(n => n.clientWidth && n.scrollWidth > n.clientWidth + 3 &&
         !['scroll', 'auto'].includes(getComputedStyle(n).overflowX)).map(n => n.className || n.tagName);
@@ -101,9 +103,175 @@ async function layout(name) {
   console.log('Layout passed through ' + name);
 }
 
+async function shot(name, target = page) {
+  if (!shots) return;
+  await target.mouse.move(1, 1);
+  await target.waitForTimeout(180);
+  await target.screenshot({ path: path.join(shots, name + '.png'), animations: 'disabled' });
+}
+
+async function setTheme(value) {
+  await click('#appearance');
+  await wait('#themePicker:popover-open');
+  const saved = page.waitForResponse(r => r.url() === url + 'prefs' && r.request().method() === 'POST');
+  await click('[data-theme-choice="' + value + '"]');
+  assert.equal((await (await saved).json()).theme, value);
+}
+async function drag(selector, dx, dy) {
+  const box = await page.locator(selector).first().boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y + dy, { steps: 8 });
+  await page.mouse.up();
+}
+async function appearanceAndNavigation() {
+  // Test system appearance, an explicit override, reload, and the original profile.
+  const mode = () => page.getAttribute('html', 'data-theme');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await wait('html[data-theme="dark"]');
+  await setTheme('light');
+  assert.equal(await mode(), 'light');
+  await setTheme('dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await wait('.feature');
+  assert.equal(await mode(), 'dark');
+  await shot('dark');
+  await setTheme('auto');
+  assert.equal(await mode(), 'light');
+  await click('#fold');
+  await wait('body.condensed');
+  assert.equal(await page.getAttribute('#fold', 'aria-expanded'), 'false');
+  await click('#fold');
+  await page.waitForSelector('body:not(.condensed)');
+  await page.keyboard.press('/');
+  assert.ok(await page.evaluate(() => document.activeElement === document.querySelector('#search')));
+  await page.keyboard.type('3527290');
+  await wait('.game');
+  assert.equal(await page.locator('.game').count(), 1);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('#search').value);
+  await page.keyboard.press('Escape');
+  await click('[data-mode="coop"]');
+  await click('[data-mode="all"]');
+  await layout('library');
+  await click('[data-view="list"]');
+  await wait('.isList');
+  await page.reload();
+  await wait('.feature');
+  await nav('library');
+  await wait('.isList');
+  await page.selectOption('#sort', 'hours');
+  assert.equal(await page.locator('.isList .title').first().textContent(), '星露谷物语');
+  await layout('list');
+  await click('[data-view="grid"]');
+  await wait('.grid:not(.isList)');
+  await nav('stats');
+  await layout('stats');
+  await click('.bar');
+  await wait('.modalArt');
+  await close();
+  await nav('home');
+  await click('#pickOptions');
+  await page.selectOption('#party', '3');
+  await wait('.picker .whatFits .thumb');
+  await shot('picker');
+  await page.selectOption('#party', 'multi');
+  await wait('.picker [data-skip]');
+  const pick = await page.getAttribute('.picker [data-skip]', 'data-skip');
+  await click('.picker [data-skip]');
+  await wait('#undo');
+  assert.notEqual(await page.getAttribute('.feature [data-open]', 'data-open'), pick);
+  await click('#undo');
+  await wait('.feature [data-open="' + pick + '"]');
+  await click('.feature [data-launch]');
+  await wait('dialog [data-library="steam"]');
+  assert.equal(await page.locator('a[href^="steam:"]').count(), 0);
+  await close();
+  await click('#roll');
+  assert.notEqual(await page.getAttribute('.feature [data-open]', 'data-open'), pick);
+  await page.reload();
+  await wait('.feature');
+  await click('#next');
+  const at = () => page.locator('.rail').evaluate(el => el.scrollLeft);
+  assert.ok(await at() > 0);
+  await click('#prev');
+  assert.ok(await at() < 2);
+  await page.locator('.recent .tile').first().focus();
+  await page.keyboard.press('End');
+  assert.ok(await at() > 0);
+  await page.keyboard.press('Home');
+  assert.ok(await at() < 2);
+
+  // With motion enabled, a real drag must scroll, not activate the game under it.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await drag('.rail', -340, 0);
+  await page.waitForFunction(() => document.querySelector('.rail').scrollLeft > 50);
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  await click('#prev');
+  await page.waitForFunction(() => document.querySelector('.rail').scrollLeft < 2);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await shot('narrow');
+  await click('.feature [data-open]');
+  await wait('dialog[open] .grab');
+  await page.waitForFunction(() =>
+    Math.abs(new DOMMatrixReadOnly(getComputedStyle(document.querySelector('dialog')).transform).m42) < 1);
+  // Release beyond the sheet edge. Pointer capture must not turn this into a backdrop click.
+  await drag('.grab', 0, -68);
+  assert.ok(await page.locator('dialog').isVisible());
+  await page.waitForFunction(() =>
+    Math.abs(new DOMMatrixReadOnly(getComputedStyle(document.querySelector('dialog')).transform).m42) < 1);
+  await wait('dialog[open] .grab');
+  await drag('.grab', 0, 185);
+  await page.locator('dialog').waitFor({ state: 'hidden' });
+  await click('.feature [data-open]');
+  await wait('dialog[open]');
+  await page.mouse.click(6, 14);
+  await page.locator('dialog').waitFor({ state: 'hidden' });
+  await click('.feature [data-open]');
+  await wait('dialog[open]');
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'hidden' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1380, height: 960 });
+  await page.mouse.move(1, 1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  console.log('Theme, list, filters, undo, drag, keyboard and bottom sheet passed.');
+}
+
+async function localArtwork() {
+  // This is the isolated --steam directory, never an installed Steam location.
+  const apps = path.join(empty, 'steamapps');
+  for (const id of ['98900321', '98900322']) {
+    fs.mkdirSync(path.join(apps, 'common', id), { recursive: true });
+    fs.writeFileSync(path.join(apps, 'appmanifest_' + id + '.acf'),
+      '"AppState" {"appid" "' + id + '" "name" "本地示例 ' + id + '" "installdir" "' + id + '" "StateFlags" "4"}');
+  }
+  const art = path.join(empty, 'appcache', 'librarycache', '98900321');
+  fs.mkdirSync(art, { recursive: true });
+  fs.writeFileSync(path.join(art, 'library_hero.png'), 'invalid image');
+  await click('#sync');
+  await wait('#sync:enabled');
+  await wait('.feature .fallback');
+  await nav('library');
+  await wait('.landscape');
+  await page.waitForFunction(() => document.querySelectorAll('.game .fallback').length === 2);
+  await click('[data-view="list"]');
+  await wait('.isList');
+  await setTheme('dark');
+  await click('#switchLibrary');
+  await wait('body.demo .feature');
+  assert.equal(await page.getAttribute('html', 'data-theme'), 'light');
+  await nav('library');
+  await wait('.grid:not(.isList)');
+  console.log('Missing and damaged art, library layout and profile isolation passed.');
+}
+
 async function run() {
   await connect();
   await layout('home');
+  await appearanceAndNavigation();
   await click('.hero [data-star]');
   await wait('.hero [data-star][aria-pressed=true]');
   await nav('mods');
@@ -197,6 +365,13 @@ async function run() {
   assert.match(await friend.innerText('#message'), /已撤下/);
   await friend.selectOption('[data-id="3527290"]', 'installed');
   await friend.selectOption('[data-id="413150"]', 'owned');
+  await shot('reply', friend);
+  for (const width of [320, 390, 768]) {
+    await friend.setViewportSize({width, height: 760});
+    assert.ok(await friend.evaluate(() =>
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  }
+  await friend.setViewportSize({ width: 1380, height: 960 });
   const downloading = friend.waitForEvent('download');
   await friend.click('#save');
   const receipt = path.join(folder, 'reply.json');
@@ -263,8 +438,12 @@ async function run() {
   await wait('.tile');
   await click('#switchLibrary');
   await wait('.mWelcome');
-  await click('[data-library=demo]');
+  await layout('welcome');
+  await click('.mWelcome [data-library=demo]');
   await wait('.hero');
+  await click('#switchLibrary');
+  await wait('.mWelcome');
+  await localArtwork();
   assert.deepEqual(errors, []);
   console.log('Offline HTML, receipt import, saved roster, demo switch and preferences passed.');
 }

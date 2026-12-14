@@ -28,6 +28,7 @@ MIME = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".ico": "image/x-icon",
+    ".svg": "image/svg+xml",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".html": "text/html; charset=utf-8",
@@ -35,12 +36,20 @@ MIME = {
 FILES = {
     "": "index.html",
     "game.ico": "game.ico",
+    "mark.svg": "mark.svg",
+    "alpine.png": "alpine.png",
+    "postcards.png": "postcards.png",
     "style.css": "style.css",
+    "motion.js": "motion.js",
     "shelf.js": "shelf.js",
     "team.js": "team.js",
     "team.css": "team.css",
     "mods.js": "mods.js",
     "mods.css": "mods.css",
+}
+VISUAL_OPTIONS = {
+    "theme": ("auto", "light", "dark"),
+    "view": ("grid", "list"),
 }
 
 
@@ -60,6 +69,9 @@ def preferences(path, *, editing=False):
                 if valid_picker(raw.get("picker")):
                     p = raw["picker"]
                     clean["picker"] = {"party": p["party"], "style": p["style"]}
+                for key, allowed in VISUAL_OPTIONS.items():
+                    if raw.get(key) in allowed:
+                        clean[key] = raw[key]
                 return clean
             raise ValueError("Expected a profile object")
     except (OSError, ValueError, RecursionError) as error:
@@ -203,6 +215,8 @@ class State:
                 if not valid_picker(p):
                     raise ValueError
                 prefs[action] = {"party": p["party"], "style": p["style"]}
+            elif action in VISUAL_OPTIONS and raw.get("value") in VISUAL_OPTIONS[action]:
+                prefs[action] = raw["value"]
             else:
                 raise ValueError
             store(self.path, prefs)
@@ -273,7 +287,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(True)
             else:
                 return self.respond(False, 404)
-            self.send(file.read_bytes(), MIME[file.suffix.lower()], asset=path.startswith("art/"))
+            asset = path.startswith("art/") or path in ("alpine.png", "postcards.png", "mark.svg")
+            self.send(file.read_bytes(), MIME[file.suffix.lower()], asset=asset)
         except (ConnectionError, TimeoutError):
             pass
         except (KeyError, OSError):

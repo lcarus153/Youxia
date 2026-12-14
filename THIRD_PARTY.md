@@ -8,6 +8,10 @@
 
 仓库和发布包不包含 Steam 客户端、Steamworks SDK、游戏本体、从用户缓存提取的封面、真实游戏统计或存档。README 截图在体验模式中生成。使用本机库时，封面由用户自己的 Steam 缓存提供。玩法文字为简要说明，资料来源可在对应的联机详情中查看。
 
+## 界面资源
+
+`src/alpine.png` 和 `src/postcards.png` 使用 OpenAI 图像生成工具为游匣制作，分别用于示例推荐、空库引导和示例卡片。示例画面与游戏实际画面可能不同。游匣图标与界面线条图标随项目提供，字体取自操作系统。上述资源均随程序本地加载。
+
 ## 模组与加载器
 
 **本版不再分发任何第三方模组、模组资源包、加载器或其安装器。** 用户主动下载时，原始 ZIP 来自第三方原始发布服务。站内获取的项目仅提供网页入口。游匣不提供镜像，不代理登录，不代用户接受任何额外条款。联机包内可附作者页和工坊项目页，里面没有第三方程序。
@@ -30,4 +34,3 @@ SHA-256 校验可以发现文件和目录记录的差异，不能保证程序无
 Windows ZIP 和 EXE 都包含 `licenses` 目录，实际构建版本见 `runtime.json`。标准解释器来自 [Python Software Foundation](https://www.python.org/downloads/windows/)。运行环境按 [Python 许可](https://docs.python.org/3.15/license.html)及各随附条款提供。打包工具为 [PyInstaller](https://pyinstaller.org/en/stable/license.html)，适用其引导程序例外条款。对应原文在发布包的 `Python.txt` 与 `PyInstaller.txt`。
 
 运行时涉及 [OpenSSL](https://github.com/openssl/openssl/blob/openssl-3.5.9/LICENSE.txt)、[libffi](https://github.com/libffi/libffi/blob/v3.4.4/LICENSE)、[Expat](https://github.com/python/cpython/blob/v3.15.0/Modules/expat/COPYING)、[mpdecimal](https://github.com/python/cpython-source-deps/blob/mpdecimal-4.0.0/COPYRIGHT.txt)、[liblzma](https://github.com/tukaani-project/xz/blob/v5.8.1/COPYING)、[bzip2](https://github.com/python/cpython-source-deps/blob/bzip2-1.0.8/LICENSE) 和 [zlib-ng](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/LICENSE.md) 等组件。相应许可见 `licenses` 和 Python 的随附声明。OpenSSL 由 OpenSSL Project 开发。Microsoft Windows 和随解释器分发的 Microsoft 运行时组件遵循其各自条款。
-

@@ -56,6 +56,7 @@ def library_data():
                 recent=recent,
                 update=False,
                 pictures=["hero", "banner", "cover"],
+                scene=index,
             )
         )
         for kind in ("hero", "banner", "cover"):

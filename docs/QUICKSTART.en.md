@@ -6,6 +6,10 @@ The interface is in Simplified Chinese. The phrases below match the buttons in t
 
 Run `.\Youxia.exe --demo` in PowerShell from the extracted folder. Choose **好友联机** (multiplayer) and **试试三人核对** (three-player demo). Pick a teammate in the dropdown and toggle **只看待核对** to hide matching entries. **查看分工清单** opens a preview of suggested actions. Nicknames and specific mod names are off by default. **复制清单** copies the text locally.
 
+## Personalize the library
+
+The half-circle button at the top right offers **跟随系统** (system), **浅色** (light) and **深色** (dark). Choose a grid or list under **全部游戏** (all games). These preferences stay with the active profile. Press `/` to search. Drag the recent games row, or focus a game and use the arrow keys. Open the control at the top right of the featured image to filter by group size and play style. Narrow windows move navigation to the bottom.
+
 ## Compare real games
 
 1. Launch normally for automatic Steam library discovery. **读取本机游戏** switches back from the demo. To use one library without account playtime, run `.\Youxia.exe --steam "E:\SteamLibrary"` with your folder.

@@ -4,6 +4,18 @@ const main = $('#main'),
   modal = $('#modal'),
   search = $('#search');
 const glyph = {
+  home: '<path d="m3 10 7.4-6.3a2.5 2.5 0 0 1 3.2 0L21 10v8a2 2 0 0 1-2 2h-4.2v-6.5H9.2V20H5a2 2 0 0 1-2-2Z"/>',
+  library: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  puzzle: '<path d="M4 5a1 1 0 0 0-1 1v4a2.8 2.8 0 1 1 0 5v4a2 2 0 0 0 2 2h4a2.8 2.8 0 1 1 5 0h4a1 1 0 0 0 1-1v-5a2.8 2.8 0 1 0 0-5V5h-5a2.8 2.8 0 1 0-5 0Z"/>',
+  sidebar: '<rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16M5.6 8h.3m-.3 3h.3"/>',
+  contrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/>',
+  swap: '<path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/>',
+  shine: '<path d="M10 3c1.3 7 2.2 8 8 9-5.8 1-6.7 2-8 9-1.3-7-2.2-8-8-9 5.8-1 6.7-2 8-9Z" fill="currentColor" stroke="none"/><path d="M18 2v6m-3-3h6M5 3v3M3.5 4.5h3"/>',
+  adjust: '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+  list: '<path d="M9 5h12M9 12h12M9 19h12"/><path d="M3 5h.5m-.5 7h.5m-.5 7h.5" stroke-width="3"/>',
+  forward: '<path d="m10 5 7 7-7 7" stroke-width="2.5"/>',
+  tick: '<path d="m5 12 5 5L20 6" stroke-width="2.5"/>',
+  inbox: '<path d="M3 14 5.5 6A2 2 0 0 1 7 5h10a2 2 0 0 1 1.5 1L21 14v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 14h5l1 2h6l1-2h5"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   refresh: '<path d="M21 4v6h-6M3 20v-6h6M20.4 10a8.6 8.6 0 0 0-15.9-2m-.9 6a8.6 8.6 0 0 0 15.9 2"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9.2v.5"/>',
@@ -21,6 +33,7 @@ const glyph = {
   people:
     '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6"/>',
   stack: '<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+  local: '<rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M12 4v14m-5 3h10"/>',
   calendar:
     '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
   chart: '<path d="M4 20V11m8 9V4m8 16v-6" stroke-width="3.2"/>',
@@ -83,7 +96,6 @@ let data,
   games = [],
   prefs = {},
   page = 'home',
-  offset = 0,
   mode = 'all',
   sort = 'last',
   genre = 'all';
@@ -126,13 +138,91 @@ function date(g, full = false) {
     full || d.getFullYear() !== new Date(data.scanned * 1000).getFullYear() ? d.getFullYear() + '/' : '';
   return year + (d.getMonth() + 1) + '/' + d.getDate();
 }
-function toast(s) {
-  let t = $('#toast');
+const moveHighlight = Motion.navigation($('#primary'));
+const sheet = Motion.sheet(modal);
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const pageNames = {
+  home: '现在玩', library: '全部游戏', stars: '想玩清单',
+  team: '好友联机', mods: '模组推荐', stats: '游玩统计',
+};
+let clearRail, undoAction;
+function appearance(value = prefs.theme || 'auto') {
+  const dark = value === 'auto' ? systemDark.matches : value === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelectorAll('[data-theme-choice]').forEach((el) =>
+    el.setAttribute('aria-pressed', el.dataset.themeChoice === value),
+  );
+}
+appearance('auto');
+systemDark.addEventListener('change', () => appearance());
+function sourceDetails() {
+  const demo = data.demo;
+  const profile = demo ? '体验模式' : games.length ? '本机 Steam' : '未连接游戏库';
+  const status = demo ? '示例游戏库' : games.length ? games.length + ' 款已安装' : '试用示例库';
+  $('#profileIcon').innerHTML = icon(demo ? 'game' : 'stack');
+  $('#profileText').innerHTML = '<b>' + profile + '</b><small>' + status + '</small>';
+  const label = demo ? '读取本机游戏' : '体验模式';
+  $('#switchLibrary').setAttribute('aria-label', profile + '，' + label);
+  $('#switchLibrary').title = label;
+  $('#mobileLibrary').textContent = label;
+  $('#mobileLibrary').dataset.library = demo ? 'steam' : 'demo';
+  $('#demoBand').hidden = !demo;
+  document.body.classList.toggle('demo', demo);
+}
+function chromeState() {
+  $('#gameCount').textContent = games.length || '';
+  $('#starCount').textContent = games.filter(starred).length || '';
+  $('#pageTitle').textContent = games.length || page === 'mods' ? pageNames[page] : '游戏库';
+  document.title = $('#pageTitle').textContent + ' · 游匣';
+  document.body.dataset.page = page;
+  for (const b of document.querySelectorAll('nav button')) {
+    if (b.dataset.nav === page) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  }
+  moveHighlight();
+}
+function toast(s, undo = null) {
+  const t = $('#toast');
+  undoAction = undo;
   t.textContent = s;
+  if (undo) {
+    const c = document.createElement('button');
+    c.id = 'undo';
+    c.textContent = '撤销';
+    t.append(c);
+  }
   t.classList.add('show');
   clearTimeout(toastId);
-  toastId = setTimeout(() => t.classList.remove('show'), 2850);
+  toastId = setTimeout(clearToast, undo ? 6000 : 2750);
 }
+function clearToast() {
+  $('#toast').classList.remove('show');
+  undoAction = null;
+  clearTimeout(toastId);
+}
+function positionTheme() {
+  const anchor = $('#appearance').getBoundingClientRect();
+  const menu = $('#themePicker');
+  menu.style.top = (anchor.bottom + 10) + 'px';
+  menu.style.right = Math.max(10, innerWidth - anchor.right) + 'px';
+}
+$('#themePicker').addEventListener('beforetoggle', (ev) => {
+  if (ev.newState === 'open') positionTheme();
+});
+window.addEventListener('resize', () => {
+  if ($('#themePicker').matches(':popover-open')) positionTheme();
+});
+$('#fold').addEventListener('click', (ev) => {
+  const folded = document.body.classList.toggle('condensed');
+  const el = ev.currentTarget;
+  el.setAttribute('aria-expanded', !folded);
+  el.setAttribute('aria-label', el.title = folded ? '展开侧栏' : '收起侧栏');
+  moveHighlight(false);
+});
+function updateEdge() {
+  document.body.classList.toggle('scrolled', scrollY > 4);
+}
+window.addEventListener('scroll', updateEdge, { passive: true });
 async function api(path, obj) {
   const r = await fetch(
     path,
@@ -156,13 +246,9 @@ async function load(refresh = false) {
     prefs = data.prefs;
     party = 'multi';
     style = 'coop';
-    $('#switchLibrary').textContent = data.demo ? '连接 Steam' : '体验模式';
-    $('#demoBand').hidden = !data.demo;
-    $('#demoBand').innerHTML = data.demo
-      ? '<div><span>体验模式　·　游戏和时长均为示例</span><button data-library="steam">读取本机游戏 ' +
-        icon('arrow') +
-        '</button></div>'
-      : '';
+    appearance();
+    sourceDetails();
+    clearToast();
     if (prefs.picker) {
       party = prefs.picker.party;
       style = prefs.picker.style;
@@ -172,7 +258,6 @@ async function load(refresh = false) {
     }
     pick = null;
     seen.clear();
-    offset = 0;
     $('#source').innerHTML =
       '<i class="dot"></i>游匣 ' +
       esc(data.version) +
@@ -195,22 +280,44 @@ async function load(refresh = false) {
     $('#sync').classList.remove('syncing');
   }
 }
+// The atlas is one bundled image. Inset each viewBox to avoid a neighbour's pixels.
+function placeholder(g, cls) {
+  const name = esc([...g.name][0] || '游');
+  const color = Number(g.id) % 6;
+  return `<span aria-hidden="true" class="${cls} fallback tint${color}"><b>${name}</b></span>`;
+}
 const image = (g, kind, cls = 'art') => {
-  const actual = [kind, 'banner', 'hero', 'cover'].find((k) => g.pictures.includes(k));
-  return actual
-    ? '<img class="' +
-        cls +
-        '" src="art/' +
-        g.id +
-        '/' +
-        actual +
-        '?v=' +
-        data.rev +
-        '" alt="" loading="' +
-        (kind === 'hero' ? 'eager' : 'lazy') +
-        '" decoding="async">'
-    : '';
+  const actual = [kind, 'banner', 'hero', 'cover'].find((key) => g.pictures.includes(key));
+  if (!actual) return placeholder(g, cls);
+  const local = 'art/' + g.id + '/' + actual + '?v=' + data.rev;
+  const demo = data.demo && Number.isInteger(g.scene) && g.scene >= 0 && g.scene < 12;
+  const loading = kind === 'hero' ? 'eager' : 'lazy';
+  if (demo && !(g.scene === 0 && kind === 'hero')) {
+    const x = (g.scene % 3) * 512 + 4;
+    const y = Math.floor(g.scene / 3) * 256 + 4;
+    return `<svg class="${cls} postcard" viewBox="${x} ${y} 504 248" preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true" data-art="${g.id}" data-backup="${local}"><image href="postcards.png" width="1536" height="1024"/></svg>`;
+  }
+  return `<img class="${cls}" data-art="${g.id}" src="${demo ? 'alpine.png' : local}" alt="" draggable="false"
+    ${demo ? 'data-backup="' + local + '"' : ''} loading="${loading}" decoding="async">`;
 };
+document.addEventListener('error', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const art = event.target.closest('[data-art]');
+  if (!art) return;
+  const base = art.getAttribute('class').replace(' postcard', '');
+  if (!art.dataset.backup) {
+    const g = byId(art.dataset.art);
+    if (g) art.outerHTML = placeholder(g, base);
+    return;
+  }
+  const backup = new Image();
+  backup.alt = '';
+  backup.dataset.art = art.dataset.art;
+  backup.className = base;
+  backup.src = art.dataset.backup;
+  art.replaceWith(backup);
+}, true);
 function select(id, options, active, label) {
   let entries = Object.entries(options);
   if (id === 'party') entries.sort(([a], [b]) => Number(!Number.isNaN(+a)) - Number(!Number.isNaN(+b)));
@@ -256,6 +363,7 @@ function star(g, plain = false) {
   );
 }
 function nav(to) {
+  clearToast();
   page = to;
   mode = 'all';
   genre = 'all';
@@ -312,188 +420,120 @@ function choose(rotate = false) {
   } else pick = rest.sort((a, b) => score(b) - score(a))[0];
   seen.add(pick.id);
 }
-function recommendation() {
-  const n = games.filter(suitable).length,
-    g = pick;
-  let why = '试试放宽人数或玩法筛选，也可以恢复之前排除的游戏。';
+function pickerDialog() {
+  const count = games.filter(suitable).length;
+  const g = pick;
+  let reason = '放宽人数或玩法条件，也可以恢复之前排除的游戏。';
   if (g) {
-    const reason = starred(g)
-      ? '你已把它加入想玩清单'
-      : g.recent
-        ? '近两周玩了 ' + hm(g.recent)
-        : g.minutes
-          ? '你累计玩了 ' + hm(g.minutes)
-          : '本机档案暂无游玩时长';
-    why =
-      reason +
-      '。' +
-      (Number(party) >= 2
-        ? g.groupNote || '建议在线组队 ' + groupLabel(g) + '，按原版人数筛选。'
-        : g.update
-          ? 'Steam 标记有更新，启动前可能要下载。'
-          : party === 'local'
-            ? '适合本地同屏。'
-            : has(g, 'online')
-              ? '支持在线联机。'
-              : has(g, 'local')
-                ? '适合本地同屏。'
-                : g.genres.slice(0, 2).join(' · '));
+    const hint = starred(g) ? '在你的想玩清单中' : g.recent
+      ? '近两周玩了 ' + hm(g.recent) : g.minutes ? '累计玩了 ' + hm(g.minutes) : '还没有本地时长记录';
+    let note = Number(party) >= 2 ? g.groupNote || '建议在线组队 ' + groupLabel(g) + '。'
+      : party === 'local' || !has(g, 'online') && has(g, 'local') ? '适合本地同屏。'
+      : has(g, 'online') ? '支持在线联机。' : g.genres.slice(0, 2).join(' · ');
+    reason = hint + '。' + note + (g.update ? ' Steam 提示有更新。' : '');
   }
-  let feature = g
-    ? '<section class="hero">' +
-      image(g, 'hero') +
-      '<div class="eyebrow">' +
-      icon('game') +
-      '今晚推荐</div><div class="heroContent"><h1 class="' +
-      (g.name.length > 13 ? 'long' : '') +
-      '">' +
-      esc(g.name) +
-      '</h1>' +
-      '<div class="meta"><span>' +
-      icon('people') +
-      esc(
-        Number(party) >= 2
-          ? groupLabel(g)
-          : has(g, 'coop')
-            ? '合作游戏'
-            : has(g, 'multi')
-              ? '多人游戏'
-              : has(g, 'solo')
-                ? '单人游戏'
-                : '本机游戏',
-      ) +
-      '</span><span>' +
-      icon('clock') +
-      hm(g.minutes) +
-      '</span><span>' +
-      icon('calendar') +
-      date(g) +
-      '</span></div>' +
-      '<div class="actions"><button class="btn primary" data-launch="' +
-      g.id +
-      '">' +
-      icon('play') +
-      '开始游戏</button><button class="btn ghost" data-open="' +
-      g.id +
-      '">游戏详情</button>' +
-      star(g, true) +
-      '</div></div></section>'
-    : '<section class="empty"><h2>暂时没有匹配的游戏</h2><p>具体人数只匹配已核对过的在线组队范围。</p><button class="btn" id="resetPicker">放宽筛选</button></section>';
-  return (
-    '<div class="spotlight">' +
-    feature +
-    '<section class="picker"><div><h2>' +
-    icon('dice') +
-    '今晚玩什么？</h2><p class="muted">按你的游戏记录和想玩清单挑选</p></div>' +
-    '<div class="fields"><div><small>一起玩的人数</small>' +
-    select('party', parties, party, '一起玩的人数') +
-    '</div><div><small>想玩哪种</small>' +
-    select('style', styles, style, '想玩哪种') +
-    '</div></div>' +
-    '<div><div class="row"><b>' +
-    n +
-    ' 款符合</b><button class="slim" id="ignored">已排除 ' +
-    games.filter(ignored).length +
-    ' 款 ' +
-    icon('right') +
-    '</button></div><p class="explain">' +
-    esc(why) +
-    '</p></div>' +
-    '<div class="pickerBottom"><button class="btn wide" id="roll" ' +
-    (n < 2 ? 'disabled' : '') +
-    '>' +
-    icon('shuffle') +
-    '换一个</button><button class="btn" ' +
-    (g ? 'data-skip="' + g.id + '"' : 'disabled') +
-    '>' +
-    icon('minus') +
-    '排除</button></div></section></div>'
-  );
+  dialog(`<section class="dialoginner picker">
+    <h2 id="modalTitle">今晚玩什么？</h2>
+    <p class="muted">根据你的想玩清单和游玩记录推荐。</p>
+    <div class="fields">
+      <div><small>一起玩的人数</small>${select('party', parties, party, '一起玩的人数')}</div>
+      <div><small>想玩哪种</small>${select('style', styles, style, '想玩哪种')}</div>
+    </div>
+    <div class="whatFits" aria-live="polite">
+      ${g ? '<div class="thumb">' + image(g, 'banner') + '</div>' : ''}
+      <div><strong>${g ? esc(g.name) : '暂无匹配'}</strong>
+      <small>${count} 款符合筛选</small></div>
+    </div>
+    <p>${esc(reason)}</p>
+    <div class="skipTools">
+      <button class="slim" id="ignored">已排除 ${games.filter(ignored).length} 款 ${icon('right')}</button>
+      ${g ? '<button class="slim" data-skip="' + g.id + '">' + icon('minus') + '排除这款</button>' : ''}
+    </div>
+    <div class="actions"><button class="btn" id="resetPicker">不限条件</button>
+    <button class="btn primary" data-close>完成</button></div></section>`);
 }
-function tile(g, wide = false) {
-  const tag = wide
-    ? date(g)
-    : sort === 'size'
-      ? storage(g.size)
-      : g.update
-        ? '有更新'
-        : g.genres[0] || date(g);
-  const text =
-    '<button class="tile" data-open="' +
-    g.id +
-    '" title="' +
-    esc(g.name) +
-    '"><div class="poster">' +
-    image(g, wide ? 'banner' : 'cover') +
-    '</div><span class="title">' +
-    esc(g.name) +
-    '</span><span class="caption"><b>' +
-    hm(sort === 'recent' && !wide ? g.recent : g.minutes) +
-    '</b><span>' +
-    tag +
-    '</span></span></button>';
-  return wide ? text : '<article class="game">' + text + star(g) + '</article>';
+function recommendation() {
+  const n = games.filter(suitable).length, g = pick;
+  const selectButton = `<button id="pickOptions" class="btn ghost" aria-haspopup="dialog" title="选择人数与玩法，管理已排除的游戏">
+    ${icon('adjust')} <span>${esc(parties[party])} · ${esc(styles[style])}</span></button>`;
+  if (!g) return `<section class="empty pickEmpty">${icon('adjust')}<h2>暂时没有匹配的游戏</h2>
+     <p>具体人数仅匹配已核对过的在线组队范围。换个玩法，或恢复已排除的游戏。</p>
+     <div class="actions">${selectButton}<button class="btn primary" id="resetPicker">放宽筛选</button></div></section>`;
+  const group = party === '1' ? '单人' : groupLabel(g) ||
+    (has(g, 'multi') ? '多人游戏' : has(g, 'solo') ? '单人游戏' : '本机游戏');
+  const feature = g.plan?.route || (has(g, 'coop') ? '合作游戏' : has(g, 'versus') ? '对战' : g.genres[0]);
+  const long = [...g.name].length;
+  return `<section class="hero feature" aria-label="今晚推荐">
+    ${image(g, 'hero')}
+    <div class="heroTop"><span class="eyebrow">${icon('shine')}今晚推荐</span>${selectButton}</div>
+    <div class="heroContent">
+      <h2 class="${long > 24 ? 'extraLong' : long > 12 ? 'long' : ''}" title="${esc(g.name)}">${esc(g.name)}</h2>
+      <div class="meta">
+        ${feature ? '<span>' + icon('game') + esc(feature) + '</span>' : ''}
+        <span>${icon('people')}${esc(group)}</span><span>${icon('clock')}${hm(g.minutes)}</span>
+        ${g.update ? '<span>有更新</span>' : ''}
+      </div>
+      <div class="actions">
+        <button class="btn primary" data-launch="${g.id}">${icon('play')}开始游戏</button>
+        <button class="btn ghost" data-open="${g.id}">游戏详情</button>
+        ${star(g, true)}
+        <button class="btn ghost" id="roll" ${n < 2 ? 'disabled' : ''} title="共 ${n} 款符合，随机换一个" aria-label="换一个">
+          ${icon('shuffle')}<span>换一个</span>
+        </button>
+      </div>
+    </div>
+  </section>`;
 }
-const recentCount = () =>
-  window.innerWidth <= 570 ? 2 : window.innerWidth <= 960 ? 3 : window.innerWidth <= 1170 ? 4 : 5;
+function tile(g, wide = false, tallCovers = false) {
+  const tag = wide ? date(g) : sort === 'size' ? storage(g.size)
+    : g.update ? '有更新' : g.genres[0] || date(g);
+  const time = hm(sort === 'recent' && !wide ? g.recent : g.minutes);
+  const list = !wide && prefs.view === 'list';
+  const cover = !wide && !list && tallCovers && g.pictures.includes('cover');
+  const format = list ? 'banner' : cover ? 'cover' : 'banner';
+  const item = `<button class="tile" data-open="${g.id}" title="${esc(g.name)}" draggable="false">
+    <span class="poster">${image(g, format)}</span>
+    <span class="tileInfo"><span class="title">${esc(g.name)}</span>
+      <span class="caption"><b>${time}</b><span>${esc(tag)}</span></span>
+    </span>
+    ${list ? '<span class="lastSeen">' + date(g) + '</span><span class="size">' + storage(g.size) + '</span>' : ''}
+  </button>`;
+  return wide ? item : '<article class="game">' + item + star(g) + '</article>';
+}
+function sectionLink(label, dest) {
+  return `<h2><button data-nav="${dest}">${label}${icon('forward')}</button></h2>`;
+}
 function row() {
-  let rr = recent(),
-    n = recentCount();
-  offset = Math.min(Math.max(0, rr.length - n), Math.max(0, offset));
-  return (
-    '<div class="sectionHead"><h2>最近玩过</h2><div class="more"><button data-nav="library" class="slim">全部游戏 ' +
-    icon('arrow') +
-    '</button><button class="icon" id="prev" aria-label="上一组" ' +
-    (!offset ? 'disabled' : '') +
-    '>' +
-    icon('left') +
-    '</button><button class="icon" id="next" aria-label="下一组" ' +
-    (offset + n >= rr.length ? 'disabled' : '') +
-    '>' +
-    icon('right') +
-    '</button></div></div><div class="recent">' +
-    (rr.length
-      ? rr
-          .slice(offset, offset + n)
-          .map((g) => tile(g, true))
-          .join('')
-      : '暂无启动记录') +
-    '</div>'
-  );
+  const list = recent();
+  return `<section id="history">
+    <div class="sectionHead">${sectionLink('最近玩过', 'library')}
+      ${list.length ? '<div class="more"><button class="icon" id="prev" aria-label="上一组">' + icon('left') +
+        '</button><button class="icon" id="next" aria-label="下一组">' + icon('right') + '</button></div>' : ''}
+    </div>
+    ${list.length ? '<div class="rail" role="region" aria-label="最近玩过的游戏"><div class="recent">' +
+       list.map((g) => tile(g, true)).join('') + '</div></div>'
+       : '<p class="muted noRecent">没有本地启动记录，可以从全部游戏里挑一款。</p>'}
+  </section>`;
 }
 function metrics() {
   const items = [
-    ['stack', '已安装游戏', games.length, '款'],
+    ['library', '已安装游戏', games.length, '款'],
     ['clock', '累计游玩', unit(total('minutes') / 60), '小时'],
     ['calendar', '近两周游玩', unit(total('recent') / 60), '小时'],
     ['people', '支持多人', games.filter((g) => has(g, 'multi')).length, '款'],
   ];
-  return (
-    '<div class="statline">' +
-    items
-      .map(
-        ([sym, k, n, u]) =>
-          '<div class="metric"><small>' +
-          icon(sym) +
-          k +
-          '</small><strong>' +
-          n +
-          '<em>' +
-          u +
-          '</em></strong></div>',
-      )
-      .join('') +
-    (page === 'home'
-      ? '<button class="icon" title="查看统计" aria-label="查看统计" data-nav="stats">' +
-        icon('arrow') +
-        '</button>'
-      : '') +
-    '</div>'
-  );
+  return `<section class="overview">${page === 'home'
+    ? '<div class="sectionHead">' + sectionLink('游玩概览', 'stats') + '</div>' : ''}
+    <div class="statline">${items.map(([sym, label, n, suffix]) =>
+      `<div class="metric"><span>${icon(sym)}</span><div><small>${label}</small><strong>${n}<em>${suffix}</em></strong></div></div>`
+    ).join('')}</div></section>`;
 }
 const norm = (s) => s.toLowerCase().replace(/[\s.·：:！!™®\-’']/g, '');
 function gallery() {
   let q = norm(search.value);
+  // Keep a stable aspect ratio when a search narrows the results. Some libraries only have headers.
+  const tallCovers = !data.demo && games.filter((g) => g.pictures.includes('cover')).length * 2 >= games.length;
+  const layout = prefs.view === 'list' ? ' isList' : tallCovers ? '' : ' landscape';
   let list = games.filter(
     (g) =>
       (page !== 'stars' || starred(g)) &&
@@ -544,15 +584,17 @@ function gallery() {
   );
   const blank = page === 'stars' && !games.some(starred);
   return (
-    '<div class="titlebar"><h1>' +
-    (page === 'stars' ? '想玩清单' : '全部游戏') +
-    '</h1><span class="muted">' +
+    '<div class="titlebar"><span class="muted">' +
     list.length +
     ' 款' +
     (q ? '匹配' : '') +
     ' · ' +
     storage(list.reduce((n, g) => n + g.size, 0)) +
-    '</span></div>' +
+    '</span><div class="viewSwitch" role="group" aria-label="排列方式">' +
+    ['grid','list'].map((key, i) => '<button data-view="' + key + '" aria-label="' + (i ? '列表' : '网格') +
+      '" title="' + (i ? '列表' : '网格') + '" aria-pressed="' + ((prefs.view || 'grid') === key) +
+      '">' + icon(i ? 'list' : 'library') + '</button>').join('') +
+    '</div></div>' +
     '<div class="filters"><div class="chips">' +
     chips +
     '</div><div class="sort">' +
@@ -560,8 +602,8 @@ function gallery() {
     select('sort', sortNames, sort, '排序方式') +
     '</div></div>' +
     (list.length
-      ? '<div class="grid">' + list.map((g) => tile(g)).join('') + '</div>'
-      : '<div class="empty"><h2>' +
+      ? '<div class="grid' + layout + '">' + list.map((g) => tile(g, false, tallCovers)).join('') + '</div>'
+      : '<div class="empty">' + icon(blank ? 'star' : 'search') + '<h2>' +
         (blank ? '还没有标记想玩的游戏' : '没有找到匹配的游戏') +
         '</h2><p>' +
         (blank ? '点击封面上的星标，留给下次开黑。' : '试试游戏英文名、中文名或 App ID。') +
@@ -589,7 +631,7 @@ function stats() {
           (g, i) =>
             '<button class="bar" data-open="' +
             g.id +
-            '"><div class="barLabel"><span>' +
+            '"><span class="chartArt">' + image(g, 'banner') + '</span><div class="barData"><div class="barLabel"><span>' +
             (i + 1) +
             '.　' +
             esc(g.name) +
@@ -597,7 +639,7 @@ function stats() {
             hm(g[key]) +
             '</b></div><div class="track"><div style="width:' +
             Math.max(1, (100 * g[key]) / list[0][key]) +
-            '%"></div></div></button>',
+            '%"></div></div></div></button>',
         )
         .join('') || '<p class="muted">本地还没有这段时间的时长记录。</p>') +
       '</section>'
@@ -605,7 +647,7 @@ function stats() {
   }
   let mp = games.filter((g) => has(g, 'multi')).reduce((n, g) => n + g.minutes, 0);
   return (
-    '<div class="titlebar"><h1>游玩统计</h1><span class="muted">' +
+    '<div class="titlebar"><span class="muted">' +
     esc(data.profile) +
     ' · 仅统计当前已安装的游戏</span></div>' +
     metrics() +
@@ -629,35 +671,37 @@ function stats() {
   );
 }
 function render() {
-  document.querySelectorAll('nav button').forEach((b) => {
-    if (b.dataset.nav === page) b.setAttribute('aria-current', 'page');
-    else b.removeAttribute('aria-current');
-  });
+  const samePage = document.body.dataset.page === page;
+  const left = samePage ? $('.rail')?.scrollLeft || 0 : 0;
+  clearRail?.();
+  clearRail = null;
+  chromeState();
   search.placeholder =
     page === 'team' ? '搜索联机游戏' : page === 'mods' ? '搜索模组或游戏' : '搜索游戏';
   search.setAttribute('aria-label', search.placeholder);
   if (page === 'mods') {
     Mods.render();
-    return;
-  }
-  if (!games.length) {
+  } else if (!games.length) {
     main.innerHTML = Mods.welcome();
-    return;
-  }
-  if (page === 'team') {
+  } else if (page === 'team') {
     Squad.render();
-    return;
-  }
-  if (page === 'home') {
+  } else if (page === 'home') {
     if (!pick || !suitable(pick)) choose();
-    main.innerHTML = recommendation() + '<section id="history">' + row() + '</section>' + metrics();
-  } else main.innerHTML = page === 'stats' ? stats() : gallery();
+    main.innerHTML = recommendation() + row() + metrics();
+    if ($('.rail')) clearRail = Motion.shelf($('.rail'), $('#prev'), $('#next'), left);
+  } else {
+    main.innerHTML = page === 'stats' ? stats() : gallery();
+  }
 }
 function dialog(content) {
+  const fresh = !modal.open;
   modal.innerHTML =
+    '<div class="grab" aria-hidden="true"></div>' +
     '<button class="icon close" data-close aria-label="关闭">' + icon('close') + '</button>' + content;
-  if (!modal.open) modal.showModal();
+  if (fresh) modal.showModal();
+  else modal.querySelector('[data-close]').focus({ preventScroll: true });
   modal.scrollTop = 0;
+  sheet.enter(fresh);
 }
 function groupLabel(g) {
   return g.groups ? g.groups[0] + (g.groups[0] === g.groups[1] ? '' : '–' + g.groups[1]) + ' 人' : '';
@@ -779,6 +823,7 @@ async function filterPicker() {
   seen.clear();
   pick = null;
   render();
+  if (modal.open && modal.querySelector('.picker')) pickerDialog();
   const n = ++seq,
     result = await api('prefs', { action: 'picker', value: { party, style }, rev: data.rev });
   if (n === seq) prefs = result;
@@ -788,6 +833,30 @@ document.addEventListener('click', async (ev) => {
   if (!b || !data || b.disabled) return;
   const a = b.dataset;
   try {
+    if (a.themeChoice) {
+      $('#themePicker').hidePopover();
+      const old = prefs.theme;
+      appearance(a.themeChoice);
+      try {
+        prefs = await api('prefs', { action: 'theme', value: a.themeChoice, rev: data.rev });
+      } catch (e) {
+        appearance(old);
+        throw e;
+      }
+      return;
+    }
+    if (a.view) {
+      if (a.view !== (prefs.view || 'grid')) await change('view', null, a.view);
+      $('[data-view="' + a.view + '"]')?.focus({ preventScroll: true });
+      return;
+    }
+    if (b.id === 'undo' && undoAction) {
+      const fn = undoAction;
+      clearToast();
+      await fn();
+      return;
+    }
+    if ('info' in a) return info();
     if (a.nav) {
       if (a.nav === 'mods') Mods.reset();
       return nav(a.nav);
@@ -810,25 +879,45 @@ document.addEventListener('click', async (ev) => {
     if (a.mode) {
       mode = a.mode;
       render();
+      main.querySelector('[data-mode="' + mode + '"]')?.focus({ preventScroll: true });
       return;
     }
     if (a.open) return details(byId(a.open));
     if (a.launch) return launch(byId(a.launch));
-    if ('close' in a) return modal.close();
+    if ('close' in a) return sheet.close();
     if (a.star || a.toggle) {
-      let g = byId(a.star || a.toggle),
-        add = !starred(g);
-      await change('stars', g, add);
-      if (a.toggle) details(g);
-      else toast(add ? '已加入想玩清单' : '已移出想玩清单');
+      const g = byId(a.star || a.toggle);
+      const add = !starred(g);
+      const wasKeyboard = b.matches(':focus-visible');
+      b.disabled = true;
+      try {
+        await change('stars', g, add);
+      } finally {
+        b.disabled = false;
+      }
+      if (a.toggle) {
+        details(g);
+        if (wasKeyboard) modal.querySelector('[data-toggle]')?.focus({ preventScroll: true });
+      } else {
+        const target = main.querySelector('[data-star="' + g.id + '"]');
+        if (wasKeyboard) (target || main.querySelector('.game button') || main).focus({ preventScroll: true });
+        toast(add ? '已加入想玩清单' : '已移出想玩清单',
+          add ? null : () => change('stars', g, true));
+      }
       return;
     }
     if (a.skip || a.restore || a.exclude) {
-      let g = byId(a.skip || a.restore || a.exclude);
+      const g = byId(a.skip || a.restore || a.exclude);
       await change('ignore', g, !ignored(g));
       if (a.restore) exclusions();
       else if (a.exclude) details(g);
-      else toast('已排除，可随时恢复');
+      else {
+        modal.close();
+        toast('已从推荐中排除', async () => {
+          pick = g;
+          await change('ignore', g, false);
+        });
+      }
       return;
     }
     switch (b.id) {
@@ -844,10 +933,8 @@ document.addEventListener('click', async (ev) => {
       case 'sync':
         await load(true);
         break;
-      case 'prev':
-      case 'next':
-        offset += (b.id === 'next' ? 1 : -1) * recentCount();
-        $('#history').innerHTML = row();
+      case 'pickOptions':
+        pickerDialog();
         break;
       case 'resetPicker':
         party = 'all';
@@ -857,10 +944,18 @@ document.addEventListener('click', async (ev) => {
       case 'ignored':
         exclusions();
         break;
-      case 'roll':
+      case 'roll': {
+        const keyboard = b.matches(':focus-visible');
         choose(true);
-        render();
+        const current = $('.feature');
+        if (current) {
+          current.outerHTML = recommendation();
+          $('.feature')?.classList.add('replaced');
+          if (keyboard) $('#roll')?.focus({ preventScroll: true });
+          if (pick) $('#announcement').textContent = '推荐 ' + pick.name;
+        } else render();
         break;
+      }
     }
   } catch (err) {
     toast(err.message);
@@ -895,7 +990,8 @@ search.addEventListener('input', () => {
   window.scrollTo({ top: 0 });
 });
 document.addEventListener('keydown', (e) => {
-  if (
+  if (e.key === 'Escape' && e.target === search && !search.value) search.blur();
+  if (!e.ctrlKey && !e.metaKey && !e.altKey &&
     e.key === '/' &&
     e.target !== search &&
     !['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName) &&
@@ -905,19 +1001,20 @@ document.addEventListener('keydown', (e) => {
     search.focus();
   }
 });
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    let box = modal.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)
-      modal.close();
-  }
+// A captured pointer can end outside the sheet even though the press began on its handle.
+let pressedBackdrop = false;
+function onBackdrop(e) {
+  if (e.target !== modal) return false;
+  const box = modal.getBoundingClientRect();
+  return e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+}
+modal.addEventListener('pointerdown', (e) => {
+  pressedBackdrop = e.isPrimary && e.button === 0 && onBackdrop(e);
 });
-let lastCount = recentCount();
-window.addEventListener('resize', () => {
-  if (lastCount !== recentCount() && $('#history')) {
-    lastCount = recentCount();
-    $('#history').innerHTML = row();
-  }
+modal.addEventListener('pointercancel', () => { pressedBackdrop = false; });
+modal.addEventListener('click', (e) => {
+  if (pressedBackdrop && onBackdrop(e)) sheet.close();
+  pressedBackdrop = false;
 });
 window.addEventListener('pagehide', () => navigator.sendBeacon('close', ''));
 setInterval(

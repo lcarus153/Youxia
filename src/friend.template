@@ -10,16 +10,33 @@
     <title>游匣 · 好友联机回执</title>
     <style>
       :root {
-        font:
-          15px/1.6 'Segoe UI',
-          'Microsoft YaHei UI',
-          sans-serif;
-        background: #101115;
-        color: #f5f7fa;
-        color-scheme: dark;
-        --dim: #abb1bf;
-        --lime: #c1f46c;
-        --line: #333741;
+        font: 15px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI',
+          'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+        color-scheme: light;
+        --ink: #171a24;
+        --dim: #646a77;
+        --accent: #0966d6;
+        --line: #dfe2ea;
+        --well: #f1f3f8;
+        --glass: #f8f9fce6;
+        --panel: #fff;
+        --tint: #e5efff;
+        background: var(--well);
+        color: var(--ink);
+        scroll-padding-bottom: 158px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --ink: #f7f8fc;
+          --dim: #b5bbcc;
+          --accent: #7cbaff;
+          --line: #373942;
+          --well: #111216;
+          --glass: #1a1b21e6;
+          --panel: #1d1e24;
+          --tint: #233856;
+        }
       }
       * {
         box-sizing: border-box;
@@ -67,9 +84,10 @@
       }
       section,
       .list {
-        background: #1b1d23;
-        border: 1px solid #2b2e37;
-        border-radius: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 21px;
+        box-shadow: 0 2px 8px #16203b06;
         padding: 22px 24px;
       }
       input,
@@ -78,16 +96,16 @@
       select {
         font: inherit;
         color: inherit;
-        background: #272a32;
-        border: 1px solid #383c47;
+        background: var(--well);
+        border: 1px solid var(--line);
         border-radius: 10px;
         min-height: 40px;
         padding: 8px 13px;
         min-width: 0;
       }
       input {
-        background: #16181e;
-        accent-color: var(--lime);
+        background: var(--well);
+        accent-color: var(--accent);
       }
       input[type='checkbox'] {
         width: 17px;
@@ -98,7 +116,7 @@
       input:focus-visible,
       button:focus-visible,
       select:focus-visible {
-        outline: 2px solid var(--lime);
+        outline: 2px solid var(--accent);
         outline-offset: 1px;
       }
       button,
@@ -106,21 +124,32 @@
       select {
         cursor: pointer;
       }
+      button {
+        padding-inline: 17px;
+        background: var(--panel);
+        border-radius: 30px;
+        font-weight: 550;
+        transition: transform .2s, border-color .16s;
+      }
+      button:active:not(:disabled) { transform: scale(.965); transition-duration: .07s; }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled), button { transform: none; transition: none; }
+      }
       button:hover {
-        border-color: #a6d956;
+        border-color: var(--accent);
       }
       button:disabled {
         opacity: 0.55;
         cursor: wait;
       }
       button.strong {
-        background: var(--lime);
-        color: #18220b;
+        background: #086cde;
+        color: white;
         border-color: transparent;
-        font-weight: 700;
+        font-weight: 600;
       }
       button.strong:hover {
-        background: #d2ff8e;
+        background: #0355bb;
       }
       #nickname {
         flex: 1;
@@ -134,11 +163,11 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #d4d9e5;
+        color: var(--ink);
         font-size: 14px;
       }
       #message {
-        color: var(--lime);
+        color: var(--accent);
         font-size: 14px;
         margin-top: 15px;
         overflow-wrap: anywhere;
@@ -148,7 +177,7 @@
       }
       .game {
         min-height: 69px;
-        border-bottom: 1px solid #323540;
+        border-bottom: 1px solid var(--line);
         gap: 16px;
       }
       .game:last-child {
@@ -171,8 +200,9 @@
         font-size: 14px;
       }
       .game select.on {
-        color: var(--lime);
-        border-color: #566740;
+        color: var(--accent);
+        border-color: transparent;
+        background: var(--tint);
       }
       .tools {
         margin: 24px 0 12px;
@@ -182,7 +212,7 @@
         width: 120px;
       }
       #summary {
-        color: var(--lime);
+        color: var(--accent);
         font-weight: 600;
       }
       footer {
@@ -190,10 +220,11 @@
         bottom: 0;
         left: 0;
         width: 100%;
-        background: #17191efc;
+        background: var(--glass);
+        backdrop-filter: blur(26px) saturate(155%);
         border-top: 1px solid var(--line);
         padding: 14px 0;
-        box-shadow: 0 -10px 25px #10111555;
+        box-shadow: 0 -4px 22px #13203b09;
       }
       .end {
         margin: auto;
@@ -216,14 +247,15 @@
         padding: 28px;
       }
       dialog {
-        background: #1b1d23;
-        color: white;
+        background: var(--panel);
+        color: var(--ink);
         border: 1px solid var(--line);
         border-radius: 16px;
         width: min(91vw, 530px);
       }
       dialog::backdrop {
-        background: #000a;
+        background: #09122466;
+        backdrop-filter: blur(7px);
       }
       textarea {
         width: 100%;
@@ -245,7 +277,7 @@
       }
       #receipt details {
         margin-bottom: 10px;
-        color: #dbe2eb;
+        color: var(--ink);
         font-size: 13px;
         overflow-wrap: anywhere;
       }
@@ -255,7 +287,15 @@
       h2 {
         margin: 0 0 12px;
       }
+      @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        footer { background: var(--panel); backdrop-filter: none; }
+        dialog::backdrop { backdrop-filter: none; }
+      }
       @media (max-width: 560px) {
+        h1 { letter-spacing: -.025em; text-wrap: balance; }
+        .tools #review { padding-inline: 11px; font-size: 13px; }
+        .list { padding-block: 0; }
+        .game { min-height: 64px; }
         main {
           padding-top: 20px;
           padding-bottom: 172px;
@@ -306,11 +346,20 @@
   <body>
     <main>
       <header>
-        <svg viewBox="0 0 44 44" aria-hidden="true">
-          <rect width="44" height="44" rx="14" fill="#c1f46c" />
-          <path d="M11 14 20 23 29 14h6l-15 16L5 14Z" fill="#141810" />
-          <circle cx="31" cy="28.5" r="3.6" fill="#141810" /></svg
-        >游匣<span>好友联机 · 离线填写</span>
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <linearGradient id="glass" x1="0.22" y1="0" x2=".72" y2="1">
+              <stop stop-color="#55b7ff"/><stop offset=".49" stop-color="#167bfa"/><stop offset="1" stop-color="#394bf0"/>
+            </linearGradient>
+            <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+            <linearGradient id="fold" x2="1" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#a6e2ff"/></linearGradient>
+          </defs>
+          <path d="M32 1C8 1 1 6 1 29v6c0 23 7 28 31 28s31-5 31-28v-6C63 6 56 1 32 1Z" fill="url(#glass)" stroke="url(#light)" stroke-width="1.5"/>
+          <path d="M7 38Q15 18 37 18Q55 18 60 25C57 7 49 4 30 4 11 4 5 10 5 28Z" fill="url(#light)" opacity=".4"/>
+          <path d="M12 21a3 3 0 0 1 3-3h6.5c1 0 2 .5 2.7 1.5l12.5 17-7.5 10.2L13 23.4q-1-1.4-1-2.4Z" fill="url(#fold)"/>
+          <path d="M25.4 41.3 40.5 19.6a4 4 0 0 1 3.3-1.6h5.7q4.5 0 2.2 3.7L33.5 46q-3.2 4.4-6.2 0l-1.9-2.7q-.7-1 0-2Z" fill="white"/>
+          <circle cx="46.8" cy="42.3" r="5.5" fill="#fff"/>
+        </svg>游匣<span>好友联机 · 离线填写</span>
       </header>
       <h1>我们有哪些游戏能一起玩？</h1>
       <p>起个昵称，勾选自己有的游戏。发回一份清单，房主就能帮大家挑游戏。</p>

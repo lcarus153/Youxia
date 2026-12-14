@@ -99,11 +99,19 @@ def verify(executable):
                 "team.js",
                 "mods.js",
                 "style.css",
+                "motion.js",
+                "mark.svg",
+                "alpine.png",
+                "postcards.png",
                 "team.css",
                 "mods.css",
                 "game.ico",
             ):
-                assert request(filename)
+                shipped = request(filename)
+                assert shipped
+                if filename in ("mark.svg", "alpine.png", "postcards.png", "motion.js", "game.ico"):
+                    expected = ROOT / "src" / filename
+                    assert shipped == expected.read_bytes(), filename
             data = json.loads(request("data"))
             assert data["demo"] and len(data["games"]) == example["games"]
             assert request("art/" + data["games"][0]["id"] + "/hero").startswith(b"<svg")
@@ -118,7 +126,11 @@ def verify(executable):
             request(
                 "prefs", {"rev": data["rev"], "action": "stars", "id": "3527290", "value": True}
             )
+            for kind, setting in (("theme", "dark"), ("view", "list")):
+                request("prefs", {"rev": data["rev"], "action": kind, "value": setting})
             request("refresh", {})
+            saved = json.loads(request("data"))["prefs"]
+            assert saved["theme"] == "dark" and saved["view"] == "list"
             assert json.loads(request("data"))["prefs"]["stars"] == ["3527290"]
             request("mode", {"value": "steam"})
             assert json.loads(request("data"))["games"] == []

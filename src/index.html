@@ -2,63 +2,103 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <title>游匣 · Steam 个人游戏中心</title>
     <link rel="icon" href="game.ico" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="team.css" />
     <link rel="stylesheet" href="mods.css" />
+    <script defer src="motion.js"></script>
     <script defer src="shelf.js"></script>
     <script defer src="team.js"></script>
     <script defer src="mods.js"></script>
   </head>
   <body>
-    <header>
-      <div class="frame top">
-        <button type="button" class="identity" data-nav="home" aria-label="回到首页">
-          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-            <rect width="44" height="44" rx="14" fill="currentColor" />
-            <path d="M11 14 20 23 29 14h6l-15 16L5 14Z" fill="#121816" />
-            <circle cx="31" cy="28.5" r="3.6" fill="#121816" />
-          </svg>
-          <span>游匣<small>STEAM 游戏中心</small></span>
+    <a class="skip-link" href="#main">跳到内容</a>
+    <aside class="sidebar" aria-label="游匣">
+      <div class="brand">
+        <button class="identity" data-nav="home" aria-label="游匣首页">
+          <img width="42" height="42" src="mark.svg" alt="" />
+          <span>游匣<small>YOUXIA</small></span>
         </button>
-        <nav aria-label="主要页面">
-          <button data-nav="home">首页</button>
-          <button data-nav="library">全部游戏</button>
-          <button data-nav="team">好友联机</button>
-          <button data-nav="mods">模组推荐</button>
-          <button data-nav="stars">想玩清单</button>
-          <button data-nav="stats">游玩统计</button>
-        </nav>
-        <div class="tools">
-          <label class="search"
-            ><span data-symbol="search"></span
-            ><input
-              type="search"
-              placeholder="搜索游戏"
-              id="search"
-              aria-label="搜索游戏名、类型或 App ID"
-              autocomplete="off"
-            /><kbd>/</kbd></label
-          >
-          <button class="icon" id="sync" aria-label="重新读取 Steam" title="重新读取 Steam">
-            <span data-symbol="refresh"></span>
-          </button>
-        </div>
+        <button class="icon" id="fold" title="收起侧栏" aria-label="收起侧栏" aria-expanded="true" aria-controls="primary">
+          <span data-symbol="sidebar"></span>
+        </button>
       </div>
-    </header>
-    <div id="demoBand" hidden class="frame"></div>
-    <main class="frame" id="main"><div class="empty">正在读取本机 Steam 库…</div></main>
-    <footer class="frame">
-      <span id="source"></span
-      ><span class="footTools"
-        ><button id="switchLibrary">体验模式</button
-        ><button id="info">数据说明 <span data-symbol="help"></span></button
-      ></span>
-    </footer>
+      <nav id="primary" aria-label="主要页面">
+        <span class="cursor" aria-hidden="true"></span>
+        <p>游戏库</p>
+        <button data-nav="home" aria-current="page" aria-label="首页" title="首页">
+          <span data-symbol="home"></span><span>首页</span>
+        </button>
+        <button data-nav="library" aria-label="全部游戏" title="全部游戏">
+          <span data-symbol="library"></span><span>全部游戏</span><b id="gameCount"></b>
+        </button>
+        <button data-nav="stars" aria-label="想玩清单" title="想玩清单">
+          <span data-symbol="star"></span><span>想玩清单</span><b id="starCount"></b>
+        </button>
+        <button data-nav="stats" aria-label="游玩统计" title="游玩统计">
+          <span data-symbol="chart"></span><span>游玩统计</span>
+        </button>
+        <p>联机与扩展</p>
+        <button data-nav="team" aria-label="好友联机" title="好友联机">
+          <span data-symbol="people"></span><span>好友联机</span>
+        </button>
+        <button data-nav="mods" aria-label="模组推荐" title="模组推荐">
+          <span data-symbol="puzzle"></span><span>模组推荐</span>
+        </button>
+      </nav>
+      <div class="sourcePanel">
+        <button id="info" title="数据说明" aria-label="数据说明">
+          <span data-symbol="help"></span><span>数据说明</span>
+        </button>
+        <button id="switchLibrary">
+          <span id="profileIcon"></span>
+          <span id="profileText"></span>
+          <span data-symbol="swap"></span>
+        </button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <div class="frame top">
+          <h1 id="pageTitle">现在玩</h1>
+          <button id="demoBand" hidden data-library="steam" title="示例数据，点击切换到本机 Steam">体验模式</button>
+          <div class="tools">
+            <label class="search" title="按 / 搜索">
+              <span data-symbol="search"></span>
+              <input type="search" placeholder="搜索游戏" id="search" aria-label="搜索游戏" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <button class="icon" id="sync" aria-label="重新读取 Steam" title="重新读取 Steam">
+              <span data-symbol="refresh"></span>
+            </button>
+            <button id="appearance" class="icon" aria-label="外观" title="外观" popovertarget="themePicker">
+              <span data-symbol="contrast"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="frame" id="main" tabindex="-1">
+        <div class="empty loading" role="status">正在读取本机 Steam 库…</div>
+      </main>
+      <footer class="frame">
+        <span id="source"></span>
+        <button data-info>数据说明</button>
+        <button id="mobileLibrary" data-library="demo">体验模式</button>
+      </footer>
+    </div>
+    <section id="themePicker" popover aria-label="外观">
+      <h2>外观</h2>
+      <div class="themes">
+        <button data-theme-choice="auto"><i></i>跟随系统</button>
+        <button data-theme-choice="light"><i></i>浅色</button>
+        <button data-theme-choice="dark"><i></i>深色</button>
+      </div>
+    </section>
     <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
     <div id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

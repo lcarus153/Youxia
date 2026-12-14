@@ -107,7 +107,7 @@ const Mods = (() => {
     return `<div class="mEntry">${data.modGames.includes(g.id) ? linkButton(g.id, '查看模组推荐') : ''}${has(g, 'workshop') ? sourceLink(workshop(g.id), '打开创意工坊') : ''}</div>`;
   }
   function welcome() {
-    return `<section class="empty mWelcome"><div class="mLogo">${icon('game')}</div><h1>还没找到本机游戏</h1><p>先打开 Steam，确认至少安装了一款游戏，再点重新读取。<br>没有安装 Steam 也可以用示例游戏库试试游匣。</p>
+    return `<section class="empty mWelcome"><div class="welcomeScene"><img src="alpine.png" alt="" /></div><h2>还没找到本机游戏</h2><p>先打开 Steam，安装游戏后点「重新读取」。<br>也可以直接体验示例游戏库。</p>
   <div class="actions"><button data-library="steam" class="btn primary">${icon('refresh')}重新读取</button><button class="btn" data-library="demo">体验示例库</button></div>
   <details><summary>Steam 装在其他目录？</summary><p>游匣会读取 Steam 登记的安装目录和其他库。也可启动时加上 <code>--steam "E:\\SteamLibrary"</code> 指定自己的库根目录，手动选择时不读取账号时长。</p></details></section>`;
   }
@@ -272,7 +272,7 @@ const Mods = (() => {
     const alt = games.filter((g) => has(g, 'workshop'));
     const ready = Object.values(jobs).filter((j) => j.state === 'ready').length;
     main.innerHTML = `<section class="mHub" data-mods>
-   <div class="mHeading"><div><h1>模组推荐</h1><p>${ids.length} 款游戏　·　${cache.length} 个项目　·　${cache.filter((m) => m.sha256).length} 个支持直下</p></div>
+   <div class="mHeading"><div><p>${ids.length} 款游戏　·　${cache.length} 个项目　·　${cache.filter((m) => m.sha256).length} 个支持直下</p></div>
    <div class="actions"><button data-modhelp class="slim">${icon('help')}下载说明</button>
    <button data-modfolder class="btn">${icon('folder')}下载目录<span id="mDone">${ready || ''}</span></button></div></div>
    <div class="mLayout"><aside><div class="mSide"><div class="mSideHead">选择游戏 <span>${inLibrary.length} 款在库</span></div><div class="mGames">${gamesList}</div></div>

@@ -1,4 +1,4 @@
-/* 好友联机，沿用游匣原有颜色、图标和字号。 */
+/* 好友联机 */
 [data-squad] [hidden] {
   display: none !important;
 }
@@ -29,7 +29,7 @@
 .sPickRow,
 .sGameInfo,
 .sFile,
-.sSummary .sLink {
+.sSummary > .sLink {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -62,11 +62,6 @@
   gap: 17px;
   flex-wrap: wrap;
 }
-.sTitle h1 {
-  font-size: 28px;
-  line-height: 1.36;
-  letter-spacing: 0.5px;
-}
 .sTitle p {
   font-size: 14px;
   color: var(--muted);
@@ -82,7 +77,7 @@
 .sRowActs .btn,
 .sMain .icon {
   min-height: 38px;
-  border-radius: 10px;
+  border-radius: 100px;
   padding-inline: 14px;
   font-size: 13.5px;
 }
@@ -99,13 +94,13 @@
   height: 17px;
 }
 .sLink {
-  color: var(--lime);
+  color: var(--accent);
   gap: 5px;
   font-size: 13.5px;
   font-weight: 600;
 }
 .sLink:hover {
-  color: #e1ffb7;
+  color: var(--accentHot);
 }
 .sBoard {
   display: grid;
@@ -113,13 +108,14 @@
   gap: 20px;
 }
 .sCrew {
-  padding: clamp(21px, 1.85vw, 30px);
+  padding: clamp(19px, 1.9cqw, 28px);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .sCrew h2,
 .sNothing h2 {
+  margin-bottom: 0;
   font-size: 20px;
   line-height: 1.25;
 }
@@ -130,8 +126,8 @@
     sans-serif;
   min-width: 23px;
   text-align: center;
-  color: var(--lime);
-  background: #c1f46c13;
+  color: var(--accent);
+  background: var(--tint);
   border-radius: 7px;
   padding-inline: 6px;
 }
@@ -147,8 +143,8 @@
 .sPerson,
 .sEmptyPerson {
   height: 43px;
-  border: 1px solid #414650;
-  background: #262932;
+  border: 1px solid var(--line);
+  background: var(--well);
   gap: 8px;
   padding: 5px 12px 5px 6px;
   border-radius: 24px;
@@ -157,15 +153,15 @@
   max-width: 100%;
 }
 .sHost {
-  background: #c1f46c0d;
-  border-color: #566340;
-  color: #d8eeb1;
+  background: var(--tint);
+  border-color: var(--selected);
+  color: var(--accent);
 }
 .sAvatar {
   display: inline-grid;
   place-items: center;
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--primary);
+  color: white;
   height: 29px;
   width: 29px;
   flex: none;
@@ -173,6 +169,7 @@
   font-size: 13px;
   font-weight: 700;
 }
+.sAvatar[class*=" c"] { color: var(--heroInk); }
 .sAvatar.c0 {
   background: #c3d6fd;
 }
@@ -194,8 +191,8 @@
   min-width: 0;
 }
 .sPerson.selected {
-  border-color: #7b9751;
-  background: #c1f46c0b;
+  border-color: var(--selected);
+  background: var(--tint);
 }
 .sPerson button:first-child {
   gap: 6px;
@@ -209,7 +206,7 @@
 }
 .sPerson svg {
   width: 15px;
-  color: var(--lime);
+  color: var(--accent);
 }
 .sEdit {
   height: 29px;
@@ -224,13 +221,13 @@
   width: 14px;
 }
 .sEdit:hover {
-  background: #ffffff12;
+  background: var(--hover);
 }
 .sEmptyPerson {
   padding: 0 14px;
-  border: 1px dashed #565c6b;
+  border: 1px dashed var(--muted);
   color: var(--soft);
-  background: #ffffff02;
+  background: var(--hover);
   font-weight: 500;
 }
 .sEmptyPerson svg {
@@ -250,17 +247,18 @@
   color: var(--muted);
 }
 .sStepper {
-  background: #111318a6;
-  border: 1px solid #363a45;
+  background: var(--well);
+  border: 1px solid var(--line);
   gap: 0;
   border-radius: 11px;
   padding: 2px;
 }
 .sStepper button {
+  box-shadow: var(--chipShadow);
   width: 31px;
   height: 29px;
   border-radius: 8px;
-  background: #282b33;
+  background: var(--raised);
   color: var(--soft);
 }
 .sStepper button svg {
@@ -279,7 +277,7 @@
   appearance: none;
 }
 .sStepper:focus-within {
-  border-color: var(--lime);
+  border-color: var(--accent);
 }
 .sHint {
   flex: 1;
@@ -298,7 +296,7 @@
 }
 .sHero,
 .sNothing {
-  min-height: 303px;
+  min-height: 310px;
   min-width: 0;
 }
 .sNothing {
@@ -317,17 +315,18 @@
 .sNothing > svg {
   width: 46px;
   height: 46px;
-  color: var(--lime);
+  color: var(--accent);
 }
 .hero.sHero {
-  padding: clamp(22px, 2.12vw, 35px);
-  background: linear-gradient(115deg, #25332f, #252837);
+  padding: clamp(20px, 2.58cqw, 35px);
+  background: linear-gradient(115deg, #263963, #252837);
 }
 .sHero:after {
   background:
-    linear-gradient(0deg, #0b0d11f5 0%, #0b0d1170 49%, #08090e15 90%),
+    linear-gradient(0deg, #070d23cb 0%, #070d233d 49%, #08090e0a 90%),
     linear-gradient(90deg, #12131648, #10111505 90%);
 }
+.sHero > img.art { object-position: 69% 51%; }
 .sHero > .sBetween {
   width: 100%;
 }
@@ -339,10 +338,11 @@
 .sHero .heroContent {
   margin-top: 30px;
 }
-.sHero h1 {
+.sHero h2 {
+  line-height: 1.16;
   font-size: clamp(31px, 3.15vw, 49px);
 }
-.sHero h1.long {
+.sHero h2.long {
   font-size: clamp(21px, 2vw, 35px);
 }
 .sHero .meta {
@@ -359,18 +359,17 @@
   margin-top: 29px;
 }
 .sTabs {
-  gap: 5px;
-  background: #1b1d23;
-  border: 1px solid #2e313b;
-  border-radius: 13px;
-  padding: 4px;
+  gap: 3px;
+  background: var(--well);
+  border-radius: .86rem;
+  padding: .22rem;
 }
 .sTabs button {
   height: 35px;
   border-radius: 9px;
   padding: 0 15px;
   font-size: 14px;
-  color: #adb3c1;
+  color: var(--soft);
   gap: 7px;
 }
 .sTabs button:hover {
@@ -380,16 +379,17 @@
   width: 16px;
 }
 .sTabs [aria-pressed='true'] {
-  background: #333a2c;
-  color: var(--lime);
-  box-shadow: 0 0 0 1px #55654166;
+  background: var(--raised);
+  color: var(--main);
+  font-weight: 610;
+  box-shadow: var(--chipShadow);
 }
 .sSort select,
 .sModal select {
   min-height: 38px;
   padding: 8px 33px 8px 13px;
-  background: #1b1d23;
-  border-color: #343842;
+  background: var(--panel);
+  border-color: var(--line);
   font-size: 13.5px;
 }
 .sTotals {
@@ -403,11 +403,12 @@
   font-size: 14px;
 }
 .sList {
-  border: 1px solid #2a2d36;
+  border: 1px solid var(--hair);
   border-radius: 17px;
   overflow: hidden;
-  background: #1a1c22;
+  background: var(--panel);
 }
+.sThumb .art { width: 100%; height: 100%; }
 .sRow {
   display: grid;
   align-items: center;
@@ -417,7 +418,7 @@
     ) auto;
   gap: clamp(12px, 1.7vw, 28px);
   padding: 13px clamp(14px, 1.4vw, 23px);
-  border-bottom: 1px solid #2d3039;
+  border-bottom: 1px solid var(--hair);
 }
 .sRow:last-child,
 .sPickRow:last-child,
@@ -426,7 +427,7 @@
   border-bottom: 0;
 }
 .sRow:hover {
-  background: #ffffff04;
+  background: var(--hover);
 }
 .sName,
 .sFiles {
@@ -436,7 +437,7 @@
 }
 .sThumb {
   width: clamp(102px, 8.8vw, 149px);
-  background: #30333e;
+  background: var(--well);
   aspect-ratio: 460/215;
   border-radius: 9px;
   overflow: hidden;
@@ -477,21 +478,21 @@
   padding: 2px 9px;
   width: fit-content;
   max-width: 100%;
-  color: #bfc4d0;
-  background: #2a2e38;
+  color: var(--soft);
+  background: var(--well);
 }
 .sMark.lime {
-  color: #c5ef83;
-  background: #293423;
+  color: var(--positive);
+  background: var(--positiveBg);
 }
 .sMark.amber,
 .sWarn {
-  color: #ffcf8e;
-  background: #423422;
+  color: var(--warning);
+  background: var(--warningBg);
 }
 .sMark.blue {
-  color: #b2d0ff;
-  background: #23324a;
+  color: var(--accent);
+  background: var(--tint);
 }
 .sFiles {
   font-size: 13px;
@@ -518,10 +519,10 @@
   padding-inline: 14px;
 }
 .sSummary {
-  border-top: 1px solid #343842;
+  border-top: 1px solid var(--line);
   padding-top: 7px;
 }
-.sSummary .sLink {
+.sSummary > .sLink {
   margin-top: 10px;
 }
 
@@ -535,7 +536,7 @@ dialog:has(.sModal.sWide) {
 .sModal input[type='checkbox'] {
   width: 17px;
   height: 17px;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
   flex: none;
   margin: 0;
   cursor: pointer;
@@ -543,7 +544,7 @@ dialog:has(.sModal.sWide) {
 .sModal input:focus,
 .sModal textarea:focus,
 .sStepper input:focus {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 .sModal .sStepper input {
@@ -572,8 +573,8 @@ dialog:has(.sModal.sWide) {
 .sBundle,
 .sSaved {
   border-radius: 13px;
-  border: 1px solid #373d49;
-  background: #232731;
+  border: 1px solid var(--line);
+  background: var(--well);
   padding: 16px 18px;
 }
 .sOption {
@@ -585,7 +586,7 @@ dialog:has(.sModal.sWide) {
 }
 .sOption svg,
 .sSaved svg {
-  color: var(--lime);
+  color: var(--accent);
   width: 23px;
   height: 23px;
 }
@@ -599,7 +600,7 @@ dialog:has(.sModal.sWide) {
   color: var(--muted);
 }
 .sOption:hover {
-  border-color: #728751;
+  border-color: var(--accent);
 }
 .sField,
 .sRange label {
@@ -618,9 +619,9 @@ dialog:has(.sModal.sWide) {
 }
 .sText,
 .sFile {
-  border: 1px solid #3a404c;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #15181e;
+  background: var(--control);
   line-height: 1.65;
   font-family: inherit;
   font-size: 14px;
@@ -638,9 +639,9 @@ dialog:has(.sModal.sWide) {
   margin-bottom: 15px;
   position: relative;
   padding: 24px;
-  border: 1px dashed #62724a;
-  color: var(--lime);
-  background: #c1f46c08;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  background: var(--tint);
 }
 .sFile input {
   opacity: 0;
@@ -650,7 +651,7 @@ dialog:has(.sModal.sWide) {
   cursor: pointer;
 }
 .sFile:focus-within {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
 }
 .sSaved {
   margin-top: 16px;
@@ -675,7 +676,7 @@ dialog:has(.sModal.sWide) {
   margin-top: 10px;
 }
 .sBundle > div svg {
-  color: var(--lime);
+  color: var(--accent);
 }
 .sKit {
   margin-top: 10px;
@@ -704,7 +705,7 @@ dialog:has(.sModal.sWide) {
   margin: 14px 0;
   padding: 10px 16px 14px;
   min-width: 0;
-  border: 1px solid #414855;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 .sScope legend {
@@ -721,7 +722,7 @@ dialog:has(.sModal.sWide) {
 }
 .sScopeChoices input {
   margin: 0;
-  accent-color: var(--lime);
+  accent-color: var(--accent);
   width: 16px;
   height: 16px;
 }
@@ -731,10 +732,10 @@ dialog:has(.sModal.sWide) {
 #sImpact {
   margin-top: 9px;
   font-size: 13px;
-  color: var(--lime);
+  color: var(--accent);
 }
 #sImpact.removing {
-  color: #ffcf8e;
+  color: var(--warning);
 }
 .sEditList select {
   min-width: 0;
@@ -748,8 +749,8 @@ dialog:has(.sModal.sWide) {
 .sPickList,
 .sCheckPanel,
 .sMods {
-  border: 1px solid #333843;
-  background: #15171d;
+  border: 1px solid var(--line);
+  background: var(--well);
   border-radius: 13px;
   padding: 0 16px;
 }
@@ -763,7 +764,7 @@ dialog:has(.sModal.sWide) {
   font-size: 14px;
   min-height: 52px;
   padding: 11px 0;
-  border-bottom: 1px solid #2d313a;
+  border-bottom: 1px solid var(--hair);
 }
 .sPickRow span {
   flex: 1;
@@ -775,7 +776,7 @@ dialog:has(.sModal.sWide) {
 .sPickRow select,
 .sGameInfo select,
 .sSub select {
-  background: #262b34;
+  background: var(--control);
   max-width: 205px;
 }
 .sPickRow:has([data-choose]) {
@@ -785,7 +786,7 @@ dialog:has(.sModal.sWide) {
   color: var(--muted);
 }
 .sPickRow:has(option:checked:not([value=''])) select {
-  color: #d9f5b0;
+  color: var(--accent);
 }
 .sMini {
   margin-top: 11px;
@@ -810,7 +811,7 @@ dialog:has(.sModal.sWide) {
 }
 .sDanger,
 .sDanger:hover:not(:disabled) {
-  color: #ffac9e;
+  color: var(--danger);
 }
 .sActions .sDanger {
   margin-left: auto;
@@ -820,10 +821,10 @@ dialog:has(.sModal.sWide) {
   gap: 10px;
   position: sticky;
   bottom: 0;
-  background: #1b1e25;
+  background: var(--panel);
   padding: 16px 0 20px;
-  margin: 14px 0 -20px;
-  border-top: 1px solid #333942;
+  margin: 14px 0 -1.9rem;
+  border-top: 1px solid var(--line);
   z-index: 1;
 }
 .sModal .sActions .btn {
@@ -851,7 +852,7 @@ dialog:has(.sModal.sWide) {
 .sModal .sFine {
   font-size: 12.5px;
   line-height: 1.7;
-  color: #aab1c0;
+  color: var(--muted);
   margin: 10px 0;
 }
 .sSources {
@@ -890,7 +891,7 @@ dialog:has(.sModal.sWide) {
   max-height: clamp(200px, 44vh, 500px);
 }
 .sMods:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .sPartyLine > *,
@@ -899,7 +900,7 @@ dialog:has(.sModal.sWide) {
 }
 .sPartyLine,
 .sMod {
-  border-bottom: 1px solid #2b2f38;
+  border-bottom: 1px solid var(--hair);
   font-size: 13.5px;
   min-height: 50px;
   padding: 10px 0;
@@ -951,19 +952,19 @@ dialog:has(.sModal.sWide) {
   line-height: 1.6;
 }
 #sError {
-  color: #ffc7bf;
-  background: #3b292d;
+  color: var(--danger);
+  background: var(--dangerBg);
   scroll-margin-block: 90px;
 }
 #sError.ok {
-  color: var(--lime);
-  background: #293423;
+  color: var(--positive);
+  background: var(--positiveBg);
 }
 .sModal select {
   white-space: normal;
 }
 
-@media (max-width: 1170px) {
+@container stage (max-width: 1170px) {
   .sBoard {
     gap: 16px;
   }
@@ -987,19 +988,7 @@ dialog:has(.sModal.sWide) {
     padding: 0 10px;
   }
 }
-@media (max-width: 1010px) {
-  .top {
-    gap: 24px;
-  }
-  nav {
-    gap: 18px;
-  }
-  .tools {
-    gap: 8px;
-  }
-  .search {
-    width: 163px;
-  }
+@container stage (max-width: 1010px) {
   .sTitle > div:first-child {
     gap: 10px;
   }
@@ -1083,18 +1072,11 @@ dialog:has(.sModal.sWide) {
     display: none;
   }
 }
-@media (max-width: 790px) {
-  .top,
-  nav {
-    gap: 0;
-  }
+@container stage (max-width: 790px) {
   .sTitle {
     flex-wrap: wrap;
     gap: 13px;
     margin-bottom: 15px;
-  }
-  .sTitle h1 {
-    font-size: 24px;
   }
   .sBoard {
     display: flex;
@@ -1192,20 +1174,7 @@ dialog:has(.sModal.sWide) {
     flex-wrap: nowrap;
   }
 }
-@media (max-width: 590px) {
-  .tools {
-    gap: 7px;
-  }
-  .search {
-    width: 36vw;
-    min-width: 90px;
-  }
-  nav button {
-    font-size: 13px;
-  }
-  .sTitle h1 {
-    font-size: 23px;
-  }
+@media (max-width: 650px) {
   .sTitle p {
     display: block;
   }
@@ -1386,12 +1355,6 @@ dialog:has(.sModal.sWide) {
   }
 }
 @media (max-width: 410px) {
-  .top .identity small {
-    display: none;
-  }
-  .sTitle h1 {
-    font-size: 21px;
-  }
   .sTitle .sQuick {
     gap: 4px;
   }

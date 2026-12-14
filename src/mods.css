@@ -1,14 +1,4 @@
-/* Shared shell and the local catalogue */
-header .top {
-  gap: clamp(22px, 4vw, 66px);
-}
-header nav {
-  gap: clamp(15px, 2vw, 35px);
-}
-header .search {
-  width: clamp(142px, 16.8vw, 270px);
-}
-.footTools,
+/* 模组目录及游戏库引导 */
 .mHeading,
 .mHeading > div:first-child,
 .mJump,
@@ -22,32 +12,10 @@ header .search {
 .mGames button,
 .mPolicy,
 .mDetailFoot,
-.mDetails > div,
-#demoBand > div {
+.mDetails > div {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-#demoBand > div {
-  justify-content: space-between;
-  padding: 11px 18px;
-  border-radius: 12px;
-  background: #202521;
-  color: #d8e2c9;
-  font-size: 13px;
-}
-#demoBand {
-  margin-top: 16px;
-}
-#demoBand button {
-  font-size: 13px;
-  color: var(--lime);
-}
-#demoBand svg {
-  width: 15px;
-}
-.footTools {
-  gap: 20px;
 }
 .mHeading,
 .mFilters,
@@ -66,11 +34,6 @@ header .search {
 }
 .mHeading .actions {
   gap: 18px;
-}
-.mHeading h1,
-.mWelcome h1 {
-  font-size: 28px;
-  line-height: 1.36;
 }
 .mHeading p,
 .mWelcome p,
@@ -92,45 +55,39 @@ header .search {
   height: 16px;
 }
 .mWelcome {
-  padding: 72px 24px;
-  line-height: 1.8;
+  background: var(--side);
+  overflow: hidden;
+  padding: 0 0 2.4rem;
 }
+.welcomeScene {
+  margin-bottom: .9rem;
+  width: 100%;
+  height: clamp(12rem, 25cqw, 22rem);
+  overflow: hidden;
+}
+.welcomeScene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 69% 55%;
+}
+.mWelcome > :not(.welcomeScene) { padding-inline: 1.1rem; text-wrap: balance; }
+.mWelcome h2 { font-size: clamp(1.42rem, 2.32cqw, 2rem); }
+.mWelcome p { font-size: .93rem; line-height: 1.8; }
 .mWelcome .actions {
   justify-content: center;
-  margin: 20px 0;
+  margin-bottom: .5rem;
 }
-.mWelcome h1 {
-  margin: 19px 0 7px;
-}
-.mWelcome details {
-  max-width: 520px;
-  margin: 36px auto 0;
-}
-.mWelcome summary {
-  color: var(--soft);
-  cursor: pointer;
-}
-.mLogo {
-  background: #b8f97219;
-  color: var(--lime);
-  width: 58px;
-  height: 58px;
-  border-radius: 19px;
-  display: grid;
-  place-items: center;
-  margin: auto;
-}
-.mLogo svg {
-  width: 32px;
-  height: 32px;
-}
+.mWelcome details { max-width: 34rem; }
+.mWelcome details p { overflow-wrap: anywhere; font-size: .86rem; margin-top: .75rem; }
+.mWelcome summary { color: var(--soft); }
 .mEntry {
   margin: 16px 0 6px;
   gap: 18px;
   flex-wrap: wrap;
 }
 .mJump {
-  color: var(--lime);
+  color: var(--accent);
   font-size: 14px;
   gap: 6px;
 }
@@ -139,7 +96,7 @@ header .search {
 }
 .mLayout {
   display: grid;
-  grid-template-columns: clamp(211px, 20.5vw, 288px) minmax(0, 1fr);
+  grid-template-columns: clamp(210px, 24cqw, 288px) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
 }
@@ -149,8 +106,8 @@ header .search {
 .mSide,
 .mWork,
 .mList {
-  background: #1b1d23;
-  border: 1px solid #2d3039;
+  background: var(--panel);
+  border: 1px solid var(--hair);
   border-radius: 17px;
   overflow: hidden;
 }
@@ -169,7 +126,7 @@ header .search {
 .mWork a {
   justify-content: space-between;
   white-space: normal;
-  color: #bbc1cf;
+  color: var(--soft);
 }
 .mSideHead {
   padding: 6px 7px 14px;
@@ -198,12 +155,12 @@ header .search {
   border-radius: 11px;
 }
 .mGames button:hover {
-  background: #272a32;
+  background: var(--hover);
 }
 .mGames button[aria-pressed='true'] {
-  background: #2b3227;
-  border-color: #475734;
-  color: var(--lime);
+  background: var(--tint);
+  border-color: var(--selected);
+  color: var(--accent);
 }
 .mGames button .mTitle {
   font-size: 14px;
@@ -225,12 +182,12 @@ header .search {
   flex: none;
   border-radius: 8px;
   overflow: hidden;
-  background: #333844;
-  color: #c9d2db;
+  background: var(--well);
+  color: var(--soft);
 }
-.mThumb img {
+.mThumb .art {
   width: 100%;
-  height: 41px;
+  height: 100%;
   object-fit: cover;
 }
 .mQty {
@@ -240,7 +197,7 @@ header .search {
   font-weight: 500;
 }
 .mGames button[aria-pressed='true'] .mQty {
-  color: var(--lime);
+  color: var(--accent);
 }
 .mBanner {
   border-radius: 18px;
@@ -249,7 +206,8 @@ header .search {
   position: relative;
   isolation: isolate;
   padding: 27px 30px;
-  background: #242730;
+  color: white;
+  background: #1d243c;
   gap: 13px;
 }
 .mBanner > .art,
@@ -266,7 +224,7 @@ header .search {
     linear-gradient(0deg, #10111690, transparent 65%);
 }
 .mBanner.mPlain {
-  background: radial-gradient(ellipse at 85% 100%, #658a66 0, #38464f 33%, #272e38 70%);
+  background: radial-gradient(ellipse at 85% 100%, #608cef 0, #4a59a1 33%, #262d51 70%);
 }
 .mBanner > div {
   min-width: 0;
@@ -283,7 +241,7 @@ header .search {
   color: #e1e4ea;
 }
 .mBanner span {
-  color: var(--lime);
+  color: #f0f5ff;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -305,10 +263,13 @@ header .search {
 }
 .mTabs {
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 3px;
+  background: var(--well);
+  padding: .22rem;
+  border-radius: .86rem;
 }
 .mTabs button {
-  padding: 8px 15px;
+  padding: 6px 14px;
   color: var(--muted);
   font-size: 13.5px;
   border-radius: 9px;
@@ -316,10 +277,10 @@ header .search {
   font-weight: 500;
 }
 .mTabs button[aria-pressed='true'] {
-  background: #2c3725;
-  border-color: #465538;
-  color: var(--lime);
-  font-weight: 650;
+  background: var(--raised);
+  box-shadow: var(--chipShadow);
+  color: var(--main);
+  font-weight: 610;
 }
 .mPolicy,
 .mDialog p.mFine {
@@ -333,10 +294,10 @@ header .search {
 }
 .mPolicy svg {
   width: 16px;
-  color: #a9cd7d;
+  color: var(--accent);
 }
 .mList {
-  background: #1a1c22;
+  background: var(--panel);
 }
 .mRow {
   display: grid;
@@ -344,13 +305,13 @@ header .search {
   gap: 26px;
   align-items: center;
   padding: 20px 25px;
-  border-bottom: 1px solid #2c3039;
+  border-bottom: 1px solid var(--hair);
 }
 .mRow:last-child {
   border-bottom: none;
 }
 .mRow:hover {
-  background: #ffffff02;
+  background: var(--hover);
 }
 .mRowBody {
   min-width: 0;
@@ -364,30 +325,31 @@ header .search {
 .mOk,
 .mSoft,
 .mWarn {
-  color: #bbd3fc;
-  background: #273347;
+  color: var(--accent);
+  background: var(--tint);
   border-radius: 6px;
   padding: 2px 8px;
   display: inline-block;
   font-size: 12px;
 }
 .mOk {
-  color: #c7e995;
-  background: #2b3924;
+  color: var(--positive);
+  background: var(--positiveBg);
 }
 .mSoft {
   color: var(--soft);
-  background: #2a2c34;
+  background: var(--well);
 }
 .mWarn {
-  color: #f3cb8c;
-  background: #453528;
+  color: var(--warning);
+  background: var(--warningBg);
 }
 .mDim {
-  color: #9ba3b3;
+  color: var(--muted);
   letter-spacing: 0.3px;
 }
 .mItemTitle {
+  font-weight: 640;
   white-space: normal;
   text-align: left;
   justify-content: flex-start;
@@ -398,13 +360,13 @@ header .search {
   overflow-wrap: anywhere;
 }
 .mItemTitle svg {
-  color: #878e9e;
+  color: var(--muted);
   width: 16px;
 }
 .mRow p {
   font-size: 14px;
   line-height: 1.65;
-  color: #c6cbd4;
+  color: var(--soft);
   overflow-wrap: anywhere;
 }
 .mBy {
@@ -431,12 +393,12 @@ header .search {
 }
 .mBy .mSource {
   padding-left: 14px;
-  border-left: 1px solid #393e48;
+  border-left: 1px solid var(--line);
 }
 .mNotice,
 .mCaution {
   font-size: 12.5px;
-  color: #ebc48a;
+  color: var(--warning);
   line-height: 1.6;
   margin-top: 9px;
 }
@@ -451,18 +413,18 @@ header .search {
 .mDialog .mTask small {
   font-size: 12px;
   margin: 0;
-  color: #a3aaba;
+  color: var(--muted);
   text-align: center;
   line-height: 1.45;
 }
 .mTask small.mError,
 .mDialog .mTask small.mError {
-  color: #ffbfad;
+  color: var(--danger);
 }
 .mTask .mDownload {
   font-size: 14px;
   min-height: 39px;
-  border-radius: 10px;
+  border-radius: 100px;
   padding-inline: 12px;
   min-width: 132px;
 }
@@ -471,12 +433,13 @@ header .search {
   height: 17px;
 }
 .mDownload.mSaved {
-  background: #2a3325;
-  color: var(--lime);
-  border-color: #526a39;
+  background: var(--positiveBg);
+  color: var(--positive);
+  border-color: var(--positiveBg);
 }
 .mDownload.mProgress {
-  background: linear-gradient(90deg, #475e38 var(--ratio), #2c303a var(--ratio));
+  background: linear-gradient(90deg, var(--tint) var(--ratio), var(--well) var(--ratio));
+  color: var(--main);
 }
 .mDialog h2 {
   margin: 10px 0;
@@ -486,14 +449,14 @@ header .search {
 }
 .mDetails {
   padding: 6px 16px;
-  border: 1px solid #363a45;
+  border: 1px solid var(--line);
   border-radius: 13px;
-  background: #15181e;
+  background: var(--control);
 }
 .mDetails > div {
   padding: 10px 0;
   font-size: 13px;
-  border-bottom: 1px solid #2c3039;
+  border-bottom: 1px solid var(--hair);
   overflow-wrap: anywhere;
 }
 .mDetails > div:last-child {
@@ -518,7 +481,7 @@ header .search {
   justify-content: flex-start;
   overflow-wrap: anywhere;
   min-width: 0;
-  color: var(--lime);
+  color: var(--accent);
 }
 .mBack {
   display: block;
@@ -532,8 +495,8 @@ header .search {
   line-height: 1.6;
   margin: 12px 0;
   padding: 0 16px;
-  background: #22272c;
-  border: 1px solid #394347;
+  background: var(--well);
+  border: 1px solid var(--line);
   border-radius: 13px;
   overflow-wrap: anywhere;
 }
@@ -541,10 +504,10 @@ header .search {
   cursor: pointer;
   padding: 12px 0;
   font-weight: 600;
-  color: var(--lime);
+  color: var(--accent);
 }
 .mPlan summary:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .mPlan p.mFine {
@@ -558,7 +521,7 @@ header .search {
 }
 .mPlan li {
   counter-increment: dep;
-  border-top: 1px solid #383f46;
+  border-top: 1px solid var(--hair);
   position: relative;
   padding: 12px 0 12px 30px;
 }
@@ -573,8 +536,8 @@ header .search {
   text-align: center;
   border-radius: 50%;
   font-size: 12px;
-  background: #353d44;
-  color: #e2e9ee;
+  background: var(--raised);
+  color: var(--soft);
 }
 .mPlanTitle,
 .mPlanTags {
@@ -612,22 +575,10 @@ header .search {
 }
 #mDone:not(:empty) {
   font-variant-numeric: tabular-nums;
-  color: var(--lime);
+  color: var(--accent);
 }
 
-@media (max-width: 1120px) {
-  header .top {
-    gap: 22px;
-  }
-  header nav {
-    gap: 16px;
-  }
-  header nav button {
-    font-size: 14px;
-  }
-  header .search {
-    width: 148px;
-  }
+@container stage (max-width: 1120px) {
   .mRow {
     padding: 18px 20px;
     gap: 16px;
@@ -646,16 +597,7 @@ header .search {
     gap: 16px;
   }
 }
-@media (max-width: 960px) {
-  header .top {
-    gap: 17px;
-  }
-  header nav {
-    gap: 12px;
-  }
-  header nav button {
-    font-size: 13px;
-  }
+@container stage (max-width: 960px) {
   .mHeading > div:first-child {
     gap: 10px;
   }
@@ -669,23 +611,7 @@ header .search {
     padding: 7px 11px;
   }
 }
-@media (max-width: 850px) {
-  header .top {
-    flex-wrap: wrap;
-    height: auto;
-    gap: 0;
-    padding-top: 13px;
-  }
-  header nav {
-    order: 3;
-    width: 100%;
-    height: 49px;
-    justify-content: space-around;
-    gap: 0;
-  }
-  header .identity small {
-    display: block;
-  }
+@container stage (max-width: 850px) {
   .mLayout {
     display: flex;
     flex-direction: column;
@@ -717,7 +643,7 @@ header .search {
     display: flex;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: #484d57 transparent;
+    scrollbar-color: var(--line) transparent;
   }
   .mGames button {
     width: auto;
@@ -737,12 +663,6 @@ header .search {
   }
 }
 @media (max-width: 630px) {
-  header .search {
-    width: 35vw;
-  }
-  .mHeading h1 {
-    font-size: 24px;
-  }
   .mHeading .actions {
     width: 100%;
     justify-content: space-between;
@@ -773,7 +693,7 @@ header .search {
     padding: 7px 8px;
   }
   .mThumb,
-  .mThumb img {
+  .mThumb .art {
     width: 37px;
     height: 34px;
   }
@@ -837,41 +757,13 @@ header .search {
     align-items: start;
   }
   .mWelcome {
-    padding: 44px 15px;
-  }
-  .mWelcome h1 {
-    font-size: 22px;
+    padding-bottom: 1.75rem;
   }
   .mWelcome .btn {
     padding-inline: 10px;
   }
-  #demoBand > div {
-    font-size: 12px;
-    gap: 8px;
-    padding-inline: 11px;
-  }
-  #demoBand button {
-    font-size: 12px;
-    white-space: normal;
-  }
-  footer {
-    flex-wrap: wrap;
-  }
-  .footTools {
-    width: 100%;
-    justify-content: space-between;
-  }
 }
 @media (max-width: 450px) {
-  header nav {
-    justify-content: space-between;
-    overflow: auto;
-    gap: 8px;
-    scrollbar-width: none;
-  }
-  header nav button {
-    font-size: 12.5px;
-  }
   .mHeading > div:first-child p {
     font-size: 12px;
   }
@@ -881,12 +773,6 @@ header .search {
   }
 }
 @media (max-width: 359px) {
-  header nav {
-    gap: 5px;
-  }
-  header nav button {
-    font-size: 11.5px;
-  }
   .mTabs button {
     padding-inline: 3px;
   }

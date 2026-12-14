@@ -470,7 +470,7 @@ const Squad = (() => {
       return `<div class="panel sNothing">${icon('game')}<h2>还没有合适的推荐</h2><p>可切换到全部玩法，或调整人数与筛选。</p>${cmd('reset', '看全部游戏', 'stack', 'btn')}</div>`;
     const { g, r, place } = e;
     return `<article class="hero sHero"> <div class="sBetween"><span class="eyebrow">${icon('people')}${e.n} 人推荐</span>${cmd('shuffle', '换一款', 'shuffle', 'btn ghost')}</div>
-   ${image(g, 'hero')}<div class="heroContent"><h1 class="${g.name.length > 15 ? 'long' : ''}">${esc(g.name)}</h1>
+   ${image(g, 'hero')}<div class="heroContent"><h2 class="${g.name.length > 15 ? 'long' : ''}">${esc(g.name)}</h2>
    <div class="meta"><span>${icon(place)}${modesT[place]}</span><span>${icon('people')}${nr(r)}</span><span>${esc(g.plan.route || e.state)}</span>${e.rows.length ? '<span>' + esc(e.state) + '</span>' : ''}</div>
    <div class="actions">${cmd('inspect', '联机准备', 'sliders', 'btn primary', g.id)}${cmd('invite', '复制邀请', 'copy', 'btn ghost', g.id)}${launchBtn(g, '启动', 'btn ghost')}</div></div>
   </article>`;
@@ -533,7 +533,7 @@ const Squad = (() => {
     const current = pool.find((e) => e.g.id === picked);
     const common = list.filter((e) => e.common).length,
       installed = list.filter((e) => e.installed).length;
-    main.innerHTML = `<section data-squad class="sMain"><div class="sTitle sBetween"><div><h1>好友联机</h1><p>本机 ${mp().length} 款多人游戏<span>·</span>${roster().active.length ? '已选 ' + roster().active.length + ' 位好友' : '共 ' + roster().members.length + ' 位好友'}</p></div>
+    main.innerHTML = `<section data-squad class="sMain"><div class="sTitle sBetween"><div><p>本机 ${mp().length} 款多人游戏<span>·</span>${roster().active.length ? '已选 ' + roster().active.length + ' 位好友' : '共 ' + roster().members.length + ' 位好友'}</p></div>
   <div class="sQuick">${cmd('catalog', '适配清单', 'book', 'slim') + cmd('folder', '分享文件夹', 'folder', 'slim') + (data.demo ? cmd('example', '试试三人核对', 'people', 'btn primary', '3527290') : cmd('self', '导出我的清单', 'share', 'btn'))}</div></div>
   <div class="sBoard">${panel(list)}${hero(current)}</div>
   <div class="sFilters"><div class="sTabs">${Object.entries(modesT)
