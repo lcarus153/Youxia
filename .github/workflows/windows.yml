@@ -1,0 +1,64 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.15"
+          architecture: x64
+      - name: Check browser scripts
+        shell: pwsh
+        run: |
+          foreach ($script in Get-ChildItem -LiteralPath src -Filter *.js) {
+            node --check $script.FullName
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Test offline
+        run: python -B -m unittest discover -s tests -v
+      - name: Test multiplayer comparisons and mod plans
+        run: node --test tests/team_compare.test.cjs tests/mods.test.cjs
+      - name: Check source index
+        shell: pwsh
+        run: |
+          python -B tools/catalog.py --check --report > dependencies.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $report = Get-Content -Raw -LiteralPath dependencies.json | ConvertFrom-Json
+          "Checked $($report.projects) projects and $($report.declarations) direct dependencies. $($report.differences) version differences require review, $($report.unspecified) have no comparable version." >> $env:GITHUB_STEP_SUMMARY
+      - name: Isolate build tools
+        run: python -m venv .venv
+      - name: Install locked wheels
+        run: .\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r requirements-build.txt
+      - name: Package
+        run: .\.venv\Scripts\python.exe -B tools/build.py
+      - name: Test packaged executable
+        run: .\.venv\Scripts\python.exe -B tools/verify_exe.py
+      - name: Verify archives, notices and checksums
+        run: .\.venv\Scripts\python.exe -B tools/verify_release.py
+      - name: Save CI artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Youxia-windows-x64
+          if-no-files-found: error
+          path: |
+            dist/Youxia.exe
+            dist/Youxia-*.zip
+            dist/SHA256SUMS.txt
+            dependencies.json
+
