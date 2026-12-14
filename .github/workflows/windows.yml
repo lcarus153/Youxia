@@ -44,7 +44,7 @@ jobs:
       - name: Isolate build tools
         run: python -m venv .venv
       - name: Install locked wheels
-        run: .\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r requirements-build.txt
+        run: '.\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r requirements-build.txt'
       - name: Package
         run: .\.venv\Scripts\python.exe -B tools/build.py
       - name: Test packaged executable
