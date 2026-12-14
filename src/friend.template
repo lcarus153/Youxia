@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>游匣 · 好友联机回执</title>
+    <style>
+      :root {
+        font:
+          15px/1.6 'Segoe UI',
+          'Microsoft YaHei UI',
+          sans-serif;
+        background: #101115;
+        color: #f5f7fa;
+        color-scheme: dark;
+        --dim: #abb1bf;
+        --lime: #c1f46c;
+        --line: #333741;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        margin: auto;
+        width: min(850px, 93%);
+        padding: 27px 0 146px;
+      }
+      header,
+      .inline,
+      .buttons,
+      .game,
+      .end {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      header svg {
+        width: 36px;
+      }
+      header span {
+        letter-spacing: 0;
+        margin-left: auto;
+        font-size: 13px;
+        color: var(--dim);
+        font-weight: 400;
+      }
+      h1 {
+        font-size: clamp(24px, 4.4vw, 34px);
+        margin: 26px 0 2px;
+      }
+      p {
+        color: var(--dim);
+        margin: 4px 0 17px;
+        font-size: 14px;
+      }
+      section,
+      .list {
+        background: #1b1d23;
+        border: 1px solid #2b2e37;
+        border-radius: 18px;
+        padding: 22px 24px;
+      }
+      input,
+      button,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+        background: #272a32;
+        border: 1px solid #383c47;
+        border-radius: 10px;
+        min-height: 40px;
+        padding: 8px 13px;
+        min-width: 0;
+      }
+      input {
+        background: #16181e;
+        accent-color: var(--lime);
+      }
+      input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        min-height: 0;
+        margin: 0;
+      }
+      input:focus-visible,
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 1px;
+      }
+      button,
+      .choice,
+      select {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #a6d956;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button.strong {
+        background: var(--lime);
+        color: #18220b;
+        border-color: transparent;
+        font-weight: 700;
+      }
+      button.strong:hover {
+        background: #d2ff8e;
+      }
+      #nickname {
+        flex: 1;
+        max-width: 235px;
+      }
+      .inline,
+      .buttons {
+        flex-wrap: wrap;
+      }
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #d4d9e5;
+        font-size: 14px;
+      }
+      #message {
+        color: var(--lime);
+        font-size: 14px;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+      }
+      .list {
+        padding: 0 20px;
+      }
+      .game {
+        min-height: 69px;
+        border-bottom: 1px solid #323540;
+        gap: 16px;
+      }
+      .game:last-child {
+        border: 0;
+      }
+      .game div {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .game b {
+        font-size: 15px;
+      }
+      .game small {
+        display: block;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .game select {
+        font-size: 14px;
+      }
+      .game select.on {
+        color: var(--lime);
+        border-color: #566740;
+      }
+      .tools {
+        margin: 24px 0 12px;
+      }
+      .tools input {
+        flex: 1;
+        width: 120px;
+      }
+      #summary {
+        color: var(--lime);
+        font-weight: 600;
+      }
+      footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #17191efc;
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+        box-shadow: 0 -10px 25px #10111555;
+      }
+      .end {
+        margin: auto;
+        width: min(850px, 93%);
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .end p {
+        margin: 0;
+        font-size: 12.5px;
+      }
+      .help {
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 14px 0 0;
+      }
+      .pad {
+        text-align: center;
+        color: var(--dim);
+        padding: 28px;
+      }
+      dialog {
+        background: #1b1d23;
+        color: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        width: min(91vw, 530px);
+      }
+      dialog::backdrop {
+        background: #000a;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+      }
+      #receipt {
+        max-height: 37vh;
+        overflow: auto;
+        overflow-wrap: anywhere;
+      }
+      #receipt small {
+        display: block;
+        color: var(--dim);
+        margin-top: 3px;
+      }
+      #receipt p {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 9px;
+      }
+      #receipt details {
+        margin-bottom: 10px;
+        color: #dbe2eb;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      summary {
+        cursor: pointer;
+      }
+      h2 {
+        margin: 0 0 12px;
+      }
+      @media (max-width: 560px) {
+        main {
+          padding-top: 20px;
+          padding-bottom: 172px;
+        }
+        section,
+        .list {
+          padding: 15px;
+        }
+        .game {
+          gap: 9px;
+        }
+        .game b {
+          font-size: 14px;
+        }
+        .game select {
+          padding: 7px;
+          max-width: 113px;
+        }
+        .buttons button {
+          font-size: 14px;
+          flex: auto;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .tools input {
+          width: 90px;
+        }
+        .tools select {
+          max-width: 116px;
+          font-size: 13px;
+        }
+        .end {
+          gap: 7px;
+        }
+        .end .buttons {
+          width: 100%;
+        }
+        #nickname {
+          max-width: none;
+        }
+        .inline .choice {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="#c1f46c" />
+          <path d="M11 14 20 23 29 14h6l-15 16L5 14Z" fill="#141810" />
+          <circle cx="31" cy="28.5" r="3.6" fill="#141810" /></svg
+        >游匣<span>好友联机 · 离线填写</span>
+      </header>
+      <h1>我们有哪些游戏能一起玩？</h1>
+      <p>起个昵称，勾选自己有的游戏。发回一份清单，房主就能帮大家挑游戏。</p>
+      <section>
+        <div class="inline">
+          <label for="nickname">你的昵称</label
+          ><input id="nickname" maxlength="24" placeholder="用群里的称呼就行" autocomplete="off" />
+          <button id="scan">读取 Steam 库</button
+          ><label class="choice"><input type="checkbox" id="mods" />一起核对模组</label>
+        </div>
+        <p class="help">
+          用电脑上的 Edge 或 Chrome 打开，选择 Steam、SteamLibrary 或 steamapps
+          文件夹。多个库可以逐个选。重扫同一个库会替换它上次的结果，保留手动选择。只查这次列出的游戏，也可以完全手动填。
+        </p>
+        <p class="help">
+          回执包含昵称、已选游戏编号、安装状态、可读取的构建号与更新标记。勾选核对模组还会附上识别到的模组名称、编号、版本、文件指纹和工坊编号。不会读取存档、账号配置或游玩时长。网页不会联网或自动发送。
+        </p>
+        <div id="message" role="status"></div>
+      </section>
+      <div class="inline tools">
+        <input type="search" id="query" placeholder="搜索游戏名或编号" aria-label="搜索游戏" />
+        <select id="filter" aria-label="显示范围">
+          <option value="all">全部游戏</option>
+          <option value="picked">只看已选</option>
+          <option value="rest">只看未选</option>
+        </select>
+        <button id="review">预览回执</button>
+      </div>
+      <div class="list" id="games"></div>
+    </main>
+    <footer>
+      <div class="end">
+        <div>
+          <div id="summary"></div>
+          <p>最后把 JSON 文件或联机码发回给房主。</p>
+        </div>
+        <div class="buttons">
+          <button id="copy">复制联机码</button><button class="strong" id="save">下载清单</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="preview">
+      <h2 id="heading">回执预览</h2>
+      <div id="receipt"></div>
+      <textarea id="manual" hidden readonly rows="5" aria-label="联机码"></textarea
+      ><button id="done">知道了</button>
+    </dialog>
+    <script>
+      'use strict';
+      const cfg = /*INVENTORY*/ null;
+      const $ = (s) => document.querySelector(s),
+        all = cfg.games;
+      const mine = new Map(),
+        detected = new Map(),
+        choices = new Map(),
+        libraries = new Map();
+      const msg = (s) => ($('#message').textContent = s);
+      const txt = (v, n = 128) =>
+        String(v ?? '')
+          .replace(/[\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+          .trim()
+          .slice(0, n);
+      const esc = (v) =>
+        String(v ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
+      const numeric = (v) => (/^[0-9]{1,20}$/.test(String(v)) && Number(v) > 0 ? String(v) : '');
+      const norm = (v) => v.toLowerCase().replace(/[\s.·：:！!™®\-’']/g, '');
+      const validName = (n) =>
+        typeof n === 'string' &&
+        !['', '.', '..'].includes(n) &&
+        !/[/\\:*?"<>|\x00-\x1f]|[. ]$/.test(n) &&
+        n.length <= 200;
+      const low = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k.toLowerCase(), v]));
+      function vdf(s) {
+        const it = s.matchAll(/"((?:[^"\\]|\\.)*)"|([{}])|\/\/[^\r\n]*/g);
+        function token() {
+          for (const a of it) {
+            if (a[2]) return a[2];
+            if (a[1] !== undefined) return a[1].replace(/\\(["\\])/g, '$1');
+          }
+        }
+        function parse(depth = 0) {
+          if (depth > 48) throw Error();
+          const o = Object.create(null);
+          let k;
+          while ((k = token()) !== undefined && k !== '}') {
+            const v = token();
+            o[k.toLowerCase()] = v === '{' ? parse(depth + 1) : v;
+          }
+          return o;
+        }
+        return parse();
+      }
+      function manifest(s) {
+        const noComments = s.replace(/"(?:[^"\\]|\\.)*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g, (m) =>
+          m[0] === '"' ? m : ' ',
+        );
+        return low(
+          JSON.parse(
+            noComments.replace(/"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])/g, (m) => (m === ',' ? '' : m)),
+          ),
+        );
+      }
+      async function dir(handle, n) {
+        if (!handle) return null;
+        for (const name of n.split('/')) {
+          if (!validName(name)) throw Error('无效目录');
+          try {
+            handle = await handle.getDirectoryHandle(name);
+          } catch (e) {
+            if (e.name === 'NotFoundError' || e.name === 'TypeMismatchError') return null;
+            throw e;
+          }
+        }
+        return handle;
+      }
+      async function file(handle, n) {
+        if (!handle) return null;
+        const a = n.split('/'),
+          name = a.pop();
+        if (!validName(name)) throw Error('无效文件名');
+        if (a.length) handle = await dir(handle, a.join('/'));
+        if (!handle) return null;
+        try {
+          return await (await handle.getFileHandle(name)).getFile();
+        } catch (e) {
+          if (e.name === 'NotFoundError' || e.name === 'TypeMismatchError') return null;
+          throw e;
+        }
+      }
+      async function readText(f, max = 8388608) {
+        if (!f || f.size > max) throw Error('文件不可读');
+        return (await f.text()).replace(/^\uFEFF/, '');
+      }
+      async function scanGame(apps, g, root, state, withMods) {
+        const r = {
+          id: g.id,
+          state: 'installed',
+          build: numeric(state.buildid),
+          update: Boolean(Number(state.stateflags) & 2),
+          mods: null,
+          partial: false,
+        };
+        if (!withMods) return r;
+        r.workshopUpdate = false;
+        const mods = new Map();
+        let limit = 268435456,
+          count = 0;
+        async function add(key, name, v = '', f = null, update = false) {
+          key = key.toLowerCase();
+          if (
+            mods.size >= 400 ||
+            mods.has(key) ||
+            txt(key, 145) !== key ||
+            !key.split(':')[1] ||
+            key.split(':')[1].length > 128 ||
+            /[\\/<>"|?*]/.test(key) ||
+            key.split(':').length !== 2
+          ) {
+            r.partial = true;
+            return;
+          }
+          let hash = '';
+          if (f)
+            try {
+              if (!f.size || f.size > Math.min(limit, 33554432)) throw Error();
+              limit -= f.size;
+              hash = Array.from(
+                new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())),
+                (v) => v.toString(16).padStart(2, '0'),
+              ).join('');
+            } catch {
+              r.partial = true;
+            }
+          mods.set(key, {
+            key,
+            name: txt(name),
+            v: cfg.rules.versions[hash] || txt(v, 60),
+            hash,
+            update,
+          });
+        }
+        async function loader(k, title, arr) {
+          for (const n of arr) {
+            let f = await file(root, n);
+            if (f) {
+              await add('loader:' + k, title, '', f);
+              return true;
+            }
+          }
+          return false;
+        }
+        async function walk(h, ext, visitor, depth = 0) {
+          if (!h) return;
+          if (depth > 7 || count >= 6500) {
+            r.partial = true;
+            return;
+          }
+          if (ext === 'manifest.json' && (await file(h, ext))) {
+            await visitor(await file(h, ext), h);
+            return;
+          }
+          const dirs = [];
+          for await (const el of h.values()) {
+            if (++count > 6500) {
+              r.partial = true;
+              break;
+            }
+            if (
+              el.name.startsWith('.') ||
+              ['__macosx', 'disabled', 'backup', 'backups'].includes(el.name.toLowerCase())
+            )
+              continue;
+            if (el.kind === 'directory') dirs.push(el);
+            else if (ext !== 'manifest.json' && el.name.toLowerCase().endsWith(ext))
+              await visitor(await el.getFile(), h);
+          }
+          for (const sub of dirs) await walk(sub, ext, visitor, depth + 1);
+        }
+        try {
+          if (g.id === '413150') {
+            const sm = await loader('smapi', 'SMAPI', ['StardewModdingAPI.dll']);
+            await walk(await dir(root, 'Mods'), 'manifest.json', async (f, h) => {
+              try {
+                const m = manifest(await readText(f, 262144)),
+                  id = m.uniqueid.trim().toLowerCase();
+                if (cfg.rules.skip.includes(id) || id.startsWith('codex.')) return;
+                const dll = m.entrydll && validName(m.entrydll) ? await file(h, m.entrydll) : null;
+                if (!sm || (m.entrydll && !dll)) r.partial = true;
+                await add('smapi:' + id, m.name || id, m.version, dll);
+              } catch {
+                r.partial = true;
+              }
+            });
+          }
+          const bep = await loader('bepinex', 'BepInEx', [
+            'BepInEx/core/BepInEx.dll',
+            'BepInEx/core/BepInEx.Core.dll',
+          ]);
+          for (const subdir of ['plugins', 'patchers'])
+            await walk(await dir(root, 'BepInEx/' + subdir), '.dll', async (f) => {
+              if (!bep) r.partial = true;
+              await add('bep:' + f.name, f.name.slice(0, -4), '', f);
+            });
+          if (
+            await loader('melonloader', 'MelonLoader', [
+              'MelonLoader/net6/MelonLoader.dll',
+              'MelonLoader/net35/MelonLoader.dll',
+              'MelonLoader/MelonLoader.dll',
+            ])
+          ) {
+            for (const type of ['Mods', 'Plugins'])
+              await walk(await dir(root, type), '.dll', (f) =>
+                add('melon:' + f.name, f.name.slice(0, -4), '', f),
+              );
+          }
+          let visited = 0;
+          for await (const entry of root.values()) {
+            if (++visited > 513) {
+              r.partial = true;
+              break;
+            }
+            if (entry.kind !== 'directory' || entry.name.startsWith('.')) continue;
+            const pak = await dir(entry, 'Content/Paks');
+            if (pak)
+              for (const sub of ['~mods', 'LogicMods'])
+                await walk(await dir(pak, sub), '.pak', (f) =>
+                  add('pak:' + f.name, f.name.slice(0, -4), '', f),
+                );
+          }
+        } catch {
+          r.partial = true;
+        }
+        try {
+          const wd = await dir(apps, 'workshop'),
+            acf = await file(wd, 'appworkshop_' + g.id + '.acf');
+          if (acf) {
+            const w = vdf(await readText(acf)).appworkshop;
+            if (w.appid !== g.id) throw Error();
+            if (Number(w.needsupdate) || Number(w.needsdownload)) r.workshopUpdate = true;
+            for (const [id, item] of Object.entries(w.workshopitemsinstalled || {})) {
+              if (mods.size >= 400) {
+                r.partial = true;
+                break;
+              }
+              if (!numeric(id) || id.startsWith('0')) {
+                r.partial = true;
+                continue;
+              }
+              const wh = await dir(wd, 'content/' + g.id + '/' + id);
+              if (!wh || (await wh.values().next()).done) {
+                r.partial = true;
+                continue;
+              }
+              const v = numeric(item.manifest) || numeric(item.ugchandle),
+                next = numeric(w.workshopitemdetails?.[id]?.latest_manifest);
+              if (next && v && v !== next) r.workshopUpdate = true;
+              await add(
+                'ws:' + id,
+                cfg.rules.workshop[id] || '工坊 #' + id,
+                v,
+                null,
+                Boolean(next && v && v !== next),
+              );
+            }
+          } else if (await dir(wd, 'content/' + g.id)) r.partial = true;
+        } catch {
+          r.partial = true;
+        }
+        r.mods = [...mods.values()].sort(
+          (a, b) =>
+            Number(b.key.startsWith('loader:')) - Number(a.key.startsWith('loader:')) ||
+            (a.key < b.key ? -1 : 1),
+        );
+        return r;
+      }
+      let busy = false;
+      function summary() {
+        const rows = Array.from(mine.values()),
+          installed = rows.filter((r) => r.state === 'installed').length;
+        $('#summary').textContent =
+          '已选 ' +
+          rows.length +
+          ' 款　·　装好 ' +
+          installed +
+          '　·　仅拥有 ' +
+          (rows.length - installed);
+      }
+      function modSummary(e) {
+        if (!Array.isArray(e.mods)) return '未附模组信息';
+        return (
+          (e.mods.length ? e.mods.length + ' 项模组与工坊' : '未识别到模组或工坊项目') +
+          (e.partial ? '（部分未读全）' : '') +
+          (e.workshopUpdate ? ' · 工坊待更新' : '')
+        );
+      }
+      function draw() {
+        const q = norm($('#query').value),
+          filter = $('#filter').value;
+        const shown = all.filter(
+          (g) =>
+            (filter === 'all' || (filter === 'picked') === mine.has(g.id)) &&
+            norm(g.name + g.english + g.id).includes(q),
+        );
+        $('#games').innerHTML =
+          shown
+            .map((g) => {
+              const e = mine.get(g.id),
+                state = e?.state || '',
+                details =
+                  e?.state === 'installed'
+                    ? (e.build ? '构建 ' + e.build : '构建号未知') +
+                      (e.update ? ' · 待更新' : '') +
+                      ($('#mods').checked ? ' · ' + modSummary(e) : '')
+                    : g.name !== g.english
+                      ? g.english
+                      : 'App ' + g.id;
+              return (
+                '<div class="game"><div><b>' +
+                esc(g.name) +
+                '</b><small>' +
+                esc(details) +
+                '</small></div><select data-id="' +
+                g.id +
+                '" aria-label="' +
+                esc(g.name) +
+                '" class="' +
+                (state ? 'on' : '') +
+                '" ' +
+                (busy ? 'disabled' : '') +
+                '>' +
+                [
+                  ['', '不列出'],
+                  ['installed', '已安装'],
+                  ['owned', '有，未安装'],
+                ]
+                  .map(
+                    ([k, t]) =>
+                      '<option value="' +
+                      k +
+                      '" ' +
+                      (state === k ? 'selected' : '') +
+                      '>' +
+                      t +
+                      '</option>',
+                  )
+                  .join('') +
+                '</select></div>'
+              );
+            })
+            .join('') || '<div class="pad">这里还没有游戏</div>';
+        summary();
+      }
+      function updateSelection(id) {
+        const row = detected.get(id);
+        const state = choices.has(id) ? choices.get(id) : row?.state;
+        if (!state) mine.delete(id);
+        else mine.set(id, state === 'installed' && row ? row : { id, state });
+      }
+      // Directory handles live only in this tab. Folder names cannot identify a Steam library.
+      async function replaceScan(root, apps, rows) {
+        let expired = 0, uncertain = false;
+        for (const [previous, snapshot] of libraries) {
+          const current = apps || root;
+          const prior = apps ? previous : snapshot.root;
+          let same = current === prior || root === snapshot.root;
+          if (!same) {
+            try {
+              same = await current.isSameEntry(prior);
+            } catch {
+              // Never keep stale results when the browser can no longer compare handles.
+              uncertain = true;
+              same = true;
+            }
+          }
+          if (!same) continue;
+          for (const id of snapshot.rows.keys()) if (!rows.has(id)) expired++;
+          libraries.delete(previous);
+        }
+        if (apps && rows.size) libraries.set(apps, { root, rows });
+        detected.clear();
+        for (const snapshot of libraries.values())
+          for (const [id, row] of snapshot.rows) detected.set(id, row);
+        for (const game of all) updateSelection(game.id);
+        $('#receipt').textContent = '';
+        $('#manual').value = '';
+        return (
+          (expired ? '已撤下 ' + expired + ' 条本次未确认的旧扫描记录。' : '') +
+          (uncertain ? '浏览器无法区分部分库，已移除无法确认来源的旧记录，请重新核对或手动填写。' : '')
+        );
+      }
+      $('#games').onchange = (ev) => {
+        const id = ev.target.dataset.id,
+          v = ev.target.value;
+        if (!id || busy) return;
+        choices.set(id, v);
+        updateSelection(id);
+        draw();
+        document.querySelector('[data-id="' + id + '"]')?.focus({ preventScroll: true });
+      };
+      $('#query').oninput = draw;
+      $('#filter').onchange = draw;
+      $('#mods').onchange = () => {
+        if (!$('#mods').checked) {
+          // Drop cached details as well, including games currently hidden by the filter.
+          $('#receipt').textContent = '';
+          $('#manual').value = '';
+          for (const rows of [mine, detected, ...Array.from(libraries.values(), (s) => s.rows)])
+            for (const entry of rows.values()) {
+              delete entry.mods;
+              delete entry.partial;
+              delete entry.workshopUpdate;
+            }
+        }
+        draw();
+        msg(
+          $('#mods').checked
+            ? '请重新读取需要核对的 Steam 库。手动勾选的游戏没有模组信息。'
+            : '已清除本页读取的模组与工坊信息。回执不附这些内容。',
+        );
+      };
+      $('#scan').onclick = async () => {
+        if (busy) return;
+        if (!window.showDirectoryPicker) {
+          msg('这里不支持读文件夹。可以手动选游戏，也可以在 Windows 的 Edge 或 Chrome 中打开。');
+          return;
+        }
+        let root, apps;
+        const rows = new Map();
+        try {
+          busy = true;
+          root = await window.showDirectoryPicker({ mode: 'read' });
+          for (const el of document.querySelectorAll('button,input[type=checkbox]')) el.disabled = true;
+          msg('正在核对 Steam 库…');
+          draw();
+          apps = root.name.toLowerCase() === 'steamapps' ? root : await dir(root, 'steamapps');
+          const common = await dir(apps, 'common');
+          if (!common) {
+            const note = await replaceScan(root, apps, rows);
+            msg('没找到 steamapps/common。' + note + '请选 Steam 库的根目录，或直接选 steamapps。');
+            return;
+          }
+          let success = 0,
+            fail = 0,
+            part = 0;
+          for (const g of all) {
+            if (choices.has(g.id) && choices.get(g.id) !== 'installed') continue;
+            try {
+              const manifest = await file(apps, 'appmanifest_' + g.id + '.acf');
+              if (!manifest) continue;
+              const state = vdf(await readText(manifest)).appstate;
+              if (
+                state.appid !== g.id ||
+                !(Number(state.stateflags) & 4) ||
+                !validName(state.installdir)
+              )
+                continue;
+              const game = await dir(common, state.installdir);
+              if (!game) continue;
+              msg('正在核对 ' + g.name + '…');
+              const r = await scanGame(apps, g, game, state, $('#mods').checked);
+              rows.set(g.id, r);
+              success++;
+              if (r.partial) part++;
+            } catch {
+              fail++;
+            }
+          }
+          const note = await replaceScan(root, apps, rows);
+          msg(
+            '本次找到 ' +
+              success +
+              ' 款。' +
+              (part ? '其中 ' + part + ' 款模组信息不完整。' : '') +
+              (fail ? fail + ' 款读取失败，请重新扫描或手动填写。' : '') +
+              note +
+              (choices.size ? '已保留手动选择。' : '') +
+              '还有其他库就继续选，也可手动调整。',
+          );
+        } catch (e) {
+          if (!root && e.name === 'AbortError') msg('已取消选择，原清单已保留。');
+          else {
+            const note = root ? await replaceScan(root, apps, new Map()) : '';
+            msg('无法读取这个目录。' + note + '请改选 steamapps，或直接手动勾选。');
+          }
+        } finally {
+          busy = false;
+          for (const el of document.querySelectorAll('button,input[type=checkbox]')) el.disabled = false;
+          draw();
+        }
+      };
+      function build() {
+        const name = txt($('#nickname').value, 24);
+        if (!name) {
+          msg('先填一个昵称。');
+          $('#nickname').focus();
+          return;
+        }
+        if (!mine.size) {
+          msg('请至少选一款游戏。');
+          $('#query').focus();
+          return;
+        }
+        const games = Array.from(mine.values()).map((row) => {
+          const copy = { id: row.id, state: row.state };
+          if (row.state !== 'installed') return copy;
+          if (row.build) copy.build = row.build;
+          if (row.update) copy.update = true;
+          if ($('#mods').checked && Array.isArray(row.mods)) {
+            copy.mods = row.mods.map(({ key, name, v, hash, update }) => ({
+              key, name, v, hash, update,
+            }));
+            copy.partial = !!row.partial;
+            copy.workshopUpdate = !!row.workshopUpdate;
+          }
+          return copy;
+        });
+        const str = JSON.stringify({ format: cfg.format, name, games });
+        if (
+          games.reduce((n, e) => n + (e.mods?.length || 0), 0) > 5000 ||
+          new Blob([str]).size > 1900000
+        ) {
+          msg('清单太大了，请取消核对模组，或减少游戏数量。');
+          return;
+        }
+        return str;
+      }
+      $('#review').onclick = () => {
+        const body = build();
+        if (!body) return;
+        const data = JSON.parse(body);
+        $('#heading').textContent = data.name + ' 的联机回执';
+        $('#receipt').innerHTML = data.games
+          .map((e) => {
+            const g = all.find((i) => i.id === e.id);
+            const line =
+              esc(g.name) +
+              ' · App ' +
+              e.id +
+              ' · ' +
+              (e.state === 'owned'
+                ? '有，未安装'
+                : '已安装' +
+                  (e.build ? ' · 构建 ' + e.build : ' · 构建号未知') +
+                  (e.update ? ' · 游戏待更新' : '') +
+                  ' · ' +
+                  modSummary(e));
+            if (!e.mods?.length) return '<p>' + line + '</p>';
+            return (
+              '<details><summary>' +
+              line +
+              '</summary>' +
+              e.mods
+                .map(
+                  (m) =>
+                    '<p>' +
+                    esc(m.name) +
+                    (m.v ? ' · ' + esc(m.v) : '') +
+                    (m.update ? ' · 待更新' : '') +
+                    '<small>' +
+                    esc(m.key) +
+                    '</small>' +
+                    (m.hash ? '<small>SHA-256 ' + esc(m.hash) + '</small>' : '') +
+                    '</p>',
+                )
+                .join('') +
+              '</details>'
+            );
+          })
+          .join('');
+        $('#manual').hidden = true;
+        $('#preview').showModal();
+      };
+      $('#done').onclick = () => $('#preview').close();
+      $('#save').onclick = () => {
+        const body = build();
+        if (!body) return;
+        const a = document.createElement('a'),
+          url = URL.createObjectURL(new Blob([body], { type: 'application/json;charset=utf-8' }));
+        a.href = url;
+        a.download = '游匣-好友联机清单.json';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        msg('请把下载的 JSON 文件发给房主。');
+      };
+      $('#copy').onclick = async () => {
+        const body = build();
+        if (!body) return;
+        const bytes = new TextEncoder().encode(body);
+        let s = '';
+        for (let i = 0; i < bytes.length; i += 8192)
+          s += String.fromCharCode(...bytes.subarray(i, i + 8192));
+        const code = 'YX1.' + btoa(s);
+        try {
+          await navigator.clipboard.writeText(code);
+          msg(
+            '已复制联机码。' +
+              (code.length > 3500 ? '消息较长，推荐直接发 JSON 文件。' : '粘贴发给房主即可。'),
+          );
+        } catch {
+          $('#heading').textContent = '请手动复制联机码';
+          $('#receipt').textContent = '复制整段文字发给房主，内容太长可以直接下载清单。';
+          $('#manual').hidden = false;
+          $('#manual').value = code;
+          $('#preview').showModal();
+          $('#manual').select();
+        }
+      };
+      msg('房主想问这 ' + all.length + ' 款游戏。未选择的游戏不会出现在回执里。');
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>游匣 · Steam 个人游戏中心</title>
+    <link rel="icon" href="game.ico" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="team.css" />
+    <link rel="stylesheet" href="mods.css" />
+    <script defer src="shelf.js"></script>
+    <script defer src="team.js"></script>
+    <script defer src="mods.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame top">
+        <button type="button" class="identity" data-nav="home" aria-label="回到首页">
+          <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect width="44" height="44" rx="14" fill="currentColor" />
+            <path d="M11 14 20 23 29 14h6l-15 16L5 14Z" fill="#121816" />
+            <circle cx="31" cy="28.5" r="3.6" fill="#121816" />
+          </svg>
+          <span>游匣<small>STEAM 游戏中心</small></span>
+        </button>
+        <nav aria-label="主要页面">
+          <button data-nav="home">首页</button>
+          <button data-nav="library">全部游戏</button>
+          <button data-nav="team">好友联机</button>
+          <button data-nav="mods">模组推荐</button>
+          <button data-nav="stars">想玩清单</button>
+          <button data-nav="stats">游玩统计</button>
+        </nav>
+        <div class="tools">
+          <label class="search"
+            ><span data-symbol="search"></span
+            ><input
+              type="search"
+              placeholder="搜索游戏"
+              id="search"
+              aria-label="搜索游戏名、类型或 App ID"
+              autocomplete="off"
+            /><kbd>/</kbd></label
+          >
+          <button class="icon" id="sync" aria-label="重新读取 Steam" title="重新读取 Steam">
+            <span data-symbol="refresh"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="demoBand" hidden class="frame"></div>
+    <main class="frame" id="main"><div class="empty">正在读取本机 Steam 库…</div></main>
+    <footer class="frame">
+      <span id="source"></span
+      ><span class="footTools"
+        ><button id="switchLibrary">体验模式</button
+        ><button id="info">数据说明 <span data-symbol="help"></span></button
+      ></span>
+    </footer>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

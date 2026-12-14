@@ -1,0 +1,1098 @@
+{
+  "550": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作战役",
+    "note": "按普通战役推荐，对抗人数另算。",
+    "title": "求生之路 2"
+  },
+  "620": {
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人解谜",
+    "note": "两人选择合作战役。",
+    "title": "传送门 2"
+  },
+  "730": {
+    "online": [
+      2,
+      5
+    ],
+    "route": "双人搭档 / 五人竞技",
+    "note": "两人可玩搭档模式，大队伍按五人竞技小队推荐。排位资格和组队限制以当前客户端为准。",
+    "url": "https://www.counter-strike.net/pwoperationhydra",
+    "credit": "Valve 模式介绍",
+    "cost": "free",
+    "versus": true,
+    "title": "CS2"
+  },
+  "204360": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "合作冒险",
+    "note": "在线和同屏均按四人推荐。",
+    "title": "城堡破坏者"
+  },
+  "218620": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "四人合作",
+    "note": "先核对模组和任务要求。",
+    "title": "收获日 2"
+  },
+  "230410": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "小队任务",
+    "note": "按常规小队任务推荐。",
+    "cost": "free",
+    "title": "星际战甲"
+  },
+  "239140": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "剧情合作",
+    "note": "先通过游戏开场，再邀请好友。",
+    "title": "消逝的光芒"
+  },
+  "242760": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "合作生存",
+    "note": "按普通房间推荐，服务器可有不同设置。",
+    "url": "https://steamcommunity.com/app/242760/discussions/0/1735468693708302464/",
+    "credit": "Steam 社区参考",
+    "title": "森林"
+  },
+  "246620": {
+    "online": [
+      2,
+      2
+    ],
+    "route": "双人合作 / 对战",
+    "note": "两人选择合作或对战，双方进入同一模式。",
+    "title": "瘟疫公司：进化"
+  },
+  "251570": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "好友世界",
+    "note": "按常用联机人数推荐，服务器设置可变。",
+    "url": "https://steamcommunity.com/app/251570/discussions/4/3821921399621930744/",
+    "credit": "Steam 社区参考",
+    "title": "七日杀"
+  },
+  "259810": {
+    "local": [
+      2,
+      4
+    ],
+    "route": "本地派对",
+    "note": "四人按派对模式推荐。异地可用 Steam 远程同乐。",
+    "url": "https://steamcommunity.com/app/259810/discussions/0/758430465206278853/",
+    "credit": "Steam 社区说明",
+    "title": "送小羊回家"
+  },
+  "268910": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地双人",
+    "note": "两人本地合作或远程同乐。请准备第二个输入设备。",
+    "title": "茶杯头"
+  },
+  "291550": {
+    "online": [
+      2,
+      8
+    ],
+    "local": [
+      2,
+      8
+    ],
+    "route": "自定义房间",
+    "note": "自定义模式人数随规则变化。",
+    "cost": "free",
+    "title": "Brawlhalla"
+  },
+  "300380": {
+    "local": [
+      2,
+      4
+    ],
+    "route": "本地分屏",
+    "note": "按分屏模式推荐。",
+    "title": "公路救赎"
+  },
+  "322330": {
+    "online": [
+      2,
+      6
+    ],
+    "route": "生存世界",
+    "note": "按常用房间人数推荐，专用服和扩员模组另设。",
+    "url": "https://steamcommunity.com/app/322330/discussions/0/3109143950417726819/",
+    "credit": "Steam 社区参考",
+    "title": "饥荒联机版"
+  },
+  "324140": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地双人合作",
+    "note": "按双人合作关卡推荐，其他派对玩法单独确认。",
+    "coop": true,
+    "title": "Kalimba"
+  },
+  "397540": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "在线合作",
+    "note": "按普通合作战役推荐。",
+    "url": "https://steamcommunity.com/app/397540/discussions/0/5965578747688019195/",
+    "credit": "Steam 社区参考",
+    "title": "无主之地 3"
+  },
+  "413150": {
+    "online": [
+      2,
+      8
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "农场联机",
+    "note": "农场主从「合作」主持，按来宾人数准备小屋。让好友用 Steam 邀请或邀请码加入。联机前先核对是否都用同一套玩法模组。",
+    "url": "https://www.stardewvalley.net/stardew-valley-1-6-update-full-changelog/",
+    "credit": "开发者更新",
+    "title": "星露谷物语",
+    "coop": true
+  },
+  "427410": {
+    "online": [
+      2,
+      6
+    ],
+    "route": "合作生存",
+    "note": "用原世界开房，专用服务器按实际设置。",
+    "title": "Abiotic Factor"
+  },
+  "431240": {
+    "online": [
+      2,
+      12
+    ],
+    "route": "高尔夫房间",
+    "note": "选择相同地图和规则。",
+    "title": "和朋友打高尔夫"
+  },
+  "435150": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "合作战役",
+    "note": "让保留存档的玩家开房，确认大家的模组和版本。",
+    "title": "神界：原罪 2"
+  },
+  "447040": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "双人任务 / 四人派对",
+    "note": "常规合作任务按双人，三到四人选派对自由探索。需能使用 Ubisoft 联机服务。",
+    "url": "https://news.ubisoft.com/en-us/article/79OkYpYtEKP8boz9Dw5gfc/watch-dogs-2-4player-party-mode-coming-in-latest-free-title-update-on-july-4",
+    "credit": "Ubisoft 公告",
+    "title": "Watch_Dogs 2"
+  },
+  "448510": {
+    "local": [
+      2,
+      4
+    ],
+    "route": "本地合作",
+    "note": "第一代按本地合作推荐。",
+    "title": "胡闹厨房"
+  },
+  "477160": {
+    "online": [
+      2,
+      8
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "在线房 / 双人分屏",
+    "note": "同屏按两人，在线房间按八人推荐。",
+    "title": "人类一败涂地"
+  },
+  "493520": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "地下探索",
+    "note": "任务按四人小队设计。",
+    "title": "GTFO"
+  },
+  "502500": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "在线对战房",
+    "note": "按自建房人数推荐，队伍分配以房间模式为准。",
+    "url": "https://en.bandainamcoent.eu/ace-combat/news/ace-combat-7-skies-unknown-multiplayer-details-unveiled-new-trailer",
+    "credit": "发行商说明",
+    "title": "ACE COMBAT™7: SKIES UNKNOWN"
+  },
+  "526870": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "多人建厂",
+    "note": "按常规房间推荐，服务器设置可变。",
+    "url": "https://steamcommunity.com/app/526870/discussions/0/5940851794739394204/",
+    "credit": "Steam 社区参考",
+    "title": "幸福工厂"
+  },
+  "534380": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "在线合作",
+    "note": "先推进到开放合作的阶段，再由保留世界进度的玩家主持。",
+    "url": "https://dyinglightgame.com/news/dying-light-2-stay-human-joins-playstation-plus-with-ps5-pro-support/?lang=en",
+    "credit": "开发者公告",
+    "title": "消逝的光芒2: 重装上阵版"
+  },
+  "548430": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "洞穴任务",
+    "note": "选择同一任务，四人以内分配职业。",
+    "title": "深岩银河"
+  },
+  "552500": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "四人任务",
+    "note": "按普通合作任务推荐。",
+    "title": "战锤：末世鼠疫 2"
+  },
+  "552520": {
+    "online": [
+      2,
+      2
+    ],
+    "route": "双人合作",
+    "note": "战役任务由房主持有进度。",
+    "title": "孤岛惊魂 5"
+  },
+  "553850": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "四人小队",
+    "note": "一人主持，其余成员通过游戏内社交菜单加入。",
+    "url": "https://www.playstation.com/en-us/support/games/helldivers-2-support/",
+    "credit": "PlayStation 支持",
+    "title": "HELLDIVERS™ 绝地潜兵2"
+  },
+  "582010": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "任务小队",
+    "note": "按四人任务推荐，个别任务需先推进剧情。",
+    "url": "https://steamcommunity.com/app/582010/discussions/0/599643863737458975/",
+    "credit": "Steam 社区参考",
+    "title": "怪物猎人：世界"
+  },
+  "602960": {
+    "online": [
+      2,
+      16
+    ],
+    "route": "潜艇船员",
+    "note": "服务器人数以实际设定为准，先核对潜艇和工坊包。",
+    "title": "潜渊症"
+  },
+  "632360": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作闯关",
+    "note": "按原版上限推荐。",
+    "title": "雨中冒险 2",
+    "coop": true
+  },
+  "648800": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "共同漂流",
+    "note": "按常用规模推荐，人数可在本机调整。",
+    "url": "https://steamcommunity.com/app/648800/discussions/0/4555968543727994896/",
+    "credit": "Steam 社区参考",
+    "title": "木筏求生"
+  },
+  "673750": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "双人合作 / 派对",
+    "note": "合作闯关限两人，三至四人选择派对玩法。",
+    "coopMax": 2,
+    "title": "超级兔子人"
+  },
+  "701160": {
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人合作",
+    "note": "以两位君主共同治理同一王国，支持本地或在线。",
+    "title": "王国：两位君主"
+  },
+  "714010": {
+    "route": "限时双人活动",
+    "note": "仅部分活动提供双排房间码。先确认游戏内有开放的双人活动，常规排行榜不算实时组队。",
+    "url": "https://aimlabs.com/articles/aimlabs/aimlabs-x-msi-year-of-the-horse-duos-event-is-now-live/",
+    "credit": "官方活动说明",
+    "cost": "event",
+    "title": "Aimlabs"
+  },
+  "728880": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "好友厨房",
+    "note": "确认大家都是第二代，先建队再选关。",
+    "title": "胡闹厨房 2"
+  },
+  "739630": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "私人调查房",
+    "note": "建立私人房间，把游戏内房间码给同行好友。注意选择同一区域。",
+    "title": "Phasmophobia 恐鬼症"
+  },
+  "837470": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地双人",
+    "note": "选择双人合作，异地时由一台电脑运行游戏并邀请远程同乐。",
+    "title": "捣蛋鹅"
+  },
+  "880940": {
+    "online": [
+      2,
+      8
+    ],
+    "local": [
+      2,
+      8
+    ],
+    "route": "棋盘 / 小游戏",
+    "note": "常规派对建议 4–8 人，2–3 人也可开局。房主订阅并启用地图后，加入房间时会尝试补下缺少的内容。",
+    "url": "https://store.steampowered.com/news/posts/?appids=880940&enddate=1680750553&feed=steam_community_announcements",
+    "credit": "开发者公告",
+    "cost": "each",
+    "modUrl": "https://workshop.pummelparty.com/wiki/Tutorials/Creating_Your_First_Mod",
+    "title": "拳击派对"
+  },
+  "892970": {
+    "online": [
+      2,
+      10
+    ],
+    "route": "在线世界",
+    "note": "继续原世界时先约好房主或服务器。",
+    "title": "英灵神殿",
+    "coop": true
+  },
+  "897450": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "荒岛合作",
+    "note": "同一世界共同探索。",
+    "title": "岛屿生存者"
+  },
+  "945360": {
+    "online": [
+      4,
+      15
+    ],
+    "route": "私人房间",
+    "note": "约好同一地区，按房间码加入。人数也取决于内鬼数量。",
+    "title": "Among Us"
+  },
+  "960090": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作防守",
+    "note": "以所选地图和房间人数为准。",
+    "title": "气球塔防 6"
+  },
+  "972660": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地双人",
+    "note": "两位玩家分别操作 Stella 和猫 Daffodil，远程同乐时记得给来宾分配控制器。",
+    "title": "《Spiritfarer®》Farewell版"
+  },
+  "996770": {
+    "local": [
+      2,
+      4
+    ],
+    "route": "本地合作",
+    "note": "第一代按本地合作推荐。",
+    "title": "胡闹搬家"
+  },
+  "1003480": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地合作",
+    "note": "一人控制一个角色，可共用键盘或尝试远程同乐。",
+    "title": "Fireboy & Watergirl: Elements"
+  },
+  "1016920": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "合作 / 2 对 2",
+    "note": "合作最多四人，对战为两人一队。",
+    "versusCount": 4,
+    "title": "一起开火车！"
+  },
+  "1084600": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "多人模式",
+    "note": "进入多人游戏，在同一个小镇集合。",
+    "title": "沙石镇时光"
+  },
+  "1085660": {
+    "online": [
+      2,
+      6
+    ],
+    "route": "火力战队",
+    "note": "常规三人活动和六人突袭分开选，先核对活动许可。",
+    "cost": "free",
+    "title": "命运 2"
+  },
+  "1086940": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "合作战役",
+    "note": "从多人大厅或原存档邀请，先核对模组及加载顺序。",
+    "title": "博德之门 3"
+  },
+  "1088790": {
+    "online": [
+      2,
+      2
+    ],
+    "route": "双人合作 / 对战",
+    "note": "两位玩家各负责一个区域，合作时互相支援。",
+    "url": "https://www.ndemiccreations.com/en/55-rebel-inc-escalation-pc-faqs",
+    "credit": "开发者说明",
+    "title": "反叛公司：局势升级 Rebel Inc: Escalation"
+  },
+  "1144200": {
+    "online": [
+      2,
+      5
+    ],
+    "route": "五人合作",
+    "note": "按标准合作模式推荐。游戏更新后先确认模组与当前版本适配。",
+    "title": "严阵以待"
+  },
+  "1172470": {
+    "online": [
+      2,
+      3
+    ],
+    "route": "双排 / 三排",
+    "note": "以双人和三人组队为准，排位与轮换玩法按客户端提示选择。",
+    "url": "https://help.ea.com/en/articles/apex-legends/ranked/",
+    "credit": "EA 支持",
+    "cost": "free",
+    "title": "Apex 英雄"
+  },
+  "1203620": {
+    "online": [
+      2,
+      16
+    ],
+    "route": "多人世界",
+    "note": "按房间设置入队，确认服务器版本。",
+    "title": "雾锁王国"
+  },
+  "1217060": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "冒险小队",
+    "note": "多人功能解锁后由队长邀请。",
+    "title": "枪火重生"
+  },
+  "1222700": {
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人 / 好友通行证",
+    "note": "一人拥有完整版，另一人可使用对应好友通行证。两位玩家先核对平台和 EA 账号要求。",
+    "url": "https://help.ea.com/en/articles/a-way-out/a-way-out/friend-pass/",
+    "credit": "EA 支持",
+    "cost": "pass",
+    "title": "逃出生天"
+  },
+  "1243830": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "在线 / 本地合作",
+    "note": "最多四人。先核对都是「全都好吃」版本，跨平台可用游戏内好友功能。",
+    "url": "https://www.team17.com/news/overcooked-all-you-can-eat-updated-faqs",
+    "credit": "Team17 支持",
+    "title": "胡闹厨房 全都好吃"
+  },
+  "1260320": {
+    "online": [
+      2,
+      8
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "自定义房间",
+    "note": "大队伍建议开自定义房间，具体模式在房内核对。",
+    "url": "https://steamcommunity.com/app/1260320/discussions/0/5291222404430562415/",
+    "credit": "Steam 社区参考",
+    "title": "猛兽派对"
+  },
+  "1284190": {
+    "online": [
+      2,
+      10
+    ],
+    "route": "多人改造星球",
+    "note": "由世界存档所在的玩家开房。",
+    "title": "星球工匠"
+  },
+  "1286680": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "四人冒险",
+    "note": "选择同一平台好友或游戏内好友。",
+    "title": "小缇娜的奇幻之地"
+  },
+  "1304930": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作试炼",
+    "note": "二到四人组队，先在同一大厅集合。",
+    "title": "逃生：试炼"
+  },
+  "1313140": {
+    "local": [
+      2,
+      2
+    ],
+    "route": "本地合作",
+    "note": "两人分别操作羊和山羊，远程同乐时由房主分配手柄。",
+    "title": "咩咩启示录"
+  },
+  "1326470": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "合作生存",
+    "note": "按普通房间的 2–8 人推荐。继续旧档时由原房主持，专用服务器看房间设置。",
+    "url": "https://steamcommunity.com/app/1326470/discussions/0/802344996812679607/",
+    "credit": "Steam 社区经验",
+    "title": "森林之子"
+  },
+  "1361210": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "四人小队",
+    "note": "先组队再选择任务。",
+    "title": "战锤 40,000：暗潮"
+  },
+  "1426210": {
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人 / 好友通行证",
+    "note": "一人拥有完整版即可邀请另一人。好友需安装匹配平台的好友通行证。",
+    "cost": "pass",
+    "title": "双人成行"
+  },
+  "1446780": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "集会所任务",
+    "note": "同一大厅组队，任务开放条件按进度确认。",
+    "title": "怪物猎人：崛起"
+  },
+  "1448440": {
+    "online": [
+      2,
+      3
+    ],
+    "route": "协力同行",
+    "note": "按同行模式推荐。",
+    "url": "https://steamcommunity.com/app/1448440/discussions/0/3772364315533179962/",
+    "credit": "Steam 社区参考",
+    "title": "卧龙：苍天陨落"
+  },
+  "1478500": {
+    "online": [
+      2,
+      12
+    ],
+    "route": "多人探索",
+    "note": "可以两人解谜，也能约多人出发。先确认大家语音正常。",
+    "title": "Big Walk"
+  },
+  "1549970": {
+    "online": [
+      2,
+      3
+    ],
+    "route": "三人小队",
+    "note": "两人或三人组队完成战役。",
+    "title": "异形：火力精英"
+  },
+  "1551360": {
+    "online": [
+      2,
+      12
+    ],
+    "route": "自由漫游车队",
+    "note": "车队可到 12 人。部分比赛、活动和对抗赛有更低的人数限制。",
+    "url": "https://forza.net/news/forza-horizon-5-series-9/",
+    "credit": "Forza 公告",
+    "title": "极限竞速：地平线 5"
+  },
+  "1557740": {
+    "title": "ROUNDS",
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人对战",
+    "note": "原版按双人对战推荐。用 Rounds With Friends 扩员时，先核对所有玩家的依赖版本。",
+    "versus": true
+  },
+  "1604030": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "同一氏族",
+    "note": "按小型氏族推荐，具体人数看服务器规则。",
+    "url": "https://steamcommunity.com/app/1604030/discussions/0/3035976310926699864/",
+    "credit": "Steam 社区参考",
+    "title": "夜族崛起"
+  },
+  "1623730": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "邀请码联机",
+    "note": "按普通邀请码房间推荐。专用服务器人数另设。",
+    "title": "幻兽帕鲁"
+  },
+  "1672970": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "合作地下城",
+    "note": "同屏和在线分别组队，先确认账号登录。",
+    "title": "我的世界：地下城"
+  },
+  "1686940": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "派对对战",
+    "note": "先在大厅确认角色与能力。",
+    "title": "Bopl Battle"
+  },
+  "1782210": {
+    "online": [
+      2,
+      40
+    ],
+    "route": "多人派对房",
+    "note": "按开发者公布的 40 人房间上限推荐，大房间以主机网络和实际房间设置为准。",
+    "url": "https://store.steampowered.com/news/app/1782210/view/3082144548419587073",
+    "credit": "开发者公告",
+    "cost": "free",
+    "title": "螃蟹游戏"
+  },
+  "1794680": {
+    "local": [
+      2,
+      4
+    ],
+    "route": "本地合作",
+    "note": "这里按本地合作推荐。",
+    "title": "吸血鬼幸存者"
+  },
+  "1796470": {
+    "online": [
+      2,
+      2
+    ],
+    "route": "双人沟通解谜",
+    "note": "两人各自运行游戏，分别选择过去与未来，靠语音交流线索。",
+    "title": "锈湖：内在昔日"
+  },
+  "1808500": {
+    "online": [
+      2,
+      3
+    ],
+    "route": "三人小队",
+    "note": "组队最多三人。先在游戏社交菜单里组好小队再匹配。",
+    "url": "https://arcraiders.com/it/news/everything-you-need-to-know",
+    "credit": "开发者说明",
+    "title": "ARC Raiders"
+  },
+  "1962700": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作探索",
+    "note": "房主开启多人世界，其他三人以内加入。",
+    "url": "https://support.subnautica.com/hc/en-us/articles/57019881423001-Does-it-support-multiplayer-or-co-op",
+    "credit": "开发者支持",
+    "title": "Subnautica 2：异星水域"
+  },
+  "1966720": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "好友房",
+    "note": "四人以内按原版。扩员前核对模组版本。",
+    "title": "致命公司",
+    "coop": true
+  },
+  "2001120": {
+    "online": [
+      2,
+      2
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "双人 / 好友通行证",
+    "note": "一人有完整版即可邀请好友。对方下载对应的好友通行证版本，跨平台时按游戏提示关联账号。",
+    "cost": "pass",
+    "title": "双影奇境"
+  },
+  "2073850": {
+    "online": [
+      2,
+      5
+    ],
+    "route": "小队竞技",
+    "note": "三人可选常规小队，四到五人优先看 Power Shift。部分模式的人数限制不同。",
+    "url": "https://www.reachthefinals.com/power-shift",
+    "credit": "开发者模式说明",
+    "cost": "free",
+    "title": "THE FINALS"
+  },
+  "2246340": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "协同狩猎",
+    "note": "以任务人数而非大厅人数为准。",
+    "url": "https://www.playstation.com/en-us/games/monster-hunter-wilds/monster-hunter-wilds-endgame-guide/",
+    "credit": "PlayStation 指南",
+    "title": "怪物猎人：荒野"
+  },
+  "2288340": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "在线四人编队",
+    "note": "按在线模式小队人数推荐。多人大厅和整场的人数不代表可以一起预组的人数。",
+    "url": "https://en.bandainamcoent.eu/ace-combat/news/ace-combat-8-wings-of-theve-all-you-need-know",
+    "credit": "发行商说明",
+    "title": "空战奇兵8 希孚之翼 (ACE COMBAT 8: WINGS OF THEVE)"
+  },
+  "2291060": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      2
+    ],
+    "route": "在线小队 / 分屏",
+    "note": "在线四人，单机分屏两人。",
+    "title": "地球防卫军 6"
+  },
+  "3164500": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "线上合作",
+    "note": "原版按四人房推荐。若装有 MelonLoader，先对照插件和游戏构建版本。",
+    "url": "https://steamcommunity.com/app/3164500/discussions/2/599648005874847007/",
+    "credit": "Steam 社区经验",
+    "title": "Schedule I",
+    "coop": true
+  },
+  "3240220": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "增强版 · GTA 在线模式",
+    "note": "按小队活动推荐 2–4 人，许多经典任务需要正好 4 人。先核对大家都是增强版，公开战局人数不等于任务人数。",
+    "url": "https://support.rockstargames.com/articles/6hBJdQCmQ3YR7nqHIq9AGS/gtav-title-update-1-21-ps3-xbox-360-1-07-ps4-xbox-one",
+    "credit": "Rockstar 支持",
+    "title": "Grand Theft Auto V 增强版"
+  },
+  "3241660": {
+    "online": [
+      2,
+      6
+    ],
+    "route": "好友房",
+    "note": "创建私人房邀请好友。金额和拾取提示属于界面辅助，先核对会改变玩法的模组。",
+    "title": "R.E.P.O.",
+    "coop": true
+  },
+  "3527290": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "好友攀登",
+    "note": "按原版四人小队推荐。先在机场组队，装了扩员模组可以单独调整人数。多人选图前先商量由谁选图。",
+    "title": "PEAK",
+    "coop": true
+  },
+  "3722330": {
+    "online": [
+      2,
+      3
+    ],
+    "route": "合作值夜班",
+    "note": "开房后约好分工，两到三人一起值班。",
+    "title": "午夜轮班"
+  },
+  "3892270": {
+    "online": [
+      2,
+      6
+    ],
+    "route": "好友合作",
+    "note": "进入同一好友房，共同推进本局。",
+    "title": "朋友，梭哈吧"
+  },
+  "3949040": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "合作房车",
+    "note": "一人开房，其他人加入同一趟行程。",
+    "title": "我们到了吗？"
+  },
+  "4001890": {
+    "online": [
+      2,
+      8
+    ],
+    "route": "多人钓鱼",
+    "note": "更新后支持最多 8 人。旧版说明可能仍写 4 人，请所有人先更新。",
+    "url": "https://store.steampowered.com/news/posts/?enddate=1787330380&feed=steam_community_announcements",
+    "credit": "开发者更新",
+    "title": "渔力全开"
+  },
+  "4108000": {
+    "online": [
+      2,
+      4
+    ],
+    "local": [
+      2,
+      4
+    ],
+    "route": "合作与派对",
+    "note": "支持在线和本地游玩。按派对小游戏的人数选择模式。",
+    "title": "机械狂欢"
+  },
+  "4187140": {
+    "online": [
+      2,
+      2
+    ],
+    "route": "双人解谜",
+    "note": "需要两位玩家，约好后一起开始。",
+    "title": "别慌！还剩一个引擎哈"
+  },
+  "4704690": {
+    "online": [
+      2,
+      10
+    ],
+    "route": "多人派对房",
+    "note": "按商店建议的 2–10 人筛选。实际可容纳的人数也受房主网络影响。",
+    "title": "MECCHA CHAMELEON"
+  },
+  "5480890": {
+    "online": [
+      2,
+      4
+    ],
+    "route": "试玩版 / 局域网",
+    "note": "这是 Demo，先确认大家启动的都是试玩版。可用局域网或在线合作。",
+    "cost": "demo",
+    "title": "Mayday Airways Demo"
+  }
+}

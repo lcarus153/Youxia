@@ -1,0 +1,1460 @@
+/* 好友联机，沿用游匣原有颜色、图标和字号。 */
+[data-squad] [hidden] {
+  display: none !important;
+}
+[data-squad] button,
+[data-squad] a {
+  max-width: 100%;
+}
+.sBetween,
+.sTitle,
+.sQuick,
+.sCrew h2,
+.sPeople,
+.sPerson,
+.sHost,
+.sStepper,
+.sFilters,
+.sTabs,
+.sSort,
+.sRowActs,
+.sName,
+.sFiles,
+.sMark,
+.sCheck,
+.sBundle > div,
+.sCheckLine,
+.sPartyLine,
+.sSaved,
+.sPickRow,
+.sGameInfo,
+.sFile,
+.sSummary .sLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sBetween,
+.sFilters,
+.sPickRow {
+  justify-content: space-between;
+}
+.sBetween > *,
+.sCrew > *,
+.sTitle > *,
+.sRow > *,
+.sName > *,
+.sPickRow > *,
+.sMod > *,
+.sGameInfo > *,
+.sPerson > *,
+.sHero > *,
+.sCheck > * {
+  min-width: 0;
+}
+.sTitle {
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.sTitle > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+.sTitle h1 {
+  font-size: 28px;
+  line-height: 1.36;
+  letter-spacing: 0.5px;
+}
+.sTitle p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.sTitle p span {
+  margin: 0 9px;
+}
+.sQuick {
+  gap: 23px;
+}
+.sQuick .btn,
+.sCrew .btn,
+.sRowActs .btn,
+.sMain .icon {
+  min-height: 38px;
+  border-radius: 10px;
+  padding-inline: 14px;
+  font-size: 13.5px;
+}
+.sMain .icon {
+  height: 38px;
+  width: 38px;
+  flex: none;
+  padding: 0;
+}
+.sMain .btn svg,
+.sMain .icon svg,
+.sLink svg {
+  width: 17px;
+  height: 17px;
+}
+.sLink {
+  color: var(--lime);
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.sLink:hover {
+  color: #e1ffb7;
+}
+.sBoard {
+  display: grid;
+  grid-template-columns: minmax(329px, 1fr) minmax(0, 2.1fr);
+  gap: 20px;
+}
+.sCrew {
+  padding: clamp(21px, 1.85vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sCrew h2,
+.sNothing h2 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+.sCrew h2 span,
+.sSub h3 span:not(.sMark) {
+  font:
+    600 13px/1.6 'Segoe UI',
+    sans-serif;
+  min-width: 23px;
+  text-align: center;
+  color: var(--lime);
+  background: #c1f46c13;
+  border-radius: 7px;
+  padding-inline: 6px;
+}
+.sPeople {
+  align-items: center;
+  flex-wrap: wrap;
+  overflow-y: auto;
+  max-height: 145px;
+  padding-block: 2px;
+  gap: 9px;
+}
+.sHost,
+.sPerson,
+.sEmptyPerson {
+  height: 43px;
+  border: 1px solid #414650;
+  background: #262932;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 24px;
+  font-size: 13.5px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.sHost {
+  background: #c1f46c0d;
+  border-color: #566340;
+  color: #d8eeb1;
+}
+.sAvatar {
+  display: inline-grid;
+  place-items: center;
+  background: var(--lime);
+  color: var(--ink);
+  height: 29px;
+  width: 29px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sAvatar.c0 {
+  background: #c3d6fd;
+}
+.sAvatar.c1 {
+  background: #ffdc9b;
+}
+.sAvatar.c2 {
+  background: #efbdf7;
+}
+.sAvatar.c3 {
+  background: #a6ede4;
+}
+.sAvatar.c4 {
+  background: #f7bbae;
+}
+.sPerson {
+  gap: 0;
+  padding-right: 4px;
+  min-width: 0;
+}
+.sPerson.selected {
+  border-color: #7b9751;
+  background: #c1f46c0b;
+}
+.sPerson button:first-child {
+  gap: 6px;
+  min-width: 0;
+}
+.sPerson span {
+  max-width: 112px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sPerson svg {
+  width: 15px;
+  color: var(--lime);
+}
+.sEdit {
+  height: 29px;
+  width: 28px;
+  flex: none;
+  color: var(--muted);
+  border-radius: 50%;
+  margin-left: 3px;
+}
+.sEdit svg {
+  color: inherit;
+  width: 14px;
+}
+.sEdit:hover {
+  background: #ffffff12;
+}
+.sEmptyPerson {
+  padding: 0 14px;
+  border: 1px dashed #565c6b;
+  color: var(--soft);
+  background: #ffffff02;
+  font-weight: 500;
+}
+.sEmptyPerson svg {
+  width: 16px;
+  color: var(--muted);
+}
+.sCount {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sCount small {
+  font-weight: 400;
+  font-size: 12.5px;
+  margin-left: 5px;
+  color: var(--muted);
+}
+.sStepper {
+  background: #111318a6;
+  border: 1px solid #363a45;
+  gap: 0;
+  border-radius: 11px;
+  padding: 2px;
+}
+.sStepper button {
+  width: 31px;
+  height: 29px;
+  border-radius: 8px;
+  background: #282b33;
+  color: var(--soft);
+}
+.sStepper button svg {
+  width: 16px;
+}
+.sStepper input {
+  appearance: textfield;
+  width: 50px;
+  text-align: center;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.sStepper input::-webkit-inner-spin-button,
+.sStepper input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.sStepper:focus-within {
+  border-color: var(--lime);
+}
+.sHint {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.sCrewFoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.sCrewFoot .btn {
+  padding-inline: 8px;
+  min-height: 41px;
+}
+.sHero,
+.sNothing {
+  min-height: 303px;
+  min-width: 0;
+}
+.sNothing {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  padding: 26px;
+  text-align: center;
+}
+.sNothing h2 {
+  color: var(--main);
+}
+.sNothing > svg {
+  width: 46px;
+  height: 46px;
+  color: var(--lime);
+}
+.hero.sHero {
+  padding: clamp(22px, 2.12vw, 35px);
+  background: linear-gradient(115deg, #25332f, #252837);
+}
+.sHero:after {
+  background:
+    linear-gradient(0deg, #0b0d11f5 0%, #0b0d1170 49%, #08090e15 90%),
+    linear-gradient(90deg, #12131648, #10111505 90%);
+}
+.sHero > .sBetween {
+  width: 100%;
+}
+.sHero > .sBetween button {
+  padding-inline: 12px;
+  min-height: 35px;
+  font-size: 13px;
+}
+.sHero .heroContent {
+  margin-top: 30px;
+}
+.sHero h1 {
+  font-size: clamp(31px, 3.15vw, 49px);
+}
+.sHero h1.long {
+  font-size: clamp(21px, 2vw, 35px);
+}
+.sHero .meta {
+  margin: 10px 0 19px;
+  color: #f2f3f7;
+  font-size: 14px;
+}
+.sHero .actions .btn {
+  min-height: 42px;
+}
+.sFilters {
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 29px;
+}
+.sTabs {
+  gap: 5px;
+  background: #1b1d23;
+  border: 1px solid #2e313b;
+  border-radius: 13px;
+  padding: 4px;
+}
+.sTabs button {
+  height: 35px;
+  border-radius: 9px;
+  padding: 0 15px;
+  font-size: 14px;
+  color: #adb3c1;
+  gap: 7px;
+}
+.sTabs button:hover {
+  color: var(--main);
+}
+.sTabs svg {
+  width: 16px;
+}
+.sTabs [aria-pressed='true'] {
+  background: #333a2c;
+  color: var(--lime);
+  box-shadow: 0 0 0 1px #55654166;
+}
+.sSort select,
+.sModal select {
+  min-height: 38px;
+  padding: 8px 33px 8px 13px;
+  background: #1b1d23;
+  border-color: #343842;
+  font-size: 13.5px;
+}
+.sTotals {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 17px 1px 13px;
+  min-height: 21px;
+}
+.sTotals b {
+  color: var(--main);
+  font-size: 14px;
+}
+.sList {
+  border: 1px solid #2a2d36;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #1a1c22;
+}
+.sRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 2.25fr) minmax(86px, 0.61fr) minmax(136px, 0.94fr) minmax(
+      140px,
+      1fr
+    ) auto;
+  gap: clamp(12px, 1.7vw, 28px);
+  padding: 13px clamp(14px, 1.4vw, 23px);
+  border-bottom: 1px solid #2d3039;
+}
+.sRow:last-child,
+.sPickRow:last-child,
+.sPartyLine:last-child,
+.sMod:last-child {
+  border-bottom: 0;
+}
+.sRow:hover {
+  background: #ffffff04;
+}
+.sName,
+.sFiles {
+  gap: 16px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.sThumb {
+  width: clamp(102px, 8.8vw, 149px);
+  background: #30333e;
+  aspect-ratio: 460/215;
+  border-radius: 9px;
+  overflow: hidden;
+  flex: none;
+}
+.sName b,
+.sName small,
+.sRow small,
+.sMark,
+.sGameInfo b,
+.sGameInfo small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.sName b {
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.sRow small,
+.sGameInfo small {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 4px;
+}
+.sCapacity b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sMark {
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.65;
+  padding: 2px 9px;
+  width: fit-content;
+  max-width: 100%;
+  color: #bfc4d0;
+  background: #2a2e38;
+}
+.sMark.lime {
+  color: #c5ef83;
+  background: #293423;
+}
+.sMark.amber,
+.sWarn {
+  color: #ffcf8e;
+  background: #423422;
+}
+.sMark.blue {
+  color: #b2d0ff;
+  background: #23324a;
+}
+.sFiles {
+  font-size: 13px;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--soft);
+  white-space: normal;
+}
+.sFiles svg {
+  color: var(--muted);
+  width: 16px;
+}
+.sFiles span {
+  min-width: 0;
+}
+.sList .empty .btn {
+  margin-top: 18px;
+}
+.sRowActs {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.sRowActs .btn {
+  padding-inline: 14px;
+}
+.sSummary {
+  border-top: 1px solid #343842;
+  padding-top: 7px;
+}
+.sSummary .sLink {
+  margin-top: 10px;
+}
+
+/* 联机对话框与对比表 */
+dialog:has(.sModal.sWide) {
+  width: min(739px, 94vw);
+}
+.sModal {
+  overflow-wrap: anywhere;
+}
+.sModal input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--lime);
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+.sModal input:focus,
+.sModal textarea:focus,
+.sStepper input:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+}
+.sModal .sStepper input {
+  outline: 0;
+}
+.sModal .sSteps {
+  color: var(--soft);
+  padding-left: 20px;
+  font-size: 14px;
+  margin: 16px 0 24px;
+  line-height: 2;
+}
+.sModal h3 {
+  font-weight: 650;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sOptions {
+  display: grid;
+  gap: 12px;
+}
+.sOption,
+.sKit,
+.sBundle,
+.sSaved {
+  border-radius: 13px;
+  border: 1px solid #373d49;
+  background: #232731;
+  padding: 16px 18px;
+}
+.sOption {
+  gap: 16px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 15.5px;
+  white-space: normal;
+}
+.sOption svg,
+.sSaved svg {
+  color: var(--lime);
+  width: 23px;
+  height: 23px;
+}
+.sModal small,
+.sPickHead span,
+.sMini,
+.sCheckLine {
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.sOption:hover {
+  border-color: #728751;
+}
+.sField,
+.sRange label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  color: var(--soft);
+  font-size: 13.5px;
+  flex: 1;
+  min-width: 0;
+}
+.sRange {
+  display: flex;
+  gap: 18px;
+}
+.sText,
+.sFile {
+  border: 1px solid #3a404c;
+  border-radius: 10px;
+  background: #15181e;
+  line-height: 1.65;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--main);
+  padding: 10px 14px;
+  resize: vertical;
+  min-height: 42px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.sFile {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  position: relative;
+  padding: 24px;
+  border: 1px dashed #62724a;
+  color: var(--lime);
+  background: #c1f46c08;
+}
+.sFile input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.sFile:focus-within {
+  outline: 2px solid var(--lime);
+}
+.sSaved {
+  margin-top: 16px;
+}
+.sSaved small {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+.sCheck,
+.sBundle > div {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--soft);
+  text-align: left;
+  min-height: 34px;
+}
+.sCheck {
+  cursor: pointer;
+}
+.sField + .sCheck {
+  margin-top: 10px;
+}
+.sBundle > div svg {
+  color: var(--lime);
+}
+.sKit {
+  margin-top: 10px;
+  align-items: flex-start;
+}
+.sKit input {
+  margin-top: 3px !important;
+}
+.sKit b {
+  color: var(--main);
+}
+.sCheckLine {
+  margin: 0 0 5px;
+}
+.sCheckLine label {
+  font-size: 13px;
+}
+.sPickHead {
+  margin: 19px 0 12px;
+  gap: 16px;
+}
+.sPickHead .sText {
+  max-width: 64%;
+}
+.sScope {
+  margin: 14px 0;
+  padding: 10px 16px 14px;
+  min-width: 0;
+  border: 1px solid #414855;
+  border-radius: 12px;
+}
+.sScope legend {
+  padding: 0 6px;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 100%;
+}
+.sScopeChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.sScopeChoices input {
+  margin: 0;
+  accent-color: var(--lime);
+  width: 16px;
+  height: 16px;
+}
+.sModal .sScope .sFine {
+  margin: 4px 0;
+}
+#sImpact {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--lime);
+}
+#sImpact.removing {
+  color: #ffcf8e;
+}
+.sEditList select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.sPickHead > span {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.sPickList,
+.sCheckPanel,
+.sMods {
+  border: 1px solid #333843;
+  background: #15171d;
+  border-radius: 13px;
+  padding: 0 16px;
+}
+.sPickList {
+  overflow-y: auto;
+  max-height: min(40vh, 415px);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.sPickRow {
+  font-size: 14px;
+  min-height: 52px;
+  padding: 11px 0;
+  border-bottom: 1px solid #2d313a;
+}
+.sPickRow span {
+  flex: 1;
+}
+.sPickRow .select,
+.sGameInfo .select {
+  flex: none;
+}
+.sPickRow select,
+.sGameInfo select,
+.sSub select {
+  background: #262b34;
+  max-width: 205px;
+}
+.sPickRow:has([data-choose]) {
+  cursor: pointer;
+}
+.sPickRow:has([data-choose]:not(:checked)) {
+  color: var(--muted);
+}
+.sPickRow:has(option:checked:not([value=''])) select {
+  color: #d9f5b0;
+}
+.sMini {
+  margin-top: 11px;
+}
+.sPickRow .sLink,
+.sGameInfo .sLink {
+  font-size: 13px;
+}
+.sCatalog {
+  max-height: min(51vh, 560px);
+}
+.sWorkshop {
+  max-height: 172px;
+  margin-top: 10px;
+  padding-block: 7px;
+}
+.sZero {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.sDanger,
+.sDanger:hover:not(:disabled) {
+  color: #ffac9e;
+}
+.sActions .sDanger {
+  margin-left: auto;
+  font-size: 13.5px;
+}
+.sModal .sActions {
+  gap: 10px;
+  position: sticky;
+  bottom: 0;
+  background: #1b1e25;
+  padding: 16px 0 20px;
+  margin: 14px 0 -20px;
+  border-top: 1px solid #333942;
+  z-index: 1;
+}
+.sModal .sActions .btn {
+  font-size: 14px;
+  min-height: 40px;
+  padding-inline: 14px;
+  gap: 7px;
+}
+.sModal .sActions svg {
+  width: 17px;
+}
+.sGameInfo {
+  margin: 20px 0 13px;
+  gap: 15px;
+}
+.sGameInfo .sThumb {
+  width: 116px;
+}
+.sGameInfo > div:nth-child(2) {
+  flex: 1;
+}
+.sGameInfo b {
+  font-size: 16px;
+}
+.sModal .sFine {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #aab1c0;
+  margin: 10px 0;
+}
+.sSources {
+  flex-wrap: wrap;
+}
+.sSub {
+  margin: 21px 0 11px;
+}
+.sPlanHead,
+.sPlanHead h3,
+.sPlanOptions,
+.sCheckLine {
+  flex-wrap: wrap;
+}
+.sPlanHead .sLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sPlanOptions {
+  display: flex;
+  gap: 4px 20px;
+  margin: 8px 0 13px;
+}
+#sPlan {
+  max-height: 43vh;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+.sCheckPanel,
+.sMods {
+  overflow-y: auto;
+  max-height: clamp(150px, 35vh, 400px);
+}
+.sMods {
+  max-height: clamp(200px, 44vh, 500px);
+}
+.sMods:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.sPartyLine > *,
+.sVersions > * {
+  min-width: 0;
+}
+.sPartyLine,
+.sMod {
+  border-bottom: 1px solid #2b2f38;
+  font-size: 13.5px;
+  min-height: 50px;
+  padding: 10px 0;
+  gap: 16px;
+}
+.sPartyLine span:first-child {
+  width: 26%;
+  font-weight: 600;
+}
+.sPartyLine span:nth-child(2) {
+  color: var(--muted);
+  flex: 1;
+}
+.sPartyLine.sNote {
+  color: var(--soft);
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.sMod {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.sMod b {
+  font-weight: 600;
+}
+.sMod small {
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+.sMod .sLink {
+  display: inline;
+  word-break: break-word;
+}
+.sVersions {
+  display: grid;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.sWarn,
+#sError {
+  margin: 14px 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+#sError {
+  color: #ffc7bf;
+  background: #3b292d;
+  scroll-margin-block: 90px;
+}
+#sError.ok {
+  color: var(--lime);
+  background: #293423;
+}
+.sModal select {
+  white-space: normal;
+}
+
+@media (max-width: 1170px) {
+  .sBoard {
+    gap: 16px;
+  }
+  .sRow {
+    grid-template-columns: minmax(0, 1.8fr) 78px minmax(110px, 0.9fr) minmax(108px, 0.8fr) auto;
+    gap: 13px;
+  }
+  .sName {
+    gap: 12px;
+  }
+  .sFiles {
+    font-size: 12.5px;
+  }
+  .sQuick {
+    gap: 17px;
+  }
+  .sRowActs {
+    gap: 7px;
+  }
+  .sTabs button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 1010px) {
+  .top {
+    gap: 24px;
+  }
+  nav {
+    gap: 18px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .search {
+    width: 163px;
+  }
+  .sTitle > div:first-child {
+    gap: 10px;
+  }
+  .sTitle p {
+    font-size: 13px;
+  }
+  .sBoard {
+    grid-template-columns: minmax(303px, 1fr) minmax(0, 1.66fr);
+  }
+  .sHero .actions {
+    gap: 8px;
+  }
+  .sHero .actions .btn {
+    padding: 0 11px;
+    font-size: 13.5px;
+  }
+  .sFiles {
+    display: none;
+  }
+  .sRow {
+    grid-template-columns: minmax(0, 2fr) 76px minmax(108px, 0.85fr) auto;
+  }
+  .sName b {
+    font-size: 14px;
+  }
+  .sSort {
+    gap: 7px;
+  }
+  .sSort select {
+    padding-left: 10px;
+    padding-right: 26px;
+    font-size: 13px;
+  }
+  .sSort .select:after {
+    right: 12px;
+  }
+  .sFilters {
+    gap: 11px;
+  }
+  .sTabs button {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .sQuick {
+    gap: 12px;
+  }
+}
+@media (max-width: 870px) {
+  .sTitle p {
+    display: none;
+  }
+  .sBoard {
+    grid-template-columns: 286px minmax(0, 1fr);
+  }
+  .sCrew {
+    padding: 18px;
+    gap: 14px;
+  }
+  .sCrewFoot .btn {
+    font-size: 12.5px;
+    gap: 5px;
+    padding: 0 6px;
+  }
+  .sHero .actions .btn {
+    padding: 0 10px;
+  }
+  .sHero .meta {
+    gap: 7px 12px;
+  }
+  .sHero .actions .btn:last-child svg {
+    display: none;
+  }
+  .sTabs {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .sTabs button {
+    flex: auto;
+  }
+  .sTabs button svg {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  .top,
+  nav {
+    gap: 0;
+  }
+  .sTitle {
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 15px;
+  }
+  .sTitle h1 {
+    font-size: 24px;
+  }
+  .sBoard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sCrew {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 26px;
+  }
+  .sCrew h2 {
+    font-size: 18px;
+  }
+  .sCrew > .sBetween:first-child {
+    grid-column: 1/-1;
+  }
+  .sCount {
+    border: 0;
+    padding: 0;
+    gap: 17px;
+  }
+  .sPeople {
+    max-height: 100px;
+  }
+  .sCount small {
+    display: none;
+  }
+  .sHint,
+  .sCrewFoot {
+    grid-column: 1/-1;
+  }
+  .sCrewFoot .btn {
+    font-size: 13.5px;
+  }
+  .sHero,
+  .sNothing {
+    min-height: 250px;
+  }
+  .sHero .heroContent {
+    margin-top: 24px;
+  }
+  .sFilters {
+    margin-top: 20px;
+  }
+  .sTabs,
+  .sSort {
+    width: 100%;
+    flex: auto;
+  }
+  .sTabs button {
+    font-size: 14px;
+  }
+  .sTabs button svg {
+    display: block;
+  }
+  .sSort .select {
+    flex: 1;
+  }
+  .sSort select {
+    width: 100%;
+    min-height: 37px;
+  }
+  .sRow {
+    grid-template-columns: minmax(0, 1fr) 73px minmax(106px, 0.46fr) auto;
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  .sRowActs .icon {
+    display: none;
+  }
+  .sName {
+    gap: 10px;
+  }
+  .sThumb {
+    width: 84px;
+  }
+  .sRowActs .btn {
+    padding-inline: 9px;
+  }
+  .sRow small {
+    font-size: 12px;
+  }
+  .sQuick .btn {
+    padding: 0 10px;
+  }
+  .sQuick .slim {
+    gap: 3px;
+  }
+  .sRowActs .btn,
+  .sRowActs .icon {
+    font-size: 13px;
+  }
+  .sTitle > div:first-child {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 590px) {
+  .tools {
+    gap: 7px;
+  }
+  .search {
+    width: 36vw;
+    min-width: 90px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .sTitle h1 {
+    font-size: 23px;
+  }
+  .sTitle p {
+    display: block;
+  }
+  .sQuick {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sQuick .btn {
+    min-height: 34px;
+    font-size: 12.5px;
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .sQuick .btn svg {
+    width: 14px;
+  }
+  .sQuick .slim {
+    font-size: 12.5px;
+  }
+  .sCrew {
+    display: flex;
+    gap: 11px;
+    padding: 16px;
+  }
+  .sCrew .sCount small {
+    display: inline;
+  }
+  .sPeople {
+    max-height: 91px;
+    gap: 6px;
+  }
+  .sHint {
+    font-size: 12.5px;
+  }
+  .sTabs {
+    gap: 1px;
+  }
+  .sTabs button {
+    font-size: 13px;
+    height: 33px;
+    padding-inline: 5px;
+  }
+  .sTabs button svg {
+    display: none;
+  }
+  .sSort .select {
+    min-width: 0;
+  }
+  .sSort select {
+    font-size: 12px;
+    padding: 7px 20px 7px 8px;
+  }
+  .sTotals,
+  .sTotals .slim {
+    font-size: 12px;
+  }
+  .sRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px;
+  }
+  .sThumb {
+    width: 81px;
+  }
+  .sCapacity {
+    text-align: right;
+  }
+  .sState {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sState small {
+    margin: 0;
+    max-width: 100%;
+  }
+  .sRowActs .btn {
+    min-height: 33px;
+  }
+  .sRowActs .icon {
+    display: inline-flex;
+    width: 34px;
+    height: 33px;
+    min-height: 33px;
+  }
+  .sModal {
+    padding: 22px 17px 24px;
+  }
+  .sModal h2 {
+    font-size: 21px;
+  }
+  .sModal .sActions {
+    margin-bottom: -20px;
+    padding-bottom: 20px;
+    gap: 7px;
+  }
+  .sModal .sActions .btn {
+    font-size: 13px;
+    min-height: 36px;
+    padding-inline: 10px;
+  }
+  .sPickList,
+  .sCheckPanel,
+  .sMods {
+    padding-inline: 11px;
+  }
+  .sPickHead {
+    gap: 9px;
+  }
+  .sPickHead .sText {
+    max-width: 57%;
+  }
+  .sGameInfo {
+    gap: 8px;
+  }
+  .sGameInfo .sThumb {
+    display: none;
+  }
+  .sGameInfo small,
+  .sGameInfo b {
+    white-space: normal;
+  }
+  .sGameInfo b {
+    font-size: 14px;
+  }
+  .sMod {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  .sVersions {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .sMod .sMark {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sPartyLine {
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .sMark {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .sPickRow .select {
+    max-width: 43%;
+  }
+  .sPickRow select {
+    padding-left: 8px;
+    font-size: 12px;
+  }
+  .sModal .sActions .slim {
+    margin-left: 5px;
+  }
+  .sSaved {
+    flex-wrap: wrap;
+  }
+  .sSaved b {
+    max-width: 83%;
+  }
+  .sModal .sActions .btn svg {
+    display: none;
+  }
+  .sCatalog .sPickRow a {
+    max-width: 42%;
+    font-size: 12px;
+  }
+  .sModal .sSub .select {
+    max-width: 49%;
+  }
+  .sModal .sSub .select select {
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 410px) {
+  .top .identity small {
+    display: none;
+  }
+  .sTitle h1 {
+    font-size: 21px;
+  }
+  .sTitle .sQuick {
+    gap: 4px;
+  }
+  .sQuick .slim svg,
+  .sQuick .btn svg,
+  .sHero .actions .btn svg {
+    display: none;
+  }
+  .sHero .actions {
+    gap: 6px;
+  }
+  .sHero .actions .btn {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 0 11px;
+  }
+  .sTabs button {
+    padding: 0 3px;
+    font-size: 12.5px;
+  }
+  .sTitle p {
+    font-size: 12px;
+  }
+  .sSort select {
+    font-size: 12px;
+    padding-left: 6px;
+  }
+  .sSort .select {
+    flex: auto;
+    width: 32%;
+  }
+  .sSort .select:after {
+    right: 9px;
+  }
+  .sStepper {
+    gap: 1px;
+  }
+  .sHero {
+    padding: 16px;
+  }
+  .sHero .meta {
+    font-size: 12px;
+  }
+  .sHero .meta svg {
+    width: 14px;
+  }
+  .sRowActs .icon {
+    display: none;
+  }
+  .sTotals .slim svg {
+    display: none;
+  }
+  .sCount small {
+    display: none !important;
+  }
+  .sEmptyPerson {
+    font-size: 12px;
+  }
+  .sModal .sCheckLine {
+    flex-wrap: wrap;
+  }
+  .sModal .sActions .btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}

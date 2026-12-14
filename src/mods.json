@@ -1,0 +1,962 @@
+[
+  {
+    "id": "RayShadow-PeakSuite",
+    "games": [
+      "3527290"
+    ],
+    "name": "PeakSuite",
+    "kind": "界面",
+    "description": "查看队友体力、物品信息和队伍高度。进游戏后用 F4 挑选要显示的内容。",
+    "author": "RayShadow",
+    "version": "1.1.9",
+    "source": "https://thunderstore.io/c/peak/p/RayShadow/PeakSuite/",
+    "download": "https://thunderstore.io/package/download/RayShadow/PeakSuite/1.1.9/",
+    "size": 298160,
+    "sha256": "9210f312783a63bab8fd7fff78de8dd5fc78770c5d42c322e9630ffb670af678",
+    "requires": [
+      "BepInEx-BepInExPack_PEAK-5.4.75301"
+    ],
+    "warning": "已装其他选图或信息面板时，先检查是否开启了重复功能。下载的是作者原版。",
+    "match": "bep:rayshadow.peaksuite.dll",
+    "pluginHash": "68e61a03d651fa1495a28c8d7cbec6c5230880429e843ff992dfe93f549788ac"
+  },
+  {
+    "id": "glarmer-PEAK_Unlimited",
+    "games": [
+      "3527290"
+    ],
+    "name": "PEAK Unlimited",
+    "kind": "联机",
+    "description": "超过四个人也想一起爬山时，可以用它扩展房间人数。请同队先确认模组版本。",
+    "author": "glarmer",
+    "version": "4.0.2",
+    "source": "https://thunderstore.io/c/peak/p/glarmer/PEAK_Unlimited/",
+    "download": "https://thunderstore.io/package/download/glarmer/PEAK_Unlimited/4.0.2/",
+    "size": 118972,
+    "sha256": "62a3651e35f4b455ceac4a123c253decf8d8198d2c2c6968881e1495e22934d5",
+    "requires": [
+      "BepInEx-BepInExPack_PEAK-5.4.75301"
+    ],
+    "match": "bep:peakunlimited.dll",
+    "pluginHash": "2f4c011f2bf304c7ef776b96840777e2d30e27d23cffccf23643fdfa75f15a61"
+  },
+  {
+    "id": "snowybunny-PeakAMap",
+    "games": [
+      "3527290"
+    ],
+    "name": "PeakAMap",
+    "kind": "地图",
+    "description": "在游戏内查看地图轮换、地形和变体，约朋友前可以先挑图。",
+    "author": "snowybunny",
+    "version": "1.3.1",
+    "source": "https://thunderstore.io/c/peak/p/snowybunny/PeakAMap/",
+    "download": "https://thunderstore.io/package/download/snowybunny/PeakAMap/1.3.1/",
+    "size": 106189,
+    "sha256": "5a50f6fb03151794f73c9c97a8cef708ecfbf2b8d64dd2aefcc916183feb8971",
+    "requires": [
+      "BepInEx-BepInExPack_PEAK-5.4.75301"
+    ],
+    "warning": "与其他选图功能一起使用前，建议只保留一个选图入口。",
+    "match": "bep:com.github.snowybunny.peakamap.dll",
+    "pluginHash": "92f3f20b728db2e1e94337cd23519b6646f51e3b8c113ddfd99891c1ef9bfb68"
+  },
+  {
+    "id": "vavedev-PeakLateJoin",
+    "games": [
+      "3527290"
+    ],
+    "name": "Peak Late Join",
+    "kind": "联机",
+    "description": "适合朋友晚到的队伍，可以在开局后加入并追上本局进度。",
+    "author": "vavedev",
+    "version": "1.4.0",
+    "source": "https://thunderstore.io/c/peak/p/vavedev/PeakLateJoin/",
+    "download": "https://thunderstore.io/package/download/vavedev/PeakLateJoin/1.4.0/",
+    "size": 133750,
+    "sha256": "6c8153a09b6e682f2305ab688b18fab672ff9cbec8defdc3baaf924cd4143ab9",
+    "requires": [
+      "BepInEx-BepInExPack_PEAK-5.4.2403"
+    ],
+    "warning": "作者提示，修改玩家出生或游戏状态的其他模组可能与它冲突。",
+    "match": "bep:com.github.vavedev.peaklatejoin.dll",
+    "pluginHash": "8004615773dbfbe790902770564cff71bcf02e475df1ac666b75b92b413b70d9"
+  },
+  {
+    "id": "BepInEx-BepInExPack_PEAK",
+    "games": [
+      "3527290"
+    ],
+    "name": "BepInEx · PEAK 版",
+    "kind": "加载器",
+    "description": "PEAK 专用的加载器。先确认游戏目录里是否已有可用版本。",
+    "author": "BepInEx",
+    "version": "5.4.75301",
+    "source": "https://thunderstore.io/c/peak/p/BepInEx/BepInExPack_PEAK/",
+    "download": "https://thunderstore.io/package/download/BepInEx/BepInExPack_PEAK/5.4.75301/",
+    "size": 670172,
+    "sha256": "a71432613ab0b2f560046bc341d949c9d853b4f5d5223ab5e7f2ef1f113522e7",
+    "requires": [],
+    "match": "loader:bepinex"
+  },
+  {
+    "id": "DSH-RepoStatsUI",
+    "games": [
+      "3241660"
+    ],
+    "name": "RepoStatsUI",
+    "kind": "界面",
+    "description": "用秒数看剩余体力，按 Tab 查地图搬运进度和升级情况。",
+    "author": "DSH",
+    "version": "2.9.3",
+    "source": "https://thunderstore.io/c/repo/p/DSH/RepoStatsUI/",
+    "download": "https://thunderstore.io/package/download/DSH/RepoStatsUI/2.9.3/",
+    "size": 91433,
+    "sha256": "752e62c49c9924e03b60e1423171d7b1e2e800f74360a4269401d7d51d8d2775",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "match": "bep:repostatsui.dll",
+    "pluginHash": "311945e7380be6aa66fe45328c8428c8f72d6cb01c17ee1d439a53e8754ec626"
+  },
+  {
+    "id": "PxntxrezStudio-ValuableInspector",
+    "games": [
+      "3241660"
+    ],
+    "name": "Valuable Inspector",
+    "kind": "界面",
+    "description": "搬运时查看手中物品的信息，方便和队友安排贵重物品的搬运顺序。",
+    "author": "PxntxrezStudio",
+    "version": "1.1.1",
+    "source": "https://thunderstore.io/c/repo/p/PxntxrezStudio/ValuableInspector/",
+    "download": "https://thunderstore.io/package/download/PxntxrezStudio/ValuableInspector/1.1.1/",
+    "size": 114377,
+    "sha256": "8be30261edded81f7d743a4da6b0a1b6ac5ec282dfdb42a95e69666b0279390c",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "match": "bep:valuable inspector.dll",
+    "pluginHash": "b3b0df7c1b3120c0ca88af22edc6bfcc06af650b71a1426eb22d2020c097994a"
+  },
+  {
+    "id": "tomo_skyblue-No_Swap_Drop",
+    "games": [
+      "3241660"
+    ],
+    "name": "No Swap Drop",
+    "kind": "便利",
+    "description": "切换道具时，有空位就把手中物品收起来，少一次误丢。",
+    "author": "tomo_skyblue",
+    "version": "1.0.0",
+    "source": "https://thunderstore.io/c/repo/p/tomo_skyblue/No_Swap_Drop/",
+    "download": "https://thunderstore.io/package/download/tomo_skyblue/No_Swap_Drop/1.0.0/",
+    "size": 18245,
+    "sha256": "c48ecbef09927de88c1c5bd6d3dfdedc66b4de718e0dd7816d6662901bfb3a7f",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "match": "bep:noswapdrop.dll",
+    "pluginHash": "ff12235200718fcf3cedfe0cf46f4868c7020ac0d257e0604accbd306e339b06"
+  },
+  {
+    "id": "Malina-ML_Moreplayers",
+    "games": [
+      "3241660"
+    ],
+    "name": "ML Moreplayers",
+    "kind": "联机",
+    "description": "想调整队伍规模时，先由房主按作者说明设置大厅人数。",
+    "author": "Malina",
+    "version": "1.0.3",
+    "source": "https://thunderstore.io/c/repo/p/Malina/ML_Moreplayers/",
+    "download": "https://thunderstore.io/package/download/Malina/ML_Moreplayers/1.0.3/",
+    "size": 119413,
+    "sha256": "1bf49c1a5d2fe7a0f4da8b12a85bab8d2c544a582a01ffd3778a509bd5501ef2",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2305"
+    ],
+    "match": "bep:ml_moreplayers.dll",
+    "pluginHash": "f0b9f9c6354f899d05b9875ba88eb92b8da4adde9045718313d787d852ae51cb"
+  },
+  {
+    "id": "YMC_MHZ-MoreHead",
+    "games": [
+      "3241660"
+    ],
+    "name": "MoreHead",
+    "kind": "外观",
+    "description": "给人物搭配头部装饰，让队友在混乱中更容易认出你。",
+    "author": "YMC_MHZ",
+    "version": "1.4.6",
+    "source": "https://thunderstore.io/c/repo/p/YMC_MHZ/MoreHead/",
+    "download": "https://thunderstore.io/package/download/YMC_MHZ/MoreHead/1.4.6/",
+    "size": 2197824,
+    "sha256": "ef0f3f6aca524732073b5458192c7635ded8465aac1c0ff79a374029f5cc8597",
+    "requires": [
+      "REPOModding-MenuLib-2.6.0"
+    ],
+    "prerequisite": "BepInEx",
+    "match": "bep:morehead.dll",
+    "pluginHash": "5ae68b5ab32f80664d8c8466ea6d9bee0ebe973d395d39c62895f5881fa6bb83"
+  },
+  {
+    "id": "REPOModding-REPOConfig",
+    "games": [
+      "3241660"
+    ],
+    "name": "REPOConfig",
+    "kind": "便利",
+    "description": "在游戏菜单内调整兼容模组的设置。",
+    "author": "REPOModding",
+    "version": "1.3.0",
+    "source": "https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/",
+    "download": "https://thunderstore.io/package/download/REPOModding/REPOConfig/1.3.0/",
+    "size": 89962,
+    "sha256": "3ccf4c99bd561b07db03372bb3f6ca729c791790f5c4c7eb97578d1815019758",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2305",
+      "REPOModding-MenuLib-2.6.3"
+    ],
+    "match": "bep:repoconfig.dll",
+    "pluginHash": "575fbfcc9fc146b9ab57e0922e11b134868b56e0e049272549017629317bb1af"
+  },
+  {
+    "id": "REPOModding-MenuLib",
+    "games": [
+      "3241660"
+    ],
+    "name": "MenuLib",
+    "kind": "依赖库",
+    "description": "为使用统一菜单的模组提供界面组件。",
+    "author": "REPOModding",
+    "version": "2.6.3",
+    "source": "https://thunderstore.io/c/repo/p/REPOModding/MenuLib/",
+    "download": "https://thunderstore.io/package/download/REPOModding/MenuLib/2.6.3/",
+    "size": 90272,
+    "sha256": "6f6d9ab5f83bd1e0e2d68928c31086b110f2418f9a0d5d88e97a7af1dceb3fe0",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2305"
+    ],
+    "match": "bep:menulib.dll",
+    "pluginHash": "4ca986d8d341949cf7c56d3e1cdce5c8ee387690ac4d59afa5ba14424f8a1f39"
+  },
+  {
+    "id": "Zehs-REPOLib",
+    "games": [
+      "3241660"
+    ],
+    "name": "REPOLib",
+    "kind": "依赖库",
+    "description": "给需要自定义内容的模组提供接口。只在其他模组要求时下载。",
+    "author": "Zehs",
+    "version": "4.5.1",
+    "source": "https://thunderstore.io/c/repo/p/Zehs/REPOLib/",
+    "download": "https://thunderstore.io/package/download/Zehs/REPOLib/4.5.1/",
+    "size": 157426,
+    "sha256": "4f547b3f2b3d0241d0cf8aabfadce0a890d716cdf209d12031d90418d3c5ecb1",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2305"
+    ],
+    "match": "bep:repolib.dll",
+    "pluginHash": "8a169910ae1f8a599c09821a44fb617240243b02cc15baf3d0588cfc9bb5e36c"
+  },
+  {
+    "id": "BepInEx-BepInExPack",
+    "games": [
+      "3241660",
+      "1966720"
+    ],
+    "name": "BepInEx · 通用版",
+    "kind": "加载器",
+    "description": "供对应的 Unity Mono 游戏使用。已有专用加载器时，请先按游戏作者说明确认。",
+    "author": "BepInEx",
+    "version": "5.4.2305",
+    "source": "https://thunderstore.io/c/repo/p/BepInEx/BepInExPack/",
+    "download": "https://thunderstore.io/package/download/BepInEx/BepInExPack/5.4.2305/",
+    "size": 669238,
+    "sha256": "f99b6302b6bdca5bab26f275c261cca448b29bbac34eaa5cbebb42c4246fb244",
+    "requires": [],
+    "match": "loader:bepinex"
+  },
+  {
+    "id": "UIInfoSuite2",
+    "games": [
+      "413150"
+    ],
+    "name": "UI Info Suite 2",
+    "kind": "界面",
+    "description": "在农场界面上查看作物进度与每日提醒，减少翻菜单的次数。",
+    "author": "Annosz",
+    "version": "2.3.7",
+    "source": "https://github.com/Annosz/UIInfoSuite2/releases/tag/v2.3.7",
+    "download": "https://github.com/Annosz/UIInfoSuite2/releases/download/v2.3.7/UIInfoSuite2.v2.3.7.zip",
+    "size": 604187,
+    "sha256": "27ad51a664d37db1aeffc51bfa8493966f99614fc106383b18ae2fa5b800f975",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:annosz.uiinfosuite2",
+    "pluginHash": "b7c691b546724b71e604cd64c03a1f101c92cdc1e30f43d5bfc32e12a0b76239"
+  },
+  {
+    "id": "DestroyableBushes",
+    "games": [
+      "413150"
+    ],
+    "name": "Destroyable Bushes",
+    "kind": "便利",
+    "description": "规划农场时移除挡路的灌木。多人农场先和房主商量再动手。",
+    "author": "Esca-MMC",
+    "version": "1.5.2",
+    "source": "https://github.com/Esca-MMC/DestroyableBushes/releases/tag/1.5.2",
+    "download": "https://github.com/Esca-MMC/DestroyableBushes/releases/download/1.5.2/DestroyableBushes.1.5.2.zip",
+    "size": 44252,
+    "sha256": "e8e19ad1bad80ea399789cae97143d70bb343a6ac8166f5234931d8492b502ac",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:esca.destroyablebushes",
+    "pluginHash": "9102ef347c7d12f896b561441b88e240a498d7f9990056ec79fc544299e9e018"
+  },
+  {
+    "id": "SMAPI",
+    "games": [
+      "413150"
+    ],
+    "name": "SMAPI",
+    "kind": "加载器",
+    "description": "星露谷常用的模组加载器。下载后先读压缩包内的安装说明。",
+    "author": "Pathoschild",
+    "version": "4.5.2",
+    "source": "https://github.com/Pathoschild/SMAPI/releases/tag/4.5.2",
+    "download": "https://github.com/Pathoschild/SMAPI/releases/download/4.5.2/SMAPI-4.5.2-installer.zip",
+    "size": 41889142,
+    "sha256": "dd01ddca7b566bfe0d3b3d2d03833496abc56c53da976241f2ab443f5484acc4",
+    "requires": [],
+    "match": "loader:smapi"
+  },
+  {
+    "id": "Advize-PlantEverything",
+    "games": [
+      "892970"
+    ],
+    "name": "Plant Everything",
+    "kind": "建造",
+    "description": "用耕地耙种植浆果灌木、蘑菇等植物，让营地规划更灵活。",
+    "author": "Advize",
+    "version": "1.21.4",
+    "source": "https://thunderstore.io/c/valheim/p/Advize/PlantEverything/",
+    "download": "https://thunderstore.io/package/download/Advize/PlantEverything/1.21.4/",
+    "size": 292608,
+    "sha256": "4fc80476bcaf124fd80a82996a8a97f70c1395517f49923d9f5a693f9c2b89ed",
+    "requires": [
+      "denikson-BepInExPack_Valheim-5.4.2351"
+    ],
+    "match": "bep:advize_planteverything.dll",
+    "pluginHash": "ae6f90220ac138e9cc90deefa530e934007de4bf899b4ac51712525e268f6147"
+  },
+  {
+    "id": "RustyMods-Seasonality",
+    "games": [
+      "892970"
+    ],
+    "name": "Seasonality",
+    "kind": "外观",
+    "description": "让植被、地貌的颜色随季节变化。适合想让定居点四季有别的玩家。",
+    "author": "RustyMods",
+    "version": "3.8.7",
+    "source": "https://thunderstore.io/c/valheim/p/RustyMods/Seasonality/",
+    "download": "https://thunderstore.io/package/download/RustyMods/Seasonality/3.8.7/",
+    "size": 9056216,
+    "sha256": "74186204cd17793e1cd2a151148ff89dac0b6ef1e3007b2186e9e717019aa010",
+    "requires": [
+      "denikson-BepInExPack_Valheim-5.4.2333",
+      "ValheimModding-YamlDotNet-16.3.1"
+    ],
+    "warning": "需要 YamlDotNet，请按作者说明核对服务器和客户端版本。",
+    "match": "bep:seasonality.dll",
+    "pluginHash": "21f74d5f7138be942c688bd884fe4015ca9271fca985cd1366fc34371891359b"
+  },
+  {
+    "id": "ValheimModding-YamlDotNet",
+    "games": [
+      "892970"
+    ],
+    "name": "YamlDotNet",
+    "kind": "依赖库",
+    "description": "让使用 YAML 配置的模组共用解析组件。只在其他模组要求时下载。",
+    "author": "ValheimModding",
+    "version": "16.3.1",
+    "source": "https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/",
+    "download": "https://thunderstore.io/package/download/ValheimModding/YamlDotNet/16.3.1/",
+    "size": 130222,
+    "sha256": "2280480d2add7d6a7a17b882f9b755145160c852e89a14794d1493d08495d2ac",
+    "requires": [],
+    "match": "bep:yamldotnet.dll"
+  },
+  {
+    "id": "ValheimModding-Jotunn",
+    "games": [
+      "892970"
+    ],
+    "name": "Jötunn",
+    "kind": "依赖库",
+    "description": "许多英灵神殿内容模组会用到的工具库。使用专用服前请检查两端要求。",
+    "author": "ValheimModding",
+    "version": "2.30.3",
+    "source": "https://thunderstore.io/c/valheim/p/ValheimModding/Jotunn/",
+    "download": "https://thunderstore.io/package/download/ValheimModding/Jotunn/2.30.3/",
+    "size": 835744,
+    "sha256": "4df17317385ac0908057fa1e3ab4465eb45b858e90f43f8edc399bcfa979922c",
+    "requires": [
+      "denikson-BepInExPack_Valheim-5.4.2333"
+    ],
+    "match": "bep:jotunn.dll",
+    "pluginHash": "14ec62013295ba8c7f01fd4548b4fbccfd7c3947feb1b1a813f291ec384c72ec"
+  },
+  {
+    "id": "denikson-BepInExPack_Valheim",
+    "games": [
+      "892970"
+    ],
+    "name": "BepInEx · 英灵神殿版",
+    "kind": "加载器",
+    "description": "为英灵神殿配置的加载器。已装其他加载器时请先核对。",
+    "author": "denikson",
+    "version": "5.4.2360",
+    "source": "https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/",
+    "download": "https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/5.4.2360/",
+    "size": 726409,
+    "sha256": "6bca77b1016acfe0ffaebb6534c84b12ae8d12e5a96abbf59ec6e4526204fc6f",
+    "requires": [],
+    "match": "loader:bepinex"
+  },
+  {
+    "id": "notnotnotswipez-MoreCompany",
+    "games": [
+      "1966720"
+    ],
+    "name": "MoreCompany",
+    "kind": "联机",
+    "description": "为更大的队伍扩展大厅人数，并提供外观选项。",
+    "author": "notnotnotswipez",
+    "version": "1.14.0",
+    "source": "https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/",
+    "download": "https://thunderstore.io/package/download/notnotnotswipez/MoreCompany/1.14.0/",
+    "size": 10530391,
+    "sha256": "dba111a2744478ce927cf2493ace871214c11339f3a6768bdc552b1d5554a1dc",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "match": "bep:morecompany.dll",
+    "pluginHash": "d1947db8908fdf5b2d20a3e40c571099c656f6880434594e6997b20ec57b7fd7"
+  },
+  {
+    "id": "x753-More_Suits",
+    "games": [
+      "1966720"
+    ],
+    "name": "More Suits",
+    "kind": "外观",
+    "description": "让队友换上不同的工作服，也可供额外服装包使用。",
+    "author": "x753",
+    "version": "1.5.4",
+    "source": "https://thunderstore.io/c/lethal-company/p/x753/More_Suits/",
+    "download": "https://thunderstore.io/package/download/x753/More_Suits/1.5.4/",
+    "size": 10055646,
+    "sha256": "bb895dc03ea857191278adcce1c4ddd60581d22534156f5bbe23daa8daacb0a4",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "match": "bep:moresuits.dll",
+    "pluginHash": "5536d89ee6742585834f41a479f0d3612de438d869a8cf9b106004c75f86ec44"
+  },
+  {
+    "id": "EladNLG-EladsHUD",
+    "games": [
+      "1966720"
+    ],
+    "name": "Elad’s HUD",
+    "kind": "界面",
+    "description": "重新排列生命、体力和电量的显示，方便在探索时查看。",
+    "author": "EladNLG",
+    "version": "1.3.0",
+    "source": "https://thunderstore.io/c/lethal-company/p/EladNLG/EladsHUD/",
+    "download": "https://thunderstore.io/package/download/EladNLG/EladsHUD/1.3.0/",
+    "size": 274302,
+    "sha256": "9cdd8de9739df8dbc9d8c3786ad5a56a7c66ba7089b5d04f625e368422813c93",
+    "requires": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "warning": "同时使用其他界面模组时请先确认兼容情况。",
+    "match": "bep:eladshud.dll",
+    "pluginHash": "d188671b96a7555e5202e489f595f196b13b3ef0fcea23077c0ca67a4882030d"
+  },
+  {
+    "id": "DropPod-LookingGlass",
+    "games": [
+      "632360"
+    ],
+    "name": "LookingGlass",
+    "kind": "界面",
+    "description": "用道具统计和角色信息面板查看当前搭配。",
+    "author": "DropPod",
+    "version": "1.16.4",
+    "source": "https://thunderstore.io/c/riskofrain2/p/DropPod/LookingGlass/",
+    "download": "https://thunderstore.io/package/download/DropPod/LookingGlass/1.16.4/",
+    "size": 245949,
+    "sha256": "b25f78aaf1dc6e9c306b5d8f5e9aeecb239eda40675bb740504965d840e157d3",
+    "requires": [
+      "bbepis-BepInExPack-5.4.2113",
+      "Rune580-Risk_Of_Options-2.7.2"
+    ],
+    "prerequisite": "查看作者页列出的全部组件，建议使用兼容的模组管理器。",
+    "match": "bep:lookingglass.dll",
+    "pluginHash": "ae797b6960aebe8c0f0dc6e7edba2fffc3b4d539a23b4e821b02e6db18ad7b84"
+  },
+  {
+    "id": "Moffein-ItemStats",
+    "games": [
+      "632360"
+    ],
+    "name": "ItemStats",
+    "kind": "界面",
+    "description": "给道具提示补充详细数值，标记物品时也能看说明。",
+    "author": "Moffein",
+    "version": "1.3.5",
+    "source": "https://thunderstore.io/c/riskofrain2/p/Moffein/ItemStats/",
+    "download": "https://thunderstore.io/package/download/Moffein/ItemStats/1.3.5/",
+    "size": 76731,
+    "sha256": "53fed87ce500da2f04559f7ccdd4159d95f80d4596632012fa2f9a7248a4c23b",
+    "requires": [
+      "RiskofThunder-RoR2BepInExPack-1.36.0",
+      "RiskofThunder-HookGenPatcher-1.2.9"
+    ],
+    "prerequisite": "先按作者页面准备对应的加载器和补丁。",
+    "match": "bep:itemstats.dll",
+    "pluginHash": "d7bb4fa58df8ce156ee70ee01cf0c5fc3fae3bca53a81a4efe8c64c47e2102a6"
+  },
+  {
+    "id": "Rune580-Risk_Of_Options",
+    "games": [
+      "632360"
+    ],
+    "name": "Risk of Options",
+    "kind": "依赖库",
+    "description": "在游戏选项中调整使用这个接口的模组。",
+    "author": "Rune580",
+    "version": "2.8.6",
+    "source": "https://thunderstore.io/c/riskofrain2/p/Rune580/Risk_Of_Options/",
+    "download": "https://thunderstore.io/package/download/Rune580/Risk_Of_Options/2.8.6/",
+    "size": 7600654,
+    "sha256": "cc20326d4e245f260985e3e791c0954c8faf17445d94121d74e5cab28f8b5de6",
+    "requires": [
+      "bbepis-BepInExPack-5.4.2113"
+    ],
+    "prerequisite": "请核对专用 BepInEx 与其他依赖。",
+    "match": "bep:riskofoptions.dll",
+    "pluginHash": "cebb4c0275bf5a4107f0f773394bcf5e4676cedbfe5c80f59ac05c2f2ea44d4d"
+  },
+  {
+    "id": "RiskofThunder-RoR2BepInExPack",
+    "games": [
+      "632360"
+    ],
+    "name": "RoR2BepInExPack",
+    "kind": "依赖库",
+    "description": "雨中冒险 2 的补充组件，按相应模组的依赖清单选用。",
+    "author": "RiskofThunder",
+    "version": "1.50.1",
+    "source": "https://thunderstore.io/c/riskofrain2/p/RiskofThunder/RoR2BepInExPack/",
+    "download": "https://thunderstore.io/package/download/RiskofThunder/RoR2BepInExPack/1.50.1/",
+    "size": 7566335,
+    "sha256": "1088d91221a91796a741cadf4284022ca1d25a3ee6dc3359258e8b1da62de746",
+    "requires": [],
+    "match": "bep:ror2bepinexpack.dll"
+  },
+  {
+    "id": "RiskofThunder-HookGenPatcher",
+    "games": [
+      "632360"
+    ],
+    "name": "HookGenPatcher",
+    "kind": "依赖库",
+    "description": "部分雨中冒险 2 模组使用的运行时组件。",
+    "author": "RiskofThunder",
+    "version": "1.2.9",
+    "source": "https://thunderstore.io/c/riskofrain2/p/RiskofThunder/HookGenPatcher/",
+    "download": "https://thunderstore.io/package/download/RiskofThunder/HookGenPatcher/1.2.9/",
+    "size": 2021860,
+    "sha256": "b9cd878ab28a3a938c0e7ff651044c81b59ead78ebc45e51cb6733cabbac9f5d",
+    "requires": [
+      "bbepis-BepInExPack-5.4.1801"
+    ],
+    "prerequisite": "请按项目说明用专用加载器管理。",
+    "match": "bep:bepinex.monomod.hookgenpatcher.dll"
+  },
+  {
+    "id": "bbepis-BepInExPack",
+    "games": [
+      "632360"
+    ],
+    "name": "BepInEx · 雨中冒险版",
+    "kind": "加载器",
+    "description": "为雨中冒险 2 准备的加载器。还需其他依赖，推荐按作者页使用模组管理器。",
+    "author": "bbepis",
+    "version": "5.4.2122",
+    "source": "https://thunderstore.io/c/riskofrain2/p/bbepis/BepInExPack/",
+    "download": "https://thunderstore.io/package/download/bbepis/BepInExPack/5.4.2122/",
+    "size": 653022,
+    "sha256": "8a98c3cfa83c920d21c447e0b7606c8a26ab218c35c478394a1fb080efbdb527",
+    "requires": [
+      "RiskofThunder-BepInEx_GUI-3.0.1",
+      "RiskofThunder-FixPluginTypesSerialization-1.0.3",
+      "RiskofThunder-RoR2BepInExPack-1.9.0",
+      "pseudopulse-SeekersPatcher-1.3.7",
+      "score-MiscFixes-1.3.8"
+    ],
+    "match": "loader:bepinex"
+  },
+  {
+    "id": "RiskofThunder-BepInEx_GUI",
+    "games": [
+      "632360"
+    ],
+    "name": "BepInEx GUI",
+    "kind": "依赖库",
+    "description": "加载器的图形界面组件，按雨中冒险版 BepInEx 的说明选用。",
+    "author": "RiskofThunder",
+    "version": "3.0.3",
+    "source": "https://thunderstore.io/c/riskofrain2/p/RiskofThunder/BepInEx_GUI/",
+    "download": "https://thunderstore.io/package/download/RiskofThunder/BepInEx_GUI/3.0.3/",
+    "size": 3610811,
+    "sha256": "a2c5d6209c42a22c39da6c84d3d490f5bf5c0e9f69c060de49f2318a1d6a1cfa",
+    "requires": [],
+    "match": "bep:bepinex.gui.loader.dll",
+    "pluginHash": "717e192638bee2009181f33595deece07d4760311ec03a3339bc46574aad90b0"
+  },
+  {
+    "id": "RiskofThunder-FixPluginTypesSerialization",
+    "games": [
+      "632360"
+    ],
+    "name": "Fix Plugin Types Serialization",
+    "kind": "依赖库",
+    "description": "供加载器处理 Unity 自定义类型的兼容组件。",
+    "author": "RiskofThunder",
+    "version": "1.1.0",
+    "source": "https://thunderstore.io/c/riskofrain2/p/RiskofThunder/FixPluginTypesSerialization/",
+    "download": "https://thunderstore.io/package/download/RiskofThunder/FixPluginTypesSerialization/1.1.0/",
+    "size": 111870,
+    "sha256": "d60e3f82436d55e474fa8e98bb1efc961e773e075a4597a6283f1ec50c95660f",
+    "requires": [],
+    "match": "bep:fixplugintypesserialization.dll",
+    "pluginHash": "47dc4101ae96c93d88faf00091a4cbbbb8fdbb3f590296e3d8fd4e5ece771198"
+  },
+  {
+    "id": "pseudopulse-SeekersPatcher",
+    "games": [
+      "632360"
+    ],
+    "name": "Seekers Patcher",
+    "kind": "依赖库",
+    "description": "适配扩展内容中发生变化的游戏接口，随加载器的依赖要求选用。",
+    "author": "pseudopulse",
+    "version": "1.4.4",
+    "source": "https://thunderstore.io/c/riskofrain2/p/pseudopulse/SeekersPatcher/",
+    "download": "https://thunderstore.io/package/download/pseudopulse/SeekersPatcher/1.4.4/",
+    "size": 70044,
+    "sha256": "e0f4900fb6bab73aabb2234b6ba5f50b37bb9b790fba9f0e6c5dd525004a1509",
+    "requires": [],
+    "match": "bep:seekerspatcher.dll"
+  },
+  {
+    "id": "score-MiscFixes",
+    "games": [
+      "632360"
+    ],
+    "name": "Misc Fixes",
+    "kind": "依赖库",
+    "description": "雨中冒险版 BepInEx 列出的修复组件。",
+    "author": "score",
+    "version": "1.6.2",
+    "source": "https://thunderstore.io/c/riskofrain2/p/score/MiscFixes/",
+    "download": "https://thunderstore.io/package/download/score/MiscFixes/1.6.2/",
+    "size": 104224,
+    "sha256": "473f308d4fc11d1c8a738d3a446494deaed534cd7d34a6cfb577c1dda2dbfdf0",
+    "requires": [],
+    "match": "bep:miscfixes.dll",
+    "pluginHash": "1c2f61985f5a639285f059ef0af651f43b636f092a1c1aafa5a8c20d3dabfbfd"
+  },
+  {
+    "id": "olavim-RoundsWithFriends",
+    "games": [
+      "1557740"
+    ],
+    "name": "Rounds With Friends",
+    "kind": "联机",
+    "description": "为 ROUNDS 增加多人玩法，适合一群朋友一起打私人局。",
+    "author": "olavim",
+    "version": "2.2.2",
+    "source": "https://thunderstore.io/c/rounds/p/olavim/RoundsWithFriends/",
+    "download": "https://thunderstore.io/package/download/olavim/RoundsWithFriends/2.2.2/",
+    "size": 247990,
+    "sha256": "9714584b5d92a5f0943acd74e755a10ac2c16682a5f7fa902c0298d98fa26d83",
+    "requires": [
+      "BepInEx-BepInExPack_ROUNDS-5.4.1100",
+      "willis81808-UnboundLib-2.11.0"
+    ],
+    "match": "bep:roundswithfriends.dll",
+    "pluginHash": "d1c6440919412e75ebade7181e509fbd04a34b35ed269ef85b8ead6eb0cfde69"
+  },
+  {
+    "id": "JEFFSTER-MidGameJoin",
+    "games": [
+      "1557740"
+    ],
+    "name": "Mid Game Join",
+    "kind": "联机",
+    "description": "让迟来的朋友先以观众身份加入正在进行的私人局。",
+    "author": "JEFFSTER",
+    "version": "0.1.3",
+    "source": "https://thunderstore.io/c/rounds/p/JEFFSTER/MidGameJoin/",
+    "download": "https://thunderstore.io/package/download/JEFFSTER/MidGameJoin/0.1.3/",
+    "size": 61628,
+    "sha256": "625694ad71126df73b5404b40a11752f53b34c684523d7d400718d7aa96175a1",
+    "requires": [
+      "BepInEx-BepInExPack_ROUNDS-5.4.1900",
+      "willis81808-UnboundLib-3.2.14",
+      "olavim-RoundsWithFriends-2.2.2"
+    ],
+    "match": "bep:midgamejoin.dll",
+    "pluginHash": "3571cc047368e83da0a71aa13a3f36514ee5faf9a322297a93f8a07bf037ba47"
+  },
+  {
+    "id": "Zenith-Scoreboard",
+    "games": [
+      "1557740"
+    ],
+    "name": "Scoreboard",
+    "kind": "界面",
+    "description": "回合结束和全局结束时查看计分板。",
+    "author": "Zenith",
+    "version": "1.1.0",
+    "source": "https://thunderstore.io/c/rounds/p/Zenith/Scoreboard/",
+    "download": "https://thunderstore.io/package/download/Zenith/Scoreboard/1.1.0/",
+    "size": 75197,
+    "sha256": "1ea2ceadaca73d7e0ba4647c17d63a172d6af2dee01e28acace3b2a141dabd11",
+    "requires": [
+      "BepInEx-BepInExPack_ROUNDS-5.4.1900",
+      "willis81808-UnboundLib-3.2.14",
+      "olavim-RoundsWithFriends-2.2.2"
+    ],
+    "match": "bep:scoreboard.dll",
+    "pluginHash": "eab24bef2f2481e875c987931d2820526075429d653c73811f6410c1fe438776"
+  },
+  {
+    "id": "willis81808-UnboundLib",
+    "games": [
+      "1557740"
+    ],
+    "name": "UnboundLib",
+    "kind": "依赖库",
+    "description": "为多款 ROUNDS 模组提供共用接口。",
+    "author": "willis81808",
+    "version": "3.2.14",
+    "source": "https://thunderstore.io/c/rounds/p/willis81808/UnboundLib/",
+    "download": "https://thunderstore.io/package/download/willis81808/UnboundLib/3.2.14/",
+    "size": 1773841,
+    "sha256": "0c1f87cfde10a67bfb2b802ea4ae222f9bb98adfc20fd5d689d847c4c45d383f",
+    "requires": [
+      "BepInEx-BepInExPack_ROUNDS-5.4.1900",
+      "willis81808-MMHook-1.0.0"
+    ],
+    "match": "bep:unboundlib.dll",
+    "pluginHash": "ffdb9d0b6482477cbc94d4866023ac84d4956f6a517fcf40510ad4f52a815b29"
+  },
+  {
+    "id": "willis81808-MMHook",
+    "games": [
+      "1557740"
+    ],
+    "name": "MMHook",
+    "kind": "依赖库",
+    "description": "UnboundLib 所需的 ROUNDS 组件。",
+    "author": "willis81808",
+    "version": "1.0.0",
+    "source": "https://thunderstore.io/c/rounds/p/willis81808/MMHook/",
+    "download": "https://thunderstore.io/package/download/willis81808/MMHook/1.0.0/",
+    "size": 608080,
+    "sha256": "0f98c040fff99f8900a9d35691f96797dfb2d203d13a4642897abe306e12029f",
+    "requires": [],
+    "match": "bep:mmhook_assembly-csharp.dll",
+    "pluginHash": "febd1c9c7b7e264638bf83078341e707c45a11971d92ebb51b52fac5f1af2b8d"
+  },
+  {
+    "id": "BepInEx-BepInExPack_ROUNDS",
+    "games": [
+      "1557740"
+    ],
+    "name": "BepInEx · ROUNDS 版",
+    "kind": "加载器",
+    "description": "专为 ROUNDS 配置，留意和已装版本的兼容性。",
+    "author": "BepInEx",
+    "version": "5.4.1901",
+    "source": "https://thunderstore.io/c/rounds/p/BepInEx/BepInExPack_ROUNDS/",
+    "download": "https://thunderstore.io/package/download/BepInEx/BepInExPack_ROUNDS/5.4.1901/",
+    "size": 2105485,
+    "sha256": "789c9cb21801edd7cecb3768f8563216397bff175661fe80f6696ccf584eda7d",
+    "requires": [],
+    "match": "loader:bepinex"
+  },
+  {
+    "id": "hostileonion-SimpleMinimap",
+    "games": [
+      "3164500"
+    ],
+    "name": "Simple Minimap",
+    "kind": "地图",
+    "description": "右上角小地图显示当前位置和常去的地点。按 F3 可切换大小和时间显示。",
+    "author": "hostileonion",
+    "version": "1.4.0",
+    "source": "https://thunderstore.io/c/schedule-i/p/hostileonion/SimpleMinimap/",
+    "download": "https://thunderstore.io/package/download/hostileonion/SimpleMinimap/1.4.0/",
+    "size": 52791,
+    "sha256": "2ba385ad379732a852d07fe1661340809f102e58aae3100ba14001525d6249e8",
+    "requires": [
+      "LavaGang-MelonLoader-0.7.0"
+    ],
+    "warning": "适用于完整版，请先核对当前游戏分支。",
+    "match": "melon:simpleminimap.dll",
+    "pluginHash": "16b58b007147352766cc353f8f6768554d3a614162ad6f0bee0283c1e4e3ade6"
+  },
+  {
+    "id": "MedicalMess-MultiplayerPlus",
+    "games": [
+      "3164500"
+    ],
+    "name": "Multiplayer Plus",
+    "kind": "联机",
+    "description": "为完整版扩展房间人数。作者标明全员都要安装，进房前请核对版本。",
+    "author": "MedicalMess",
+    "version": "0.1.0",
+    "source": "https://thunderstore.io/c/schedule-i/p/MedicalMess/MultiplayerPlus/",
+    "download": "https://thunderstore.io/package/download/MedicalMess/MultiplayerPlus/0.1.0/",
+    "size": 15614,
+    "sha256": "58f31733c9fc8cc0aa111e0737bb7974173bba67ebe4f9b5669143c3097d492c",
+    "requires": [
+      "LavaGang-MelonLoader-0.7.0"
+    ],
+    "warning": "适合约好规则的好友局，请先确认模组与游戏版本兼容。",
+    "match": "melon:multiplayerplus.dll",
+    "pluginHash": "5be258703c6d290a826ef96692e13680107f2f2a753aa96098fd2842916bbc4e"
+  },
+  {
+    "id": "LavaGang-MelonLoader",
+    "games": [
+      "3164500"
+    ],
+    "name": "MelonLoader",
+    "kind": "加载器",
+    "description": "用于需要 MelonLoader 的 Schedule I 模组。先确认游戏分支和模组支持的版本。",
+    "author": "LavaGang",
+    "version": "0.7.3",
+    "source": "https://thunderstore.io/c/schedule-i/p/LavaGang/MelonLoader/",
+    "download": "https://thunderstore.io/package/download/LavaGang/MelonLoader/0.7.3/",
+    "size": 20179248,
+    "sha256": "ed2ebd00106ebc8f5e07def04a02f26bece12613deafb87379d3199db22c9b35",
+    "requires": [],
+    "match": "loader:melonloader"
+  },
+  {
+    "id": "nexus-5098",
+    "games": [
+      "413150"
+    ],
+    "name": "Generic Mod Config Menu",
+    "kind": "便利",
+    "description": "在游戏里修改兼容模组的配置。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/5098",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:spacechase0.genericmodconfigmenu"
+  },
+  {
+    "id": "nexus-10384",
+    "games": [
+      "413150"
+    ],
+    "name": "Convenient Inventory",
+    "kind": "便利",
+    "description": "整理物品和附近箱子，缩短每日收纳时间。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/10384",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:gaussfire.convenientinventory"
+  },
+  {
+    "id": "nexus-963",
+    "games": [
+      "413150"
+    ],
+    "name": "Skull Cavern Elevator",
+    "kind": "便利",
+    "description": "用电梯记录骷髅洞穴探索进度。多人局先和队友商量。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/963",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:skullcavernelevator"
+  },
+  {
+    "id": "nexus-8329",
+    "games": [
+      "413150"
+    ],
+    "name": "Mini Bars",
+    "kind": "界面",
+    "description": "用小型状态条更直观地查看生命值。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/8329",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:coldopa.minibars"
+  },
+  {
+    "id": "nexus-6725",
+    "games": [
+      "413150"
+    ],
+    "name": "Configurable Junimo Kart",
+    "kind": "便利",
+    "description": "按自己的习惯设置祝尼魔赛车小游戏。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/6725",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:seitanicbean.configurablejunimokart"
+  },
+  {
+    "id": "nexus-2697",
+    "games": [
+      "413150"
+    ],
+    "name": "Skip Fishing Minigame",
+    "kind": "便利",
+    "description": "跳过钓鱼小游戏。会改变原版玩法，请与同队玩家先约定。",
+    "author": "Nexus Mods",
+    "source": "https://www.nexusmods.com/stardewvalley/mods/2697",
+    "requires": [
+      "SMAPI"
+    ],
+    "match": "smapi:dewmods.stardewvalleymods.skipfishingminigame"
+  }
+]
