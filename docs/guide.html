@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Windows guide · Youxia</title>
+<meta name="description" content="Try Youxia with a sample library, invite friends and compare Steam builds and mod lists on Windows.">
+<link rel="canonical" href="https://lcarus153.github.io/Youxia/guide.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header><nav><a class="mark" href="./"><img width="36" height="36" src="assets/mark.svg" alt="">Youxia</a><a href="zh/privacy.html">Privacy (中文)</a><a href="zh/guide.html">中文指南</a></nav></header>
+<main>
+<div class="meta"><span>Windows x64 · 1.0.0-rc.4</span><a href="https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4">Release notes and download</a></div>
+<h1 id="youxia-for-windows">Youxia for Windows</h1>
+<p>The interface is in Simplified Chinese. The phrases below match the buttons in the app. The Windows ZIP includes the runtime and license notices. Extract the entire archive before launching the unsigned executable. Use a trusted source and check the SHA-256 list first.</p>
+<h2 id="try-a-group-of-three">Try a group of three</h2>
+<p>Run <code>.\Youxia.exe --demo</code> in PowerShell from the extracted folder. Choose <strong>好友联机</strong> (multiplayer) and <strong>试试三人核对</strong> (three-player demo). Pick a teammate in the dropdown and toggle <strong>只看待核对</strong> to hide matching entries. <strong>查看分工清单</strong> opens a preview of suggested actions. Nicknames and specific mod names are off by default. <strong>复制清单</strong> copies the text locally.</p>
+<h2 id="personalize-the-library">Personalize the library</h2>
+<p>The half-circle button at the top right offers <strong>跟随系统</strong> (system), <strong>浅色</strong> (light) and <strong>深色</strong> (dark). Choose a grid or list under <strong>全部游戏</strong> (all games). These preferences stay with the active profile. Press <code>/</code> to search. Drag the recent games row, or focus a game and use the arrow keys. Open the control at the top right of the featured image to filter by group size and play style. Narrow windows move navigation to the bottom.</p>
+<h2 id="compare-real-games">Compare real games</h2>
+<ol>
+<li>Launch normally for automatic Steam library discovery. <strong>读取本机游戏</strong> switches back from the demo. To use one library without account playtime, run <code>.\Youxia.exe --steam &quot;E:\SteamLibrary&quot;</code> with your folder.</li>
+<li>Open <strong>好友联机 → 生成好友填表</strong>. Choose the games you want to ask about and create the HTML file. Use <strong>分享文件夹</strong> to find it.</li>
+<li>Send the file privately. A friend opens it in Edge or Chrome, enters a nickname and selects games manually or chooses their own Steam library. <strong>一起核对模组</strong> opts into mod details. Use <strong>预览回执</strong> to check the reply before returning its JSON file or text code. The code is not encrypted.</li>
+<li>Under <strong>导入清单</strong>, open the reply, preview and save it. Select <strong>联机准备</strong> next to a game to check the group. For online play, open <strong>分工清单</strong> to decide who should update, install or confirm a version. Matching metadata cannot guarantee compatibility.</li>
+</ol>
+<h3 id="updating-a-reply">Updating a reply</h3>
+<p>A new scan of the same library replaces its automatic results. Check manual choices separately. Generate a new HTML form after upgrading because older forms keep their original scan logic.</p>
+<p>For an existing friend, <strong>仅更新本次游戏</strong> updates only games in the reply by default. Other records may be out of date. <strong>整份替换</strong> removes titles missing from the new list unless you keep them manually. Check the removal count before saving. If another window saved a newer roster, refresh and apply the change again.</p>
+<h2 id="review-dependencies">Review dependencies</h2>
+<p>Open <strong>模组推荐</strong> and search for <code>LookingGlass</code>. Click the title, then expand <strong>前置核对</strong>. Dependencies appear before the projects that require them. Follow a component to see its source, then return to the list. A difference between the author’s declared version and the catalog version needs review.</p>
+<p><strong>一键下载</strong> saves only the selected ZIP. It can download a real file even in demo mode. Dependencies are separate. Youxia never installs mods. Check the author’s instructions before making any changes to your game.</p>
+<p>When the same package serves multiple games, each row refers to a specific game. Check the game name before using the local installation status.</p>
+<h2 id="local-data">Local data</h2>
+<p>The app keeps its files under <code>%LOCALAPPDATA%\Youxia</code>. The <code>profiles</code> and <code>demo</code> folders hold separate preferences and rosters. Downloads and exports use shared <code>downloads</code> and <code>shares</code> folders. Deleting the app does not remove them. Close the app and wait for any downloads to finish before upgrading. Extract each new build to a fresh folder.</p>
+<p>Use the demo for screenshots. Keep your private app URL, Steam account data, replies and local paths out of public reports. For issues, include your Windows version, Youxia version, steps to reproduce and expected result.</p>
+
+</main>
+<footer><a href="./">Back to Youxia</a><a href="https://github.com/lcarus153/Youxia/blob/v1.0.0-rc.4/docs/QUICKSTART.en.md">Original guide</a><a href="https://github.com/lcarus153/Youxia">GitHub</a></footer>
+</body>
+</html>

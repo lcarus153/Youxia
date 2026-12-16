@@ -1,0 +1,23 @@
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:1.1rem}
+body{font:1rem/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1a2434;margin:0;background:#f7f9fd;overflow-wrap:anywhere}
+header{background:white;border-bottom:1px solid #e0e8f2}
+nav,main,footer{margin:auto;width:min(100% - 2.25rem,50rem)}
+nav,.mark,footer,.meta{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1.35rem}
+nav{min-height:4.5rem;padding:.75rem 0}nav a,footer a{font-weight:550}
+.mark{gap:.5rem;font-size:1.17rem;font-weight:700;color:#111e31;margin-right:auto;white-space:nowrap}
+a{color:#075fc9;text-decoration:none;text-underline-offset:.2em}a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #0d72dc;outline-offset:4px;border-radius:.15rem}
+main{padding-block:clamp(2rem,5vw,3.6rem) 2.1rem}
+.meta{font-size:.9rem;color:#46617e;letter-spacing:.01em}
+h1,h2,h3{line-height:1.3;letter-spacing:-.025em;color:#111b2b;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.75rem);margin:.7rem 0 1.8rem}
+h2{font-size:clamp(1.25rem,3.5vw,1.65rem);margin:2.6rem 0 .9rem;border-top:1px solid #dee6ef;padding-top:1.5rem}
+h3{font-size:1.12rem;margin:1.6rem 0 .6rem}
+p,ul,ol,pre{margin:.8rem 0}li+li{margin-top:.65rem}ul,ol{padding-left:1.5em}li::marker{color:#075fc9;font-weight:630}
+code{font: .92em/1.6 ui-monospace,Consolas,monospace;background:#ebf1fa;border-radius:.28rem;padding:.12rem .24rem;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:#182943;border-radius:.85rem;padding:1rem 1.25rem}pre code{background:none;color:#f5faff;padding:0}
+table{width:100%;border-spacing:0;background:white;font-size:.95rem;border:1px solid #dce5f2;border-radius:.85rem;overflow:hidden}
+th,td{padding:.8rem;vertical-align:top;text-align:left}td{border-top:1px solid #e2eaf4}td:first-child{width:21%;font-weight:600}
+th{background:#eaf2fd;color:#244672}
+footer{border-top:1px solid #dce5f2;padding:1.5rem 0 3rem;font-size:.94rem}
+@media(max-width:36rem){nav{gap:.4rem 1rem;font-size:.93rem}.mark{width:100%}td,th{padding:.48rem}td:first-child{width:24%}table{font-size:.88rem}td code{padding:0}ol,ul{padding-left:1.25em}}

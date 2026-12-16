@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9fbfe">
+<meta name="referrer" content="no-referrer">
+<title>游匣 Youxia · Steam 好友联机准备工具</title>
+<meta name="description" content="游匣是一款免费开源的 Windows 工具。联机前核对 Steam 游戏安装情况、构建号和模组差异，朋友用浏览器就能回复。">
+<link rel="canonical" href="https://lcarus153.github.io/Youxia/zh/">
+<link rel="alternate" hreflang="en" href="https://lcarus153.github.io/Youxia/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lcarus153.github.io/Youxia/zh/">
+<link rel="alternate" hreflang="x-default" href="https://lcarus153.github.io/Youxia/">
+<meta property="og:title" content="游匣 Youxia · Steam 好友联机准备工具">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lcarus153.github.io/Youxia/zh/">
+<meta property="og:image" content="https://lcarus153.github.io/Youxia/assets/home.png">
+<meta property="og:image:alt" content="游匣示例库，展示今晚推荐和最近玩过的游戏">
+<meta property="og:description" content="游匣是一款免费开源的 Windows 工具。联机前核对 Steam 游戏安装情况、构建号和模组差异，朋友用浏览器就能回复。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/alpine.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Youxia","alternateName":"游匣","description":"游匣是一款免费开源的 Windows 工具。联机前核对 Steam 游戏安装情况、构建号和模组差异，朋友用浏览器就能回复。","operatingSystem":"Windows x64","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0-rc.4","inLanguage":"zh-Hans","url":"https://lcarus153.github.io/Youxia/zh/","downloadUrl":"https://github.com/lcarus153/Youxia/releases/download/v1.0.0-rc.4/Youxia-1.0.0-rc.4-windows-x64.zip","screenshot":"https://lcarus153.github.io/Youxia/assets/home.png","license":"https://github.com/lcarus153/Youxia/blob/v1.0.0-rc.4/LICENSE","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body id="top" data-base="../">
+<a class="skip" href="#main">跳到正文</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><img src="../assets/mark.svg" width="38" height="38" alt="">游匣</a>
+  <nav class="nav" aria-label="主导航" id="nav"><a href="#how">使用方式</a><a href="#try">体验核对</a><a href="#faq">常见问题</a></nav>
+  <div class="tools">
+   <a class="git-link" href="https://github.com/lcarus153/Youxia" aria-label="在 GitHub 查看游匣"><svg class="ico i-git" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.57.11.78-.24.78-.55v-2.14c-3.18.7-3.86-1.35-3.86-1.35-.51-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.27.45-2.29 1.19-3.1-.12-.29-.52-1.46.12-3.06 0 0 .97-.31 3.16 1.18a11.08 11.08 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.65 1.6.25 2.77.12 3.06.75.81 1.2 1.83 1.2 3.1 0 4.41-2.7 5.38-5.25 5.67.41.35.78 1.06.78 2.14v3.13c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+   <a class="language" href="../" hreflang="en" lang="en"><svg class="ico i-globe" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M2.7 12h18.6M12 2.7c5.6 4.1 5.6 14.5 0 18.6C6.4 17.2 6.4 6.8 12 2.7Z"/></svg><span>English</span></a>
+   <button class="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg class="ico i-menu" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg class="ico i-x" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="hero-title">
+  <img class="mountain" src="../assets/alpine.webp" width="2098" height="749" fetchpriority="high" alt="">
+  <div class="wrap">
+   <div class="intro">
+    <h1 id="hero-title">今晚，<br>谁能一起玩？</h1>
+    <p class="lead">用游匣核对大家装了哪些 Steam 游戏，开局前看清游戏和模组的版本差异。</p>
+    <div class="calls">
+     <a class="button download" href="https://github.com/lcarus153/Youxia/releases/download/v1.0.0-rc.4/Youxia-1.0.0-rc.4-windows-x64.zip" data-zip><svg class="ico i-win" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 2h9.35v9.35H2zm10.65 0H22v9.35h-9.35zM2 12.65h9.35V22H2zm10.65 0H22V22h-9.35z"/></svg>下载 Windows 版</a>
+     <a href="../assets/walkthrough.mp4" class="button watch" id="watch" aria-haspopup="dialog"><svg class="ico i-play" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 2.8 7.8 3.8l12 7.1q1.8 1.1 0 2.2l-12 7.1Q6 21.2 6 19.3Z" stroke="none" fill="currentColor"/></svg>观看演示<span>0:23</span></a>
+    </div>
+    <p class="fine">免费开源<i></i>Windows x64<i></i>简体中文界面</p>
+    <a class="build-link" href="#download">未签名候选版 1.0.0-rc.4</a>
+   </div>
+  </div>
+ </section>
+ <section class="tour section wrap" id="how" aria-labelledby="how-title">
+  <div class="tour-text">
+   <h2 id="how-title">使用方式</h2>
+   <div class="steps" role="group" aria-label="选择实机截图">
+   <div class="step"><button type="button" aria-pressed="true" data-shot="home" data-alt="游匣示例库，展示今晚推荐和最近玩过的游戏" aria-controls="visual"><svg class="ico i-game" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6h7Q20 6 21 12l.8 4.5c.44 3.1-2.18 4.03-4.3 1.5l-2.4-2.9H8.9L6.5 18c-2.12 2.53-4.74 1.6-4.3-1.5L3 12q1-6 5.5-6ZM6 10.9h4M8 8.9v4"/><circle cx="15.5" cy="11.5" r=".63"/><circle cx="18.1" cy="9.4" r=".63"/></svg><span>挑几款游戏</span></button><p>游匣读取这台电脑上已安装的 Steam 游戏。按人数和玩法筛选，挑几款今晚想玩的。</p></div>
+<div class="step"><button type="button" aria-pressed="false" data-shot="team" data-alt="好友联机界面，左侧有生成好友填表按钮" aria-controls="visual"><svg class="ico i-mail" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.25" y="4.6" width="19.5" height="14.8" rx="3.2"/><path d="m3.5 6 7.2 6.2q1.3 1.1 2.6 0L20.5 6"/></svg><span>发一张离线表</span></button><p>把离线 HTML 文件私下发给朋友。对方无需安装游匣，用浏览器打开就能选游戏、预览分享内容，再把回执文件或回执码发回来。</p></div>
+<div class="step"><button type="button" aria-pressed="false" data-shot="compare" data-alt="三人示例，游戏构建号和模组版本存在差异" aria-controls="visual"><svg class="ico i-group" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.3 20v-1.4c0-6.1 13.4-6.1 13.4 0V20M15 5c3.9.2 4.6 5.5 1.25 6.4m1.1 3.3c3 .58 4.2 1.9 4.2 4.4V20"/></svg><span>核对队友回执</span></button><p>导入回执，看看谁已经安装、游戏构建号是否一致。队友自愿附上模组清单后，还能对照版本差异。</p></div>
+<div class="step"><button type="button" aria-pressed="false" data-shot="checklist" data-alt="分工清单预览，可选择是否显示昵称和模组名" aria-controls="visual"><svg class="ico i-list" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="18.3" rx="3"/><rect x="9" y="2" width="6" height="3.4" rx="1.5" fill="currentColor"/><path d="M8.5 10.5h7M8.5 15h4.2"/></svg><span>发出分工清单</span></button><p>复制分工清单，发到群里。每个人都能看到接下来该更新什么、哪些项目需要复查。清单默认隐藏昵称和模组名。</p></div>
+   </div>
+  </div>
+  <figure class="shots" id="visual">
+   <button type="button" class="shot" id="show-large" aria-label="放大实机截图" aria-haspopup="dialog">
+    <img src="../assets/home.png" id="shot" width="1380" height="960" decoding="async" alt="游匣示例库，展示今晚推荐和最近玩过的游戏">
+    <span class="zoom"><svg class="ico i-zoom" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.5 16.5 5 5M7.5 10.6h6.2m-3.1-3.1v6.2"/></svg></span>
+   </button>
+   <figcaption><span>实机截图，使用示例数据</span><button class="mode" id="mode" type="button" aria-pressed="false"><svg class="ico i-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14a8.7 8.7 0 0 1-10-10 8.65 8.65 0 1 0 10 10Z"/></svg><svg class="ico i-sun" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>深色预览</span></button></figcaption>
+  </figure>
+ </section>
+ <section id="try" class="try section" aria-labelledby="try-title">
+  <div class="wrap try-inner">
+   <div>
+    <p class="kicker">互动示例</p>
+    <h2 id="try-title">谁需要更新？</h2>
+    <p class="explain">三位朋友想一起玩 PEAK。切换队友，看看他们的回执和房主的游戏、模组有什么差异。</p>
+    <p class="sample">使用游匣内置示例中的虚构数据。</p>
+   </div>
+   <div class="demo">
+    <div class="demo-head"><strong><svg class="ico i-group" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.3 20v-1.4c0-6.1 13.4-6.1 13.4 0V20M15 5c3.9.2 4.6 5.5 1.25 6.4m1.1 3.3c3 .58 4.2 1.9 4.2 4.4V20"/></svg>对比队友</strong>
+     <div class="choice" role="group" aria-label="队友">
+      <button type="button" data-player="0" aria-pressed="true" aria-controls="compare">松针</button>
+      <button type="button" data-player="1" aria-pressed="false" aria-controls="compare">山茶</button>
+     </div>
+    </div>
+    <div id="compare" aria-live="polite" aria-atomic="true">
+    <div class="reply"><table><caption class="sr">版本核对 · 松针</caption><thead><tr><th scope="col">游戏与模组</th><th scope="col">房主</th><th scope="col">松针</th></tr></thead><tbody><tr><th scope="row">PEAK 构建号</th><td>1024</td><td><span class="val different"><svg class="ico i-ring" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>1023</span></td></tr><tr><th scope="row">山顶指南针</th><td>1.2</td><td><span class="val different"><svg class="ico i-ring" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>1.1</span></td></tr><tr><th scope="row">绳索标记</th><td>2.0</td><td><span class="val match"><svg class="ico i-check" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5"/></svg>2.0</span></td></tr></tbody></table><div class="advice update"><strong>先核对两个版本</strong><p>松针的游戏构建号较旧。先检查游戏更新，再确认大家要用哪个版本的山顶指南针。</p></div></div><div class="reply" hidden><table><caption class="sr">版本核对 · 山茶</caption><thead><tr><th scope="col">游戏与模组</th><th scope="col">房主</th><th scope="col">山茶</th></tr></thead><tbody><tr><th scope="row">PEAK 构建号</th><td>1024</td><td><span class="val match"><svg class="ico i-check" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5"/></svg>1024</span></td></tr><tr><th scope="row">山顶指南针</th><td>1.2</td><td><span class="val match"><svg class="ico i-check" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.2 4.2L19 6.5"/></svg>1.2</span></td></tr><tr><th scope="row">绳索标记</th><td>2.0</td><td><span class="val unknown"><svg class="ico i-ring" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>未知</span></td></tr></tbody></table><div class="advice recheck"><strong>请队友重新回传</strong><p>山茶的清单没读全。先请对方重新扫描，暂时不能断定缺少绳索标记。</p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="faq section wrap" id="faq" aria-labelledby="faq-title">
+  <div><h2 id="faq-title">常见问题</h2><p class="help">试用后有什么想法？ <a href="https://github.com/lcarus153/Youxia/issues">在 GitHub 反馈</a></p></div>
+  <div class="faqs"><details><summary>每个人都要安装游匣吗？<span aria-hidden="true"></span></summary><p>只需房主在 Windows 电脑上运行游匣。朋友在 Edge 或 Chrome 打开离线表，手填游戏或选择自己的 Steam 库，预览后再回传。双方都不用注册游匣账号。</p></details><details><summary>游匣会读写 Steam 的哪些文件？<span aria-hidden="true"></span></summary><p>游匣只读 Steam 的本机记录。它读取游戏安装清单，联机核对时还会查看构建号、工坊清单和部分模组文件。自动连接时会从当前账号的 localconfig.vdf 读取游玩时长和最近启动记录。它不读取登录凭据或个人存档，也不修改 Steam 配置、游戏或模组目录。</p></details><details><summary>会分享哪些信息？<span aria-hidden="true"></span></summary><p>你选择想问的游戏，朋友自己决定回传哪些内容，也可以选择附上模组信息。游戏库保存在本机。回执码没有加密，请私下发送，别贴到公开的反馈帖里。 <a href="privacy.html">查看数据说明</a></p></details><details><summary>版本一样就一定能联机吗？<span aria-hidden="true"></span></summary><p>不能。游匣核对的是本机记录和文件。实际加载的模组、配置、服务器、存档和跨平台规则仍会影响联机。游匣不会自动安装模组或修改游戏文件。</p></details><details><summary>只有我一个人，能试用吗？<span aria-hidden="true"></span></summary><p>可以。打开游匣，选「体验示例库」，进入「好友联机」，点「试试三人核对」。这里使用虚构的游戏记录和队友信息。</p></details><details><summary>支持哪些系统和语言？<span aria-hidden="true"></span></summary><p>桌面应用面向 Windows x64，界面语言是简体中文。压缩包已包含运行环境，无需额外安装 Python。 <a href="../guide.html">英文指南</a></p></details></div>
+ </section>
+ <section class="install" id="download" aria-labelledby="dl-title">
+  <div class="wrap install-inner">
+   <div><h2 id="dl-title">下载 Windows 版游匣</h2>
+    <p>1.0.0-rc.4 为未签名预发布版。核对压缩包，完整解压后再运行 <b>Youxia.exe</b>。</p>
+    <div class="resources"><a href="https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4">发布说明</a><a href="guide.html">使用指南</a><a href="https://github.com/lcarus153/Youxia/releases/download/v1.0.0-rc.4/SHA256SUMS.txt">全部校验值</a></div>
+   </div>
+   <div class="get"><a class="button download" href="https://github.com/lcarus153/Youxia/releases/download/v1.0.0-rc.4/Youxia-1.0.0-rc.4-windows-x64.zip" data-zip><svg class="ico i-win" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M2 2h9.35v9.35H2zm10.65 0H22v9.35h-9.35zM2 12.65h9.35V22H2zm10.65 0H22V22h-9.35z"/></svg>下载 Windows 版</a><span>ZIP · 15.6 MiB · Windows x64</span></div>
+  </div>
+  <div class="wrap hash"><span>ZIP SHA-256</span><code>517f5f9fdf3ac9aa3b0761a870ec512368755146b29193b2c02ce27f2859603b</code><button id="copy" type="button" aria-live="polite"><svg class="ico i-copy" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 15.5C3.3 15.2 3 14.4 3 13V6a3 3 0 0 1 3-3h7q2 0 2.5 1.5"/></svg><span>复制</span></button></div>
+ </section>
+</main>
+<footer class="wrap"><div><a class="brand" href="#top"><img src="../assets/mark.svg" width="38" height="38" alt="">游匣</a><p>独立开源项目，与 Valve 无隶属关系。</p></div>
+ <nav aria-label="更多资源"><a href="https://github.com/lcarus153/Youxia/blob/v1.0.0-rc.4/LICENSE">MIT</a><a href="privacy.html">软件隐私</a><a class="git-link" href="https://github.com/lcarus153/Youxia" aria-label="在 GitHub 查看游匣"><svg class="ico i-git" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.57.11.78-.24.78-.55v-2.14c-3.18.7-3.86-1.35-3.86-1.35-.51-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.27.45-2.29 1.19-3.1-.12-.29-.52-1.46.12-3.06 0 0 .97-.31 3.16 1.18a11.08 11.08 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.65 1.6.25 2.77.12 3.06.75.81 1.2 1.83 1.2 3.1 0 4.41-2.7 5.38-5.25 5.67.41.35.78 1.06.78 2.14v3.13c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span></a></nav>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <div class="viewer-head"><strong id="viewer-title"></strong><button type="button" aria-label="关闭" id="close" autofocus><svg class="ico i-x" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <img id="full" alt="" hidden>
+ <div id="movie" hidden>
+  <video playsinline controls preload="none" width="1080" height="1440" aria-label="23 秒实机图解"><source src="../assets/walkthrough.mp4" type="video/mp4"><track kind="captions" src="../assets/zh.vtt" srclang="zh-Hans" label="简体中文" default></video>
+  <p class="movie-note">无声演示，使用示例数据。</p>
+ </div>
+</dialog>
+</body>
+</html>
