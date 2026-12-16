@@ -80,7 +80,7 @@ dialog.addEventListener('click',e=>{
  const r=dialog.getBoundingClientRect();
  if(e.target===dialog&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))dialog.close()
 });
-dialog.addEventListener('close',()=>{if(!movie.hidden){video.pause();if(video.readyState)video.currentTime=0}full.removeAttribute('src')});
+dialog.addEventListener('close',()=>{if(!movie.hidden){video.pause();if(video.readyState)video.currentTime=0}full.hidden=true});
 const copy=$('#copy'),code=$('.hash code');
 let reset;
 copy.addEventListener('click',async()=>{
