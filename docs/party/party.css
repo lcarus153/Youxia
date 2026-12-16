@@ -107,6 +107,18 @@ footer{color:var(--dim);justify-content:space-between;align-items:baseline;paddi
 footer details{flex:1}
 summary{min-height:2.7rem}
 details p{margin:0 0 .63rem}
+.count-strip,.count-settings{display:flex;align-items:center;gap:1rem;margin-inline:auto;width:min(100% - 3rem,68rem);font-size:.91rem;color:var(--dim)}
+.count-strip{margin-top:1.25rem;background:var(--paper);border:1px solid var(--edge);border-radius:1.15rem;padding:.9rem 1.18rem;justify-content:space-between}
+.count-strip+main{margin-top:1.25rem}.count-strip[hidden]+main{margin-top:clamp(1.7rem,3.8vw,3.5rem)}
+.count-strip strong{color:var(--ink);font-size:1rem}
+.count-strip p{margin-top:.1rem;max-width:49rem}
+.count-actions{display:flex;flex-shrink:0;flex-wrap:wrap;gap:.5rem}
+.count-actions button{border-radius:2rem;padding:.45rem .94rem;background:var(--accent);color:var(--link);min-height:2.75rem}
+.count-actions button:hover{outline:1px solid var(--link)}
+.count-settings{flex-wrap:wrap;gap:.15rem 1rem;padding:0 .2rem 1rem}
+.count-settings button,.count-settings a{color:var(--link);min-height:2.6rem;display:inline-flex;align-items:center}
+.count-settings a{margin-left:auto}
+.count-settings button:hover{text-decoration:underline}
 @media(hover:hover) {
   .chip:not([aria-pressed=true]):hover,.step:not(:disabled):hover,.muted:hover,.secondary:hover{border-color:var(--action);background:var(--accent);color:var(--link)}
   .primary:hover,.chip[aria-pressed=true]:hover{background:var(--hover)}
@@ -115,7 +127,9 @@ details p{margin:0 0 .63rem}
  :root{--bg:#111620;--paper:#1c2330;--ink:#f4f7fe;--dim:#b7c5d9;--edge:#343f51;--well:#2a3445;--action:#1263bd;--hover:#175aa3;--link:#91c6ff;--accent:#223d5e;--float:rgba(23,30,41,.89);--positive:#6ddcb3;--negative:#ff9ca0;--caution:#f8c375}
 }
 @media(max-width:850px){
- nav,main,footer{width:min(100% - 2.4rem,40rem)}
+ nav,main,footer,.count-strip,.count-settings{width:min(100% - 2.4rem,40rem)}
+ .count-strip{align-items:flex-start;flex-direction:column;gap:.55rem}
+ .count-strip[hidden]+main{margin-top:1.5rem}
  main{grid-template-columns:minmax(0,1fr);margin-top:1.5rem;gap:1rem}
  .scene{min-height:0;background-position:57% 50%;padding:1.5rem}
  .eyebrow{margin-bottom:.5rem}.sub{margin-top:.48rem}
@@ -129,7 +143,11 @@ details p{margin:0 0 .63rem}
  .side .card h2+.note{margin-top:0}
 }
 @media(max-width:570px){
- nav,main,footer{width:calc(100% - 1.6rem)}
+ nav,main,footer,.count-strip,.count-settings{width:calc(100% - 1.6rem)}
+ .count-strip{padding:.82rem .95rem;margin-top:1rem}
+ .count-strip+main,.count-strip[hidden]+main{margin-top:1rem}
+ .count-actions{width:100%}.count-actions button{flex:1 1 auto;padding-inline:.5rem}
+ .count-settings{padding-inline:.45rem;align-items:baseline}.count-settings a{margin-left:0}
  nav{min-height:4rem;gap:clamp(.5rem,3.3vw,1.1rem)}
  nav a{font-size:.875rem}
  .brand{gap:.31rem;font-size:1.18rem}

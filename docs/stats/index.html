@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/info/lcarus153.github.io/; base-uri 'none'; form-action 'none'; object-src 'none';">
+<title>Planner activity · Youxia</title>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../party/party.css">
+<link rel="stylesheet" href="../party/totals.css">
+<script type="module" src="../party/totals.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Primary">
+    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="38" height="38">Youxia</a>
+    <a href="../zh/stats/" hreflang="zh-Hans">简体中文</a>
+    <a href="../play/?stats=off" class="new">View planner</a>
+  </nav>
+</header>
+<main>
+  <div class="heading">
+    <h1>Planner activity</h1>
+    <p>These totals cover opt-in actions. One person can contribute multiple actions. Unique players and conversion rates are unknown.</p>
+  </div>
+  <section class="sheet card" aria-label="Public action totals">
+    <div class="bar">
+      <p id="status" role="status">Reading public counters…</p>
+      <button id="refresh" type="button" class="action secondary" disabled>Refresh</button>
+    </div>
+    <noscript>Enable JavaScript or follow the read-only links below.</noscript>
+    <table>
+      <thead><tr><th scope="col">Action</th><th scope="col">Total</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+        <tr data-event="view"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-view" target="_blank" rel="noopener noreferrer">Planner opens</a><span>Once per visible page load.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="created"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-created" target="_blank" rel="noopener noreferrer">Groups created</a><span>The browser saved a new group.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="invite"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-invite" target="_blank" rel="noopener noreferrer">Invites exported</a><span>Copied or shared, delivery unknown.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="join"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-join" target="_blank" rel="noopener noreferrer">Invites opened</a><span>A valid invite rendered, once per page load.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="reply"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-reply" target="_blank" rel="noopener noreferrer">Replies exported</a><span>Copied or shared, delivery unknown.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="accepted"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-accepted" target="_blank" rel="noopener noreferrer">Replies added</a><span>A host saved a new reply. Edits excluded.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="full"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-full" target="_blank" rel="noopener noreferrer">Groups filled</a><span>First time all replies are in for a group.</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="rehost"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-rehost" target="_blank" rel="noopener noreferrer">Guests who host next</a><span>A new group created from the reply screen. Included in groups created.</span></th><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p id="baseline" class="note"></p>
+    <div class="actions">
+      <button id="copy" type="button" class="action primary" disabled>Copy summary</button>
+      <button id="pin" type="button" class="action secondary" disabled>Save baseline</button>
+      <button id="clear" type="button" class="textlink" hidden>Clear baseline</button>
+    </div>
+    <textarea id="manual" rows="8" aria-label="Summary" readonly hidden></textarea>
+    <p class="notice" id="notice" role="status"></p>
+  </section>
+  <section class="notes" id="privacy">
+    <h2>Reading these numbers</h2>
+    <p>Action names link to read-only Abacus data. This page never increments a counter. Baselines stay in this browser for your next comparison.</p>
+    <p>“None” means no counter is present. “Unknown” means the read failed. A “Drop” means data decreased or disappeared since your baseline and needs checking.</p>
+    <p>Both languages are included. Each export control counts its first success. Reopening or reviewing can count again. Public totals can be affected by repeats, manual requests, blocking, rate limits or expiry after inactivity.</p>
+    <p>Skipped actions are never replayed. Reading totals contacts Abacus, which can see your IP. <a href="../guide.html#counts">Privacy details</a></p>
+  </section>
+</main>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/hit/lcarus153.github.io/; base-uri 'none'; form-action 'none'; object-src 'none';">
 <title>今晚玩哪款？游匣 · 免费网页组局</title>
 <meta name="description" content="选几款自己已安装的游戏，把邀请发给队友。手机或电脑都能回复。无需注册，网页不扫描游戏库。">
 <meta name="theme-color" content="#f4f6fb">
@@ -17,6 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../party/party.css">
 <script type="module" src="../../party/app.js"></script>
+<script type="module" src="../../party/consent.js"></script>
 </head>
 <body>
 <header>
@@ -27,11 +28,21 @@
     <a class="new" href="#new">新组局</a>
   </nav>
 </header>
+<aside id="count-choice" class="count-strip" aria-label="匿名统计偏好" hidden>
+  <div><strong>愿意帮我们改进组局吗？</strong>
+    <p>只统计页面打开和操作次数，不发送昵称、游戏或链接。计数服务 Abacus 会接触网络 IP。<a href="../privacy.html#counts" target="_blank" rel="noopener noreferrer">详情</a></p></div>
+  <div class="count-actions"><button type="button" id="count-no">不用了</button><button type="button" id="count-yes">允许匿名计数</button></div>
+</aside>
 <main id="app">
   <h1>今晚玩哪款？游匣 · 免费网页组局</h1>
   <p>选几款自己已安装的游戏，把邀请发给队友。手机或电脑都能回复。无需注册，网页不扫描游戏库。</p>
   <noscript>请启用 JavaScript 后使用网页组局。</noscript>
 </main>
+<div id="count-settings" class="count-settings" hidden>
+  <span id="count-status" role="status"></span>
+  <button type="button" id="count-change"></button>
+  <a href="../stats/" rel="noreferrer">查看公开计数</a>
+</div>
 <footer>
   <details>
     <summary>邀请和回复里有什么？</summary>

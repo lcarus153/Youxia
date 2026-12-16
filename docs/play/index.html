@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/hit/lcarus153.github.io/; base-uri 'none'; form-action 'none'; object-src 'none';">
 <title>What can we play? · Youxia game planner</title>
 <meta name="description" content="Choose installed games and invite friends to check in from their phone or PC. See what you can play together. No account or library scan.">
 <meta name="theme-color" content="#f4f6fb">
@@ -17,6 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
 <link rel="stylesheet" href="../party/party.css">
 <script type="module" src="../party/app.js"></script>
+<script type="module" src="../party/consent.js"></script>
 </head>
 <body>
 <header>
@@ -27,11 +28,21 @@
     <a class="new" href="#new">New group</a>
   </nav>
 </header>
+<aside id="count-choice" class="count-strip" aria-label="Anonymous counts preference" hidden>
+  <div><strong>Help improve the planner?</strong>
+    <p>Count page opens and actions only. No names, games or links. Our counter provider Abacus sees your IP. <a href="../guide.html#counts" target="_blank" rel="noopener noreferrer">Details</a></p></div>
+  <div class="count-actions"><button type="button" id="count-no">No thanks</button><button type="button" id="count-yes">Allow counts</button></div>
+</aside>
 <main id="app">
   <h1>What can we play? · Youxia game planner</h1>
   <p>Choose installed games and invite friends to check in from their phone or PC. See what you can play together. No account or library scan.</p>
   <noscript>Enable JavaScript to make or answer invitations.</noscript>
 </main>
+<div id="count-settings" class="count-settings" hidden>
+  <span id="count-status" role="status"></span>
+  <button type="button" id="count-change"></button>
+  <a href="../stats/" rel="noreferrer">Public totals</a>
+</div>
 <footer>
   <details>
     <summary>What do the links contain?</summary>

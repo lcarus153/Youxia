@@ -58,7 +58,20 @@ const startText=t('我也组一局','Start my own group');
 const homeLink=()=>anchor(t('我的组局','My groups'),'textlink',here);
 const joinLink=r=>here+R.invite(r);
 const hostLink=r=>'#host='+r.id;
-function launch() { return anchor(startText, 'action secondary', here+'#new'); }
+// Only fixed action names cross this boundary. The optional listener never receives a group.
+function step(name) {
+  document.dispatchEvent(new CustomEvent('youxia:step', {detail:name}));
+}
+function launch() {
+  const link = anchor(startText, 'action secondary', here+'#new');
+  link.addEventListener('click', e => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    e.preventDefault();
+    history.pushState(null, '', here+'#new');
+    home(true, true);
+  });
+  return link;
+}
 const memoryNote = () => S.persistent()
   ? t('组局保存在当前浏览器，7 天后再打开会自动清理。','Saved in this browser. Expired groups are cleared on your next visit after 7 days.')
   : t('浏览器禁止存储。请保留当前页面，粘贴回复链接，刷新或关页会丢失结果。','Storage is blocked. Keep this tab open and paste replies here. Reloading or closing it loses this group.');
@@ -81,6 +94,12 @@ function help(msg) { return el('p','note',msg); }
 function board(...args) { return el('div','bar',...args); }
 function goBack(text, href) {return anchor(text || t('回到我的组局','Back to my groups'),'textlink',href || here);}
 function share(url, caption, after, kind) {
+  let exported = false;
+  function success() {
+    if (!exported && (kind === 'invite' || kind === 'reply')) step(kind);
+    exported = true;
+    after?.();
+  }
   const status = live('notice');
   const manual = el('textarea','copyfield');
   manual.readOnly = true;
@@ -96,7 +115,7 @@ function share(url, caption, after, kind) {
         : kind === 'result' ? t('已复制，不含昵称。','Copied without nicknames.')
         : t('已复制，请把这条回复私发给房主。','Copied. Send it privately to the host.');
       manual.hidden = true;
-      after?.();
+      success();
     } catch {
       manual.hidden = false;
       manual.focus();
@@ -104,12 +123,15 @@ function share(url, caption, after, kind) {
       status.textContent = t('请长按或按 Ctrl+C 复制下方内容。','Select and copy the text below.');
     }
   });
-  manual.addEventListener('copy', () => after?.());
+  manual.addEventListener('copy', e => {
+    if (e.isTrusted && manual.selectionStart === 0 && manual.selectionEnd === manual.value.length) success();
+    else after?.();
+  });
   copy.dataset.copy=kind;
   const row=el('div','actions',copy);
   if (kind !== 'result' && navigator.share && (!navigator.canShare || navigator.canShare({url}))) {
     row.append(button(t('分享','Share'),'action secondary', async () => {
-      try { await navigator.share({url}); status.textContent=t('已打开分享，请确认发给了对方。','Check that the link reached your friend.'); after?.(); }
+      try { await navigator.share({url}); status.textContent=t('已打开分享，请确认发给了对方。','Check that the link reached your friend.'); success(); }
       catch (err) { if (err.name !== 'AbortError') status.textContent=t('请改用复制链接。','Use Copy link instead.'); }
     }));
   }
@@ -136,7 +158,7 @@ const popular = [
   t('饥荒联机版','Don’t Starve Together'), t('双人成行','It Takes Two'),t('胡闹厨房 2','Overcooked! 2'),t('深岩银河','Deep Rock Galactic'),
   t('人类一败涂地','Human Fall Flat'),t('求生之路 2','Left 4 Dead 2'),t('森林之子','Sons of the Forest'),t('幻兽帕鲁','Palworld')
 ];
-function home(makeNew) {
+function home(makeNew, fromReply=false) {
   const recent=S.list();
   const picker=box();
   const picks=el('div','chips');
@@ -197,7 +219,10 @@ function home(makeNew) {
       if(custom.value.trim() && !addTitle()) return;
       const room=R.create(selected,size);
       if(joinLink(room).length>R.MAX_LINK) throw new Error('long');
-      S.add(room); route(hostLink(room));
+      S.add(room);
+      step('created');
+      if (fromReply) step('rehost');
+      route(hostLink(room));
     }catch(err){error.textContent=explain(err);}
   });
   create.id='create';
@@ -319,11 +344,16 @@ function importCard(r,value) {
     const update=prior?t('替换同名回复','Replace same nickname'):t('确认加入汇总','Add reply');
     if(prior) card.append(help(t('已经有同名队友。确认是同一个人的新回复再替换，否则请队友换个昵称。','This nickname is taken. Replace only if this is an update from the same person.')));
     const doSave=async()=>{
+      let firstFull = false;
       await S.update(r.id,fresh=>{
         const other=fresh.replies.find(p=>R.same(p.nick,value.nick));
         if(other?.nonce!==prior?.nonce)throw new Error('changed');
-        return R.accept(fresh,value);
+        const updated = R.accept(fresh,value);
+        firstFull = !fresh.fullOnce && updated.fullOnce === true;
+        return updated;
       });
+      if (!prior) step('accepted');
+      if (firstFull) step('full');
       route(hostLink(r),true);
       document.querySelector('#feedback').textContent=t('已保存 ','Saved ')+value.nick+t(' 的回复。','’s reply.');
     };

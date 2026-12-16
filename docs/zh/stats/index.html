@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://abacus.jasoncameron.dev/info/lcarus153.github.io/; base-uri 'none'; form-action 'none'; object-src 'none';">
+<title>网页组局使用统计 · 游匣</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../party/party.css">
+<link rel="stylesheet" href="../../party/totals.css">
+<script type="module" src="../../party/totals.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="主导航">
+    <a class="brand" href="../"><img src="../../assets/mark.svg" alt="" width="38" height="38">游匣</a>
+    <a href="../../stats/" hreflang="en">English</a>
+    <a href="../play/?stats=off" class="new">查看组局页</a>
+  </nav>
+</header>
+<main>
+  <div class="heading">
+    <h1>网页组局使用统计</h1>
+    <p>仅汇总同意计数的操作次数。一个人可以操作多次，无法推算玩家人数和转化率。</p>
+  </div>
+  <section class="sheet card" aria-label="公开累计操作次数">
+    <div class="bar">
+      <p id="status" role="status">正在读取公开计数…</p>
+      <button id="refresh" type="button" class="action secondary" disabled>刷新</button>
+    </div>
+    <noscript>请开启 JavaScript，或使用下表中的只读链接。</noscript>
+    <table>
+      <thead><tr><th scope="col">操作</th><th scope="col">累计</th><th scope="col">较对照</th></tr></thead>
+      <tbody>
+        <tr data-event="view"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-view" target="_blank" rel="noopener noreferrer">页面打开</a><span>可见的组局页，每次加载最多一次。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="created"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-created" target="_blank" rel="noopener noreferrer">生成邀请</a><span>新组局成功保存在浏览器。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="invite"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-invite" target="_blank" rel="noopener noreferrer">导出邀请</a><span>复制或分享邀请，不代表对方收到。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="join"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-join" target="_blank" rel="noopener noreferrer">打开邀请</a><span>显示有效的队友填写页，每次加载最多一次。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="reply"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-reply" target="_blank" rel="noopener noreferrer">导出回复</a><span>复制或分享回复，不代表房主收到。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="accepted"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-accepted" target="_blank" rel="noopener noreferrer">房主加入回复</a><span>成功保存新回复，不含同名替换。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="full"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-full" target="_blank" rel="noopener noreferrer">首次收齐</a><span>一局首次收到全部回复，补回不重复计。</span></th><td>—</td><td>—</td></tr>
+        <tr data-event="rehost"><th scope="row"><a href="https://abacus.jasoncameron.dev/info/lcarus153.github.io/youxia-play-v1-rehost" target="_blank" rel="noopener noreferrer">队友转为房主</a><span>导出回复后点“我也组一局”并成功开局，已计入生成邀请。</span></th><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p id="baseline" class="note"></p>
+    <div class="actions">
+      <button id="copy" type="button" class="action primary" disabled>复制统计摘要</button>
+      <button id="pin" type="button" class="action secondary" disabled>存为对照</button>
+      <button id="clear" type="button" class="textlink" hidden>清除对照</button>
+    </div>
+    <textarea id="manual" rows="8" aria-label="统计摘要" readonly hidden></textarea>
+    <p class="notice" id="notice" role="status"></p>
+  </section>
+  <section class="notes" id="privacy">
+    <h2>怎样读这些数</h2>
+    <p>点操作名称可看 Abacus 只读数据。查看本页不会加次数。对照只存在当前浏览器，适合下次打开看增量。</p>
+    <p>“暂无”表示服务还没有这项记录。“未知”表示读取失败。“回退”表示与上次对照相比数据减少或消失，请先核实。</p>
+    <p>中英文合计。每次显示的导出控件只记首次成功，重新打开或重新预览可能再次计数。公开计数可能受重复操作、手动请求、拦截或限流影响，长期未访问的计数可能过期。</p>
+    <p>未开启的操作不会补记。读取统计会连接 Abacus，对方能看到网络 IP。 <a href="../privacy.html#counts">隐私说明</a></p>
+  </section>
+</main>
+</body>
+</html>

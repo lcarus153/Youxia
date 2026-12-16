@@ -98,7 +98,10 @@ export function accept(r, value) {
   const replies = r.replies.slice();
   const entry = {nick:value.nick, states:value.states, nonce:value.nonce};
   replies[i === -1 ? replies.length : i] = entry;
-  return {...r, replies};
+  const updated = {...r, replies};
+  // Keep this local milestone through removals. It never enters an invitation or reply.
+  if (replies.length + 1 === r.size) updated.fullOnce = true;
+  return updated;
 }
 export function unpack(raw, id) {
   const data = JSON.parse(raw);
@@ -109,6 +112,7 @@ export function unpack(raw, id) {
     check(val.states.length === r.games.length && !r.replies.some(e => same(e.nick, val.nick)));
     r.replies.push({nick:val.nick, states:val.states, nonce:val.nonce});
   }
+  if (data.fullOnce === true || r.replies.length + 1 === r.size) r.fullOnce = true;
   return r;
 }
 export function tally(r) {
