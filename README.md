@@ -4,6 +4,8 @@
 
 **Windows x64 · 简体中文 · 1.0.0-rc.4 · [MIT](LICENSE)**
 
+[官网与三人演示](https://lcarus153.github.io/Youxia/zh/) · [备用官网](https://youxia.racingnacre4.chatgpt.site/zh/) · [下载 Windows x64 候选版](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4)
+
 [English](README.en.md) · [下载与使用](docs/WINDOWS.md) · [模组来源](docs/MOD_SOURCES.md) · [隐私说明](PRIVACY.md) · [更新记录](CHANGELOG.md)
 
 ![游匣首页，示例游戏库中的今晚推荐、最近玩过和游玩统计](docs/home.png)

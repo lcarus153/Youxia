@@ -2,6 +2,8 @@
 
 **Which game can we play tonight, and who still needs an update?** Youxia compares installed Steam games, game builds and optional mod inventories on Windows. A friend can send a reply from a local HTML form without installing Youxia or creating an account.
 
+[Website and interactive demo](https://lcarus153.github.io/Youxia/) · [Alternate site](https://youxia.racingnacre4.chatgpt.site/) · [Windows x64 release candidate](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4)
+
 [简体中文](README.md) · [English walkthrough](docs/QUICKSTART.en.md) · [Mod catalog](docs/MOD_SOURCES.md) · [MIT license](LICENSE)
 
 **1.0.0-rc.4 · Windows x64 · Simplified Chinese interface**  
