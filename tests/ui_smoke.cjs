@@ -333,6 +333,8 @@ async function run() {
   await close();
   const friend = await page.context().newPage();
   await friend.goto(pathToFileURL(file).href);
+  assert.equal(await friend.locator('#next-round').isVisible(), false);
+  assert.equal(await friend.locator('#start-round').getAttribute('href'), null);
   await friend.fill('#nickname', '旅伴');
   // Test a second scan of the same library using a virtual folder, without asking
   // the operator for access to any real files or installing a game.
@@ -376,6 +378,18 @@ async function run() {
   await friend.click('#save');
   const receipt = path.join(folder, 'reply.json');
   await (await downloading).saveAs(receipt);
+  const next = friend.locator('#start-round');
+  assert.equal(await next.isVisible(), true);
+  assert.equal(await next.getAttribute('href'), 'https://lcarus153.github.io/Youxia/zh/play/#new');
+  assert.equal(await next.getAttribute('referrerpolicy'), 'no-referrer');
+  assert.match(await next.getAttribute('rel'), /noopener noreferrer/);
+  await friend.setViewportSize({width: 360, height: 780});
+  await friend.waitForFunction(() =>
+    parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom) >
+    document.querySelector('footer').getBoundingClientRect().height);
+  assert.equal(await friend.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+  await friend.click('#hide-next');
+  assert.equal(await next.isVisible(), false);
   await friend.close();
   const records = JSON.parse(fs.readFileSync(receipt, 'utf8')).games;
   assert.equal(records.length, 2);

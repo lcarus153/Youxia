@@ -2,18 +2,18 @@
 
 **Which game can we play tonight, and who still needs an update?** Youxia compares installed Steam games, game builds and optional mod inventories on Windows. A friend can send a reply from a local HTML form without installing Youxia or creating an account.
 
-[Website and interactive demo](https://lcarus153.github.io/Youxia/) · [Alternate site](https://youxia.racingnacre4.chatgpt.site/) · [Windows x64 release candidate](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4)
+[Plan a game in your browser](https://lcarus153.github.io/Youxia/play/) · [Website and interactive demo](https://lcarus153.github.io/Youxia/) · [Alternate site](https://youxia.racingnacre4.chatgpt.site/) · [Windows x64 release candidate](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.5)
 
 [简体中文](README.md) · [English walkthrough](docs/QUICKSTART.en.md) · [Mod catalog](docs/MOD_SOURCES.md) · [MIT license](LICENSE)
 
-**1.0.0-rc.4 · Windows x64 · Simplified Chinese interface**  
+**1.0.0-rc.5 · Windows x64 · Simplified Chinese interface**
 The screenshots use fictional libraries and players. Use the half-circle button at the top right for light, [dark](docs/dark.png) or system appearance. The library supports a grid and a [list](docs/list.png). Each profile remembers these choices. The English walkthrough includes the Chinese control labels.
 
 ![Choosing a game for a group in the demo library](docs/team.png)
 
 ## Take a one-minute tour
 
-Extract `Youxia-1.0.0-rc.4-windows-x64.zip` and run `Youxia.exe`. If no binary is available yet, use the source commands below. The Windows build is unsigned. Verify the file against the published SHA-256 list and use a source you trust.
+Extract `Youxia-1.0.0-rc.5-windows-x64.zip` and run `Youxia.exe`. If no binary is available yet, use the source commands below. The Windows build is unsigned. Verify the file against the published SHA-256 list and use a source you trust.
 
 1. Choose **体验示例库** in an empty library or **本机 Steam** at the bottom of the sidebar (**体验模式** in a narrow window). You can also start with `Youxia.exe --demo`.
 2. Open **好友联机 → 试试三人核对**. One teammate has an older game build and a different mod version. Another has an incomplete scan. Switch between them to see how the advice changes.

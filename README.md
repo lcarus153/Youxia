@@ -2,17 +2,23 @@
 
 今晚玩什么，谁还没装，谁的模组版本对不上？游匣把这三件事放在同一张联机清单里。朋友用浏览器就能回复，双方都不用注册新账号。
 
-**Windows x64 · 简体中文 · 1.0.0-rc.4 · [MIT](LICENSE)**
+**Windows x64 · 简体中文 · 1.0.0-rc.5 · [MIT](LICENSE)**
 
-[官网与三人演示](https://lcarus153.github.io/Youxia/zh/) · [备用官网](https://youxia.racingnacre4.chatgpt.site/zh/) · [下载 Windows x64 候选版](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.4)
+[官网与三人演示](https://lcarus153.github.io/Youxia/zh/) · [备用官网](https://youxia.racingnacre4.chatgpt.site/zh/) · [下载 Windows x64 候选版](https://github.com/lcarus153/Youxia/releases/tag/v1.0.0-rc.5)
 
 [English](README.en.md) · [下载与使用](docs/WINDOWS.md) · [模组来源](docs/MOD_SOURCES.md) · [隐私说明](PRIVACY.md) · [更新记录](CHANGELOG.md)
 
 ![游匣首页，示例游戏库中的今晚推荐、最近玩过和游玩统计](docs/home.png)
 
+## 用手机或电脑约一局
+
+打开[网页组局](https://lcarus153.github.io/Youxia/zh/play/)，选你已安装的游戏和总人数，把邀请私发给队友。每个人填昵称和安装情况，把回复链接私发回来。房主用原浏览器打开或粘贴回复，确认后就能看到全员已装的游戏。网页为手填模式，核对构建号、模组请用 Windows 版。
+
+网页组局不要求注册，数据保存在创建邀请的浏览器里。链接可还原，请勿公开发布。网页回复和桌面联机码不能混用。[网页源代码](https://github.com/lcarus153/Youxia/tree/website/docs/party)
+
 ## 先试一局
 
-1. 使用对应版本的 `Youxia-1.0.0-rc.4-windows-x64.zip`，全部解压，双击 `Youxia.exe`。如果暂时没有发布附件，可以按下方步骤从源码运行。
+1. 使用对应版本的 `Youxia-1.0.0-rc.5-windows-x64.zip`，全部解压，双击 `Youxia.exe`。如果暂时没有发布附件，可以按下方步骤从源码运行。
 2. 游匣读取本机 Steam 已安装的游戏。手边没有 Steam 时，选 **体验示例库**。已有游戏库时，点侧栏底部的 **本机 Steam**。窄窗口中可在页面底部点 **体验模式**。
 3. 在体验模式下打开 **好友联机 → 试试三人核对**。切换两位示例队友，看看版本不同和清单没读全时，分别该做什么。
 

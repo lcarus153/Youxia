@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 APP = "Youxia"
-VERSION = "1.0.0-rc.4"
+VERSION = "1.0.0-rc.5"
 
 
 class ProfileBusy(Exception):

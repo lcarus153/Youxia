@@ -1,5 +1,9 @@
 # 在 Windows 上使用游匣
 
+## 免下载的网页组局
+
+只想知道大家装了哪些游戏，可以打开 https://lcarus153.github.io/Youxia/zh/play/ ，手选候选游戏并私发邀请。队友把网页回复链接私发给房主，房主在原浏览器里确认。网页与桌面回复格式不同。用桌面离线表复制联机码或下载清单后，也可以主动点“免费网页组局”开新局，之前的回执不会带过去。
+
 ## 第一次打开
 
 1. 使用名称以 `windows-x64.zip` 结尾的附件。GitHub 自动生成的 Source code 只含源码。
@@ -14,7 +18,7 @@
 在下载文件夹的 PowerShell 中可以运行下列命令，将结果与同一版本的 `SHA256SUMS.txt` 逐字符核对。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath ".\Youxia-1.0.0-rc.4-windows-x64.zip"
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\Youxia-1.0.0-rc.5-windows-x64.zip"
 ```
 
 ## 连接游戏库

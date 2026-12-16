@@ -36,3 +36,7 @@ When the same package serves multiple games, each row refers to a specific game.
 The app keeps its files under `%LOCALAPPDATA%\Youxia`. The `profiles` and `demo` folders hold separate preferences and rosters. Downloads and exports use shared `downloads` and `shares` folders. Deleting the app does not remove them. Close the app and wait for any downloads to finish before upgrading. Extract each new build to a fresh folder.
 
 Use the demo for screenshots. Keep your private app URL, Steam account data, replies and local paths out of public reports. For issues, include your Windows version, Youxia version, steps to reproduce and expected result.
+
+## Browser groups
+
+Visit https://lcarus153.github.io/Youxia/play/ to pick installed games by hand. Invite friends and open their private reply links in the browser where you started the group. Groups stay in that browser and expire after seven days. Links can be decoded. Desktop codes are separate. The optional link offered after copying or downloading a desktop reply opens a new group without carrying over your data.

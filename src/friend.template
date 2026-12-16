@@ -2,6 +2,8 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="x-dns-prefetch-control" content="off" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -236,6 +238,32 @@
         margin: 0;
         font-size: 12.5px;
       }
+      #next-round:not([hidden]) {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        width: min(850px, 93%);
+        margin: 10px auto 0;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        color: var(--dim);
+        font-size: 14px;
+      }
+      #next-round a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        color: var(--accent);
+        text-underline-offset: 3px;
+        font-weight: 600;
+      }
+      #hide-next {
+        margin-left: auto;
+        padding-inline: 11px;
+        min-height: 38px;
+        font-size: 14px;
+      }
       .help {
         font-size: 13px;
         line-height: 1.8;
@@ -400,6 +428,12 @@
           <button id="copy">复制联机码</button><button class="strong" id="save">下载清单</button>
         </div>
       </div>
+      <div id="next-round" hidden>
+        <span>回执请私发给房主。下次换你组局？</span>
+        <a id="start-round" target="_blank" rel="noopener noreferrer nofollow"
+          referrerpolicy="no-referrer">免费网页组局（联网）</a>
+        <button id="hide-next" type="button" aria-label="收起网页组局入口">收起</button>
+      </div>
     </footer>
     <dialog id="preview">
       <h2 id="heading">回执预览</h2>
@@ -417,6 +451,26 @@
         choices = new Map(),
         libraries = new Map();
       const msg = (s) => ($('#message').textContent = s);
+      // Keep the offline form self-contained. No player data is put in this link.
+      let dismissed = false;
+      function offerRound() {
+        if (dismissed) return;
+        $('#start-round').href = 'https://lcarus153.github.io/Youxia/zh/play/#new';
+        $('#next-round').hidden = false;
+      }
+      $('#hide-next').onclick = () => {
+        dismissed = true;
+        $('#next-round').hidden = true;
+        $('#save').focus({ preventScroll: true });
+      };
+      $('#manual').oncopy = offerRound;
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => {
+          const gap = Math.ceil($('footer').getBoundingClientRect().height) + 28 + 'px';
+          $('main').style.paddingBottom = gap;
+          document.documentElement.style.scrollPaddingBottom = gap;
+        }).observe($('footer'));
+      }
       const txt = (v, n = 128) =>
         String(v ?? '')
           .replace(/[\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '')
@@ -988,6 +1042,7 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
         msg('请把下载的 JSON 文件发给房主。');
+        offerRound();
       };
       $('#copy').onclick = async () => {
         const body = build();
@@ -999,6 +1054,7 @@
         const code = 'YX1.' + btoa(s);
         try {
           await navigator.clipboard.writeText(code);
+          offerRound();
           msg(
             '已复制联机码。' +
               (code.length > 3500 ? '消息较长，推荐直接发 JSON 文件。' : '粘贴发给房主即可。'),
